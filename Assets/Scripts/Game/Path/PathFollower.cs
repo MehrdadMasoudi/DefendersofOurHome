@@ -16,6 +16,11 @@ public class PathFollower : MonoBehaviour
 
     private bool IsMoving => path != null && !arrived;
 
+    public void SetSpeed(float newSpeed)
+    {
+        speed = newSpeed;
+    }
+
     public void Begin(Waypoints newPath)
     {
         path = newPath;
