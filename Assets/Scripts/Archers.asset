@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05af9006b95ec3346bc1e0054e0f495c, type: 3}
   m_Name: Archers
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
+  displayName: Arrow
+  prefab: {fileID: 1072541383880145996, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
   projectilePrefab: {fileID: 3818888333120707910, guid: 9e3276aed8a9a534dbf696c7de205b1f, type: 3}
   cost: 50
   damage: 10
