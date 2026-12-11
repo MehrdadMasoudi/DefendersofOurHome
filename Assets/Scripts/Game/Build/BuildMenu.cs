@@ -6,8 +6,8 @@ public class BuildMenu : MonoBehaviour
     [SerializeField] private BuildManager buildManager;
     [SerializeField] private EconomyManager economyManager;
 
-    private const float Width = 280f;
-    private const float Height = 460f;
+    private const float Width = 300f;
+    private const float Height = 560f;
 
     private Rect panel;
     private Action pending;
@@ -32,7 +32,8 @@ public class BuildMenu : MonoBehaviour
         GUI.skin.label.fontSize = 22;
         GUI.skin.button.fontSize = 22;
 
-        panel = new Rect(Screen.width - Width - 10f, 10f, Width, Height);
+        float height = Mathf.Min(Height, Screen.height - 20f);
+        panel = new Rect(Screen.width - Width - 10f, 10f, Width, height);
         GUILayout.BeginArea(panel, GUI.skin.box);
 
         DrawTowerButtons();
@@ -66,6 +67,9 @@ public class BuildMenu : MonoBehaviour
         GUILayout.Space(12f);
         GUILayout.Label(tower.Type.displayName + "   Level " + tower.Level);
         GUILayout.Label("Damage " + tower.Damage.ToString("0.#") + "  Range " + tower.Range.ToString("0.#") + "  Rate " + tower.FireRate.ToString("0.#"));
+
+        if (GUILayout.Button("Target: " + tower.Mode, GUILayout.Height(44f)))
+            pending = () => buildManager.CycleTargetingSelected();
 
         GUI.enabled = economyManager.Economy.Gold >= tower.UpgradeCost;
         if (GUILayout.Button("Upgrade (" + tower.UpgradeCost + ")", GUILayout.Height(44f)))

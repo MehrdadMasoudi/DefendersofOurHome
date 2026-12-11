@@ -1,15 +1,17 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Tower : MonoBehaviour
 {
     [SerializeField] private TowerType type;
-    [SerializeField] private Transform rangeIndicator;
+    [SerializeField] private RangeIndicator rangeIndicator;
 
     private readonly List<TargetCandidate> candidates = new List<TargetCandidate>();
     private float cooldown;
 
     public TowerType Type => type;
+    public TargetingMode Mode { get; private set; }
     public int Level { get; private set; } = 1;
     public int TotalInvested { get; private set; }
 
@@ -21,7 +23,12 @@ public class Tower : MonoBehaviour
 
     private void Awake()
     {
-        if (type != null) TotalInvested = type.cost;
+        if (type != null)
+        {
+            TotalInvested = type.cost;
+            Mode = type.defaultTargeting;
+        }
+
         SetSelected(false);
     }
 
@@ -30,6 +37,7 @@ public class Tower : MonoBehaviour
         type = towerType;
         Level = 1;
         TotalInvested = type.cost;
+        Mode = type.defaultTargeting;
         SetSelected(false);
     }
 
@@ -38,6 +46,12 @@ public class Tower : MonoBehaviour
         TotalInvested += UpgradeCost;
         Level++;
         UpdateRangeIndicator();
+    }
+
+    public void CycleMode()
+    {
+        int modeCount = Enum.GetValues(typeof(TargetingMode)).Length;
+        Mode = (TargetingMode)(((int)Mode + 1) % modeCount);
     }
 
     public void SetSelected(bool selected)
@@ -66,7 +80,7 @@ public class Tower : MonoBehaviour
         FillCandidates(enemies);
 
         Vector3 position = transform.position;
-        int index = TargetSelector.SelectFirst(position.x, position.y, Range, type.targetsAir, candidates);
+        int index = TargetSelector.Select(Mode, position.x, position.y, Range, type.targetsAir, candidates);
         return index < 0 ? null : enemies[index];
     }
 
@@ -78,22 +92,19 @@ public class Tower : MonoBehaviour
         {
             Enemy enemy = enemies[i];
             Vector3 position = enemy.transform.position;
-            candidates.Add(new TargetCandidate(position.x, position.y, enemy.Progress, enemy.IsFlying));
+            candidates.Add(new TargetCandidate(position.x, position.y, enemy.Progress, enemy.IsFlying, enemy.CurrentHp));
         }
     }
 
     private void Shoot(Enemy target)
     {
         Projectile projectile = Instantiate(type.projectilePrefab, transform.position, Quaternion.identity);
-        projectile.Launch(target, Damage, type.projectileSpeed);
+        projectile.Launch(target, Damage, type);
     }
 
     private void UpdateRangeIndicator()
     {
-        if (rangeIndicator == null) return;
-
-        float parentScale = Mathf.Max(0.0001f, transform.lossyScale.x);
-        rangeIndicator.localScale = Vector3.one * (Range * 2f / parentScale);
+        if (rangeIndicator != null) rangeIndicator.SetRadius(Range);
     }
 
     private void OnDrawGizmosSelected()

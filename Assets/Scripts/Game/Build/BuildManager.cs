@@ -15,7 +15,7 @@ public class BuildManager : MonoBehaviour
 
     [Header("Preview")]
     [SerializeField] private SpriteRenderer preview;
-    [SerializeField] private Transform previewRange;
+    [SerializeField] private RangeIndicator previewRange;
     [SerializeField] private Color validColor = new Color(0.3f, 1f, 0.3f, 0.6f);
     [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.6f);
 
@@ -70,6 +70,11 @@ public class BuildManager : MonoBehaviour
         return true;
     }
 
+    public void CycleTargetingSelected()
+    {
+        if (SelectedTower != null) SelectedTower.CycleMode();
+    }
+
     public void SellSelected()
     {
         if (SelectedTower == null) return;
@@ -120,7 +125,7 @@ public class BuildManager : MonoBehaviour
     {
         preview.transform.position = new Vector3(grid.CenterX(cell.x), grid.CenterY(cell.y), 0f);
         preview.color = valid ? validColor : invalidColor;
-        previewRange.localScale = Vector3.one * (Placing.range * 2f);
+        previewRange.SetRadius(Placing.range);
     }
 
     private void Cancel()

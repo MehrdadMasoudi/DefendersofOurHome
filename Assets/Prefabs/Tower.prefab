@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::Tower
   type: {fileID: 11400000, guid: de065873c8b70d9499202ccdc37762cc, type: 2}
-  rangeIndicator: {fileID: 1688872325984031421}
+  rangeIndicator: {fileID: 5367974782254633312}
 --- !u!1 &5615912579384675919
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,6 +118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1688872325984031421}
   - component: {fileID: 382354017282731875}
+  - component: {fileID: 5367974782254633312}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -200,3 +201,16 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &5367974782254633312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5615912579384675919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 614fd658327004941b49fef5672e8545, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::RangeIndicator
+  circleFill: 1
