@@ -1,23 +1,26 @@
+using System;
 using UnityEngine;
 
-[RequireComponent(typeof(PathFollower))]
 public class Enemy : MonoBehaviour
 {
     private readonly SlowEffect slow = new SlowEffect();
-    private PathFollower follower;
+    private IEnemyMover mover;
     private Health health;
     private Economy economy;
     private EnemyType type;
     private int reward;
     private bool finished;
 
+    public static event Action<Vector3, float> Damaged;
+    public static event Action<Vector3> Died;
+
     public bool IsFlying => type.isFlying;
-    public float Progress => follower.Traveled;
+    public float Progress => mover.Progress;
     public float CurrentHp => health.Current;
 
     private void Awake()
     {
-        follower = GetComponent<PathFollower>();
+        mover = GetComponent<IEnemyMover>();
     }
 
     private void Update()
@@ -25,7 +28,7 @@ public class Enemy : MonoBehaviour
         if (health == null) return;
 
         slow.Tick(Time.deltaTime);
-        follower.SpeedMultiplier = slow.Multiplier;
+        mover.SpeedMultiplier = slow.Multiplier;
     }
 
     public void Initialize(EnemyType enemyType, int wave, Waypoints path, Economy gameEconomy)
@@ -35,9 +38,9 @@ public class Enemy : MonoBehaviour
         reward = WaveScaling.EnemyReward(type.reward, wave);
         health = new Health(WaveScaling.EnemyHp(type.baseHp, wave));
 
-        follower.SetSpeed(type.speed);
-        follower.ReachedGoal += OnReachedGoal;
-        follower.Begin(path);
+        mover.SetSpeed(type.speed);
+        mover.ReachedGoal += OnReachedGoal;
+        mover.Begin(path);
 
         EnemyRegistry.Add(this);
     }
@@ -45,7 +48,13 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(float damage)
     {
         if (finished) return;
-        if (health.TakeDamage(damage, type.armor)) Kill();
+
+        float before = health.Current;
+        bool dead = health.TakeDamage(damage, type.armor);
+
+        Damaged?.Invoke(transform.position, before - health.Current);
+
+        if (dead) Kill();
     }
 
     public void ApplySlow(float fraction, float duration)
@@ -58,6 +67,7 @@ public class Enemy : MonoBehaviour
     {
         finished = true;
         economy.AddGold(reward);
+        Died?.Invoke(transform.position);
         Remove();
     }
 

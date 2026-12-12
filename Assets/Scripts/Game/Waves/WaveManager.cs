@@ -1,8 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public struct EnemyTypeEntry
 {
     public EnemyKind kind;
@@ -14,12 +15,15 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private Waypoints path;
     [SerializeField] private EconomyManager economyManager;
     [SerializeField] private EnemyTypeEntry[] enemyTypes;
+    [SerializeField] private float swarmGap = 0.15f;
     [SerializeField] private int seed;
 
     private readonly Dictionary<EnemyKind, EnemyType> typeByKind = new Dictionary<EnemyKind, EnemyType>();
     private readonly HashSet<EnemyKind> warned = new HashSet<EnemyKind>();
     private System.Random random;
     private bool gameOver;
+
+    public event Action<int> WaveStarted;
 
     public int CurrentWave { get; private set; }
     public float BreakRemaining { get; private set; }
@@ -45,6 +49,8 @@ public class WaveManager : MonoBehaviour
             if (gameOver) yield break;
 
             CurrentWave++;
+            WaveStarted?.Invoke(CurrentWave);
+
             yield return SpawnWave(CurrentWave);
             yield return new WaitUntil(() => gameOver || EnemyRegistry.Active.Count == 0);
             if (gameOver) yield break;
@@ -86,7 +92,7 @@ public class WaveManager : MonoBehaviour
             if (gameOver) yield break;
 
             Spawn(kind, wave);
-            yield return new WaitForSeconds(interval);
+            yield return new WaitForSeconds(kind == EnemyKind.Swarm ? swarmGap : interval);
         }
     }
 

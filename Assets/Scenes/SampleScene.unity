@@ -181,6 +181,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1716266748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &184395271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 184395274}
+  - component: {fileID: 184395273}
+  - component: {fileID: 184395272}
+  m_Layer: 0
+  m_Name: GameFlowManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &184395272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184395271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 285003fac06c26f41af8306efe1423e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::EconomyManager
+  startingGold: 150
+  startingLives: 20
+--- !u!114 &184395273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184395271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a4a3c6731240d428f7ab0674c4e232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::WaveManager
+  path: {fileID: 1716266747}
+  economyManager: {fileID: 184395272}
+  enemyTypes:
+  - kind: 0
+    type: {fileID: 11400000, guid: d2c49d095a9fe8e44b81125dea5a41fd, type: 2}
+  - kind: 1
+    type: {fileID: 11400000, guid: 230f04b4da02d8041bfc90505783c2d7, type: 2}
+  - kind: 2
+    type: {fileID: 11400000, guid: d5d3135da1a7f65419be3ed7d21f4b93, type: 2}
+  swarmGap: 0.15
+  seed: 0
+--- !u!4 &184395274
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184395271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.1364, y: 5.3503, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1075160182
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,8 +659,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1716266748}
   - component: {fileID: 1716266747}
-  - component: {fileID: 1716266750}
-  - component: {fileID: 1716266751}
   - component: {fileID: 1716266752}
   m_Layer: 0
   m_Name: Path
@@ -630,38 +698,6 @@ Transform:
   - {fileID: 142307958}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1716266750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1716266746}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 285003fac06c26f41af8306efe1423e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::EconomyManager
-  startingGold: 150
-  startingLives: 20
---- !u!114 &1716266751
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1716266746}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90a4a3c6731240d428f7ab0674c4e232, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::WaveManager
-  path: {fileID: 1716266747}
-  economyManager: {fileID: 1716266750}
-  enemyTypes:
-  - kind: 0
-    type: {fileID: 11400000, guid: d2c49d095a9fe8e44b81125dea5a41fd, type: 2}
-  seed: 0
 --- !u!114 &1716266752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,8 +710,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd9f0c1ca2ac01b40843bf979fac8f0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::DebugHud
-  economyManager: {fileID: 1716266750}
-  waveManager: {fileID: 1716266751}
+  economyManager: {fileID: 184395272}
+  waveManager: {fileID: 184395273}
 --- !u!1 &2143261318
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,7 +743,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::BuildMenu
   buildManager: {fileID: 2143261320}
-  economyManager: {fileID: 1716266750}
+  economyManager: {fileID: 184395272}
 --- !u!114 &2143261320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -721,7 +757,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::BuildManager
   path: {fileID: 1716266747}
-  economyManager: {fileID: 1716266750}
+  economyManager: {fileID: 184395272}
   menu: {fileID: 2143261319}
   worldCamera: {fileID: 1182261188}
   towerTypes:
@@ -755,3 +791,4 @@ SceneRoots:
   - {fileID: 1716266748}
   - {fileID: 2143261321}
   - {fileID: 1459382130}
+  - {fileID: 184395274}

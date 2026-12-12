@@ -1,16 +1,18 @@
 using System;
 using UnityEngine;
 
-public class PathFollower : MonoBehaviour
+public class PathFollower : MonoBehaviour, IEnemyMover
 {
     [SerializeField] private float speed = 1f;
 
     private Waypoints path;
     private int nextIndex;
     private bool arrived;
+    private float totalLength;
 
     public float SpeedMultiplier { get; set; } = 1f;
     public float Traveled { get; private set; }
+    public float Progress => totalLength > 0f ? Mathf.Min(1f, Traveled / totalLength) : 0f;
 
     public event Action ReachedGoal;
 
@@ -28,6 +30,7 @@ public class PathFollower : MonoBehaviour
         nextIndex = 1;
         Traveled = 0f;
         arrived = false;
+        totalLength = MeasurePath();
     }
 
     private void Update()
@@ -37,6 +40,16 @@ public class PathFollower : MonoBehaviour
         Move(speed * SpeedMultiplier * Time.deltaTime);
 
         if (HasFinishedPath()) Arrive();
+    }
+
+    private float MeasurePath()
+    {
+        float length = 0f;
+
+        for (int i = 1; i < path.Count; i++)
+            length += Vector3.Distance(path.Get(i - 1), path.Get(i));
+
+        return length;
     }
 
     private void Move(float distance)

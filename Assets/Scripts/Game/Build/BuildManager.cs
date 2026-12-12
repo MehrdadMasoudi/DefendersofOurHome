@@ -37,6 +37,7 @@ public class BuildManager : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale <= 0f) return;
         if (PointerInput.CancelPressed || PointerInput.RightClicked) Cancel();
 
         Vector2 screen = PointerInput.ScreenPosition;
