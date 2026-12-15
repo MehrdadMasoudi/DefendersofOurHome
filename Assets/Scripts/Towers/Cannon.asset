@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05af9006b95ec3346bc1e0054e0f495c, type: 3}
+  m_Name: Cannon
+  m_EditorClassIdentifier: TowerDefinition.Core::TowerType
+  displayName: Cannon
+  prefab: {fileID: 6534021046186522637, guid: 85dc924ae93a62c4eacaaec3ba6e830c, type: 3}
+  projectilePrefab: {fileID: 3818888333120707910, guid: 9e3276aed8a9a534dbf696c7de205b1f, type: 3}
+  cost: 100
+  damage: 30
+  range: 2.5
+  fireRate: 0.75
+  projectileSpeed: 8
+  targetsAir: 0
+  ignoresArmor: 0
+  defaultTargeting: 0
+  splashRadius: 1
+  slowFraction: 0
+  slowDuration: 1.5
