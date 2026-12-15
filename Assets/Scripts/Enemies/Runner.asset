@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
   m_Name: Runner
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
+  displayName: Grunt
+  kind: 1
   prefab: {fileID: 7709306051631963578, guid: 27037b8e5359252408780efeb08cf9ee, type: 3}
   baseHp: 60
   speed: 2.5

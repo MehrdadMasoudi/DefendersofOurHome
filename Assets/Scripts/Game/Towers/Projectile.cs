@@ -3,16 +3,19 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
+    private const float ShakeMagnitude = 0.1f;
+    private const float ShakeDuration = 0.15f;
+
     private Enemy target;
-    private TowerType type;
+    private AttackProfile profile;
     private float damage;
     private Vector3 aimPoint;
 
-    public void Launch(Enemy newTarget, float newDamage, TowerType towerType)
+    public void Launch(Enemy newTarget, float newDamage, AttackProfile attackProfile)
     {
         target = newTarget;
         damage = newDamage;
-        type = towerType;
+        profile = attackProfile;
         aimPoint = target.transform.position;
     }
 
@@ -20,7 +23,7 @@ public class Projectile : MonoBehaviour
     {
         if (target != null) aimPoint = target.transform.position;
 
-        transform.position = Vector3.MoveTowards(transform.position, aimPoint, type.projectileSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, aimPoint, profile.Speed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, aimPoint) > 0.01f) return;
 
@@ -29,7 +32,7 @@ public class Projectile : MonoBehaviour
 
     private void Hit()
     {
-        if (type.splashRadius > 0f) HitArea();
+        if (profile.SplashRadius > 0f) HitArea();
         else HitTarget();
 
         Destroy(gameObject);
@@ -49,17 +52,23 @@ public class Projectile : MonoBehaviour
             Enemy enemy = enemies[i];
             Vector3 position = enemy.transform.position;
 
-            if (!SplashMath.IsWithin(aimPoint.x, aimPoint.y, position.x, position.y, type.splashRadius)) continue;
+            if (!SplashMath.IsWithin(aimPoint.x, aimPoint.y, position.x, position.y, profile.SplashRadius)) continue;
 
             Affect(enemy, SplashMath.Damage(damage, enemy == target));
         }
+
+        if (CameraShake.Instance != null) CameraShake.Instance.Shake(ShakeMagnitude, ShakeDuration);
     }
 
     private void Affect(Enemy enemy, float amount)
     {
-        if (amount > 0f) enemy.TakeDamage(amount, type.ignoresArmor);
+        if (amount > 0f)
+        {
+            float scaled = amount * Counters.Table.Multiplier(profile.DamageType, enemy.Kind);
+            enemy.TakeDamage(scaled, profile.IgnoresArmor);
+        }
 
-        if (type.slowFraction > 0f && type.slowDuration > 0f)
-            enemy.ApplySlow(type.slowFraction, type.slowDuration);
+        if (profile.SlowFraction > 0f && profile.SlowDuration > 0f)
+            enemy.ApplySlow(profile.SlowFraction, profile.SlowDuration);
     }
 }

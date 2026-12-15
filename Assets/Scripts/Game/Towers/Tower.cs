@@ -11,16 +11,24 @@ public class Tower : MonoBehaviour
     private float cooldown;
 
     public TowerType Type => type;
+    public TowerBranch Branch { get; private set; }
     public TargetingMode Mode { get; private set; }
     public int Level { get; private set; } = 1;
     public int TotalInvested { get; private set; }
     public float RangeMultiplier { get; private set; } = 1f;
 
-    public float Damage => TowerStats.Damage(type.damage, Level);
-    public float Range => TowerStats.Range(type.range, Level) * RangeMultiplier;
-    public float FireRate => TowerStats.FireRate(type.fireRate, Level);
+    public bool CanChooseBranch => Branch == null && Level >= type.branchLevel && type.branches != null && type.branches.Length > 0;
+
+    public float Damage => TowerStats.Damage(type.damage, Level) * BranchDamageMultiplier + BranchExtraDamage;
+    public float Range => TowerStats.Range(type.range, Level) * RangeMultiplier * BranchRangeMultiplier;
+    public float FireRate => TowerStats.FireRate(type.fireRate, Level) * BranchFireRateMultiplier;
     public int UpgradeCost => TowerStats.UpgradeCost(type.cost, Level);
     public int SellValue => TowerStats.SellRefund(TotalInvested);
+
+    private float BranchDamageMultiplier => Branch == null ? 1f : Branch.damageMultiplier;
+    private float BranchExtraDamage => Branch == null ? 0f : Branch.extraDamage;
+    private float BranchRangeMultiplier => Branch == null ? 1f : Branch.rangeMultiplier;
+    private float BranchFireRateMultiplier => Branch == null ? 1f : Branch.fireRateMultiplier;
 
     private void Awake()
     {
@@ -37,6 +45,7 @@ public class Tower : MonoBehaviour
     {
         type = towerType;
         Level = 1;
+        Branch = null;
         TotalInvested = type.cost;
         Mode = type.defaultTargeting;
         SetSelected(false);
@@ -52,6 +61,15 @@ public class Tower : MonoBehaviour
     {
         TotalInvested += UpgradeCost;
         Level++;
+        UpdateRangeIndicator();
+    }
+
+    public void ChooseBranch(TowerBranch branch)
+    {
+        if (!CanChooseBranch) return;
+
+        Branch = branch;
+        TotalInvested += branch.cost;
         UpdateRangeIndicator();
     }
 
@@ -106,7 +124,20 @@ public class Tower : MonoBehaviour
     private void Shoot(Enemy target)
     {
         Projectile projectile = Instantiate(type.projectilePrefab, transform.position, Quaternion.identity);
-        projectile.Launch(target, Damage, type);
+        projectile.Launch(target, Damage, CreateProfile());
+    }
+
+    private AttackProfile CreateProfile()
+    {
+        return new AttackProfile
+        {
+            Speed = type.projectileSpeed,
+            SplashRadius = type.splashRadius + (Branch == null ? 0f : Branch.extraSplashRadius),
+            SlowFraction = Mathf.Min(SlowEffect.MaxSlow, type.slowFraction + (Branch == null ? 0f : Branch.extraSlow)),
+            SlowDuration = type.slowDuration,
+            IgnoresArmor = type.ignoresArmor || (Branch != null && Branch.ignoresArmor),
+            DamageType = type.damageType
+        };
     }
 
     private void UpdateRangeIndicator()

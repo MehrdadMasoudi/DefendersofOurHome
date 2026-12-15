@@ -6,6 +6,7 @@ public class TowerType : ScriptableObject
     public string displayName = "Arrow";
     public Tower prefab;
     public Projectile projectilePrefab;
+    public DamageType damageType = DamageType.Pierce;
     public int cost = 50;
     public float damage = 10f;
     public float range = 3f;
@@ -21,4 +22,8 @@ public class TowerType : ScriptableObject
     [Header("Slow")]
     public float slowFraction = 0f;
     public float slowDuration = 1.5f;
+
+    [Header("Specializations")]
+    public int branchLevel = 3;
+    public TowerBranch[] branches;
 }

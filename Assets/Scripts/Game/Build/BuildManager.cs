@@ -11,9 +11,8 @@ public class BuildManager : MonoBehaviour
     [SerializeField] private TowerType[] towerTypes;
     [SerializeField] private float clickRadius = 0.7f;
 
+    private readonly List<BuildSpot> available = new List<BuildSpot>();
     private BuildSpot[] spots;
-    private float[] spotX;
-    private float[] spotY;
 
     public IReadOnlyList<TowerType> TowerTypes => towerTypes;
     public BuildSpot OpenedSpot { get; private set; }
@@ -23,8 +22,7 @@ public class BuildManager : MonoBehaviour
     {
         if (worldCamera == null) worldCamera = Camera.main;
 
-        spots = spotsRoot.GetComponentsInChildren<BuildSpot>();
-        CacheSpotPositions();
+        spots = spotsRoot.GetComponentsInChildren<BuildSpot>(true);
     }
 
     private void Update()
@@ -65,6 +63,15 @@ public class BuildManager : MonoBehaviour
         return true;
     }
 
+    public bool ChooseBranchSelected(TowerBranch branch)
+    {
+        if (SelectedTower == null || !SelectedTower.CanChooseBranch) return false;
+        if (!economyManager.Economy.TrySpend(branch.cost)) return false;
+
+        SelectedTower.ChooseBranch(branch);
+        return true;
+    }
+
     public void CycleTargetingSelected()
     {
         if (SelectedTower != null) SelectedTower.CycleMode();
@@ -86,15 +93,35 @@ public class BuildManager : MonoBehaviour
 
     private void Click(Vector3 world)
     {
-        int index = SpotPicker.IndexOfNearest(world.x, world.y, spotX, spotY, clickRadius);
-
         CloseAll();
-        if (index < 0) return;
 
-        BuildSpot spot = spots[index];
+        BuildSpot spot = NearestAvailableSpot(world);
+        if (spot == null) return;
 
         if (spot.Tower == null) OpenedSpot = spot;
         else Select(spot.Tower);
+    }
+
+    private BuildSpot NearestAvailableSpot(Vector3 world)
+    {
+        available.Clear();
+
+        foreach (BuildSpot spot in spots)
+        {
+            if (spot.gameObject.activeInHierarchy) available.Add(spot);
+        }
+
+        float[] xs = new float[available.Count];
+        float[] ys = new float[available.Count];
+
+        for (int i = 0; i < available.Count; i++)
+        {
+            xs[i] = available[i].Position.x;
+            ys[i] = available[i].Position.y;
+        }
+
+        int index = SpotPicker.IndexOfNearest(world.x, world.y, xs, ys, clickRadius);
+        return index < 0 ? null : available[index];
     }
 
     private void CloseAll()
@@ -131,17 +158,5 @@ public class BuildManager : MonoBehaviour
     {
         float depth = -worldCamera.transform.position.z;
         return worldCamera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
-    }
-
-    private void CacheSpotPositions()
-    {
-        spotX = new float[spots.Length];
-        spotY = new float[spots.Length];
-
-        for (int i = 0; i < spots.Length; i++)
-        {
-            spotX[i] = spots[i].Position.x;
-            spotY[i] = spots[i].Position.y;
-        }
     }
 }

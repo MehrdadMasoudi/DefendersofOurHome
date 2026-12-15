@@ -12,7 +12,7 @@ public struct EnemyTypeEntry
 
 public class WaveManager : MonoBehaviour
 {
-    [SerializeField] private Waypoints path;
+    [SerializeField] private RouteSet routes;
     [SerializeField] private EconomyManager economyManager;
     [SerializeField] private EnemyTypeEntry[] enemyTypes;
     [SerializeField] private float swarmGap = 0.15f;
@@ -21,11 +21,14 @@ public class WaveManager : MonoBehaviour
     private readonly Dictionary<EnemyKind, EnemyType> typeByKind = new Dictionary<EnemyKind, EnemyType>();
     private readonly HashSet<EnemyKind> warned = new HashSet<EnemyKind>();
     private System.Random random;
+    private List<EnemyKind> upcoming;
     private bool gameOver;
 
     public event Action<int> WaveStarted;
 
     public int CurrentWave { get; private set; }
+    public int UpcomingWave => CurrentWave + 1;
+    public IReadOnlyList<EnemyKind> Upcoming => upcoming;
     public float BreakRemaining { get; private set; }
     public bool IsInBreak { get; private set; }
     public int EarlyCallBonus => WaveRewards.EarlyCallBonus(BreakRemaining);
@@ -36,6 +39,8 @@ public class WaveManager : MonoBehaviour
 
         foreach (EnemyTypeEntry entry in enemyTypes)
             typeByKind[entry.kind] = entry.type;
+
+        upcoming = WaveGenerator.Create(1, random);
     }
 
     private IEnumerator Start()
@@ -48,10 +53,12 @@ public class WaveManager : MonoBehaviour
             yield return WaitForNextWave();
             if (gameOver) yield break;
 
+            List<EnemyKind> kinds = upcoming;
             CurrentWave++;
+            upcoming = WaveGenerator.Create(CurrentWave + 1, random);
             WaveStarted?.Invoke(CurrentWave);
 
-            yield return SpawnWave(CurrentWave);
+            yield return SpawnWave(kinds, CurrentWave);
             yield return new WaitUntil(() => gameOver || EnemyRegistry.Active.Count == 0);
             if (gameOver) yield break;
 
@@ -65,6 +72,12 @@ public class WaveManager : MonoBehaviour
 
         economyManager.Economy.AddGold(EarlyCallBonus);
         BreakRemaining = 0f;
+    }
+
+    public void AddBonusEnemies(EnemyKind kind, int count)
+    {
+        for (int i = 0; i < count; i++)
+            upcoming.Insert(random.Next(upcoming.Count + 1), kind);
     }
 
     private IEnumerator WaitForNextWave()
@@ -82,9 +95,8 @@ public class WaveManager : MonoBehaviour
         IsInBreak = false;
     }
 
-    private IEnumerator SpawnWave(int wave)
+    private IEnumerator SpawnWave(List<EnemyKind> kinds, int wave)
     {
-        List<EnemyKind> kinds = WaveGenerator.Create(wave, random);
         float interval = WaveGenerator.SpawnInterval(wave);
 
         foreach (EnemyKind kind in kinds)
@@ -100,17 +112,24 @@ public class WaveManager : MonoBehaviour
     {
         if (!typeByKind.TryGetValue(kind, out EnemyType type) || type == null)
         {
-            WarnOnce(kind);
+            WarnOnce("No enemy type assigned for " + kind + ", skipping it.", kind);
+            return;
+        }
+
+        Route route = routes.Pick(random);
+        if (route == null)
+        {
+            Debug.LogWarning("No open route to spawn on.");
             return;
         }
 
         Enemy enemy = Instantiate(type.prefab);
-        enemy.Initialize(type, wave, path, economyManager.Economy);
+        enemy.Initialize(type, wave, route.Path, economyManager.Economy);
     }
 
-    private void WarnOnce(EnemyKind kind)
+    private void WarnOnce(string message, EnemyKind kind)
     {
         if (!warned.Add(kind)) return;
-        Debug.LogWarning("No enemy type assigned for " + kind + ", skipping it.");
+        Debug.LogWarning(message);
     }
 }

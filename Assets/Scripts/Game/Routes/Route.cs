@@ -1,0 +1,32 @@
+using UnityEngine;
+
+public class Route : MonoBehaviour
+{
+    [SerializeField] private Waypoints path;
+    [SerializeField] private float weight = 1f;
+    [SerializeField] private bool startsActive = true;
+    [SerializeField] private GameObject roadVisual;
+
+    private bool active;
+    private float blockedUntil;
+
+    public Waypoints Path => path;
+    public float Weight => weight;
+    public bool IsOpen => active && Time.time >= blockedUntil;
+
+    private void Awake()
+    {
+        SetActive(startsActive);
+    }
+
+    public void SetActive(bool value)
+    {
+        active = value;
+        if (roadVisual != null) roadVisual.SetActive(value);
+    }
+
+    public void BlockFor(float seconds)
+    {
+        blockedUntil = Time.time + seconds;
+    }
+}

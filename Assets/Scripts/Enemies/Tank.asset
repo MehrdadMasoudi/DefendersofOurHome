@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
   m_Name: Tank
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
+  displayName: Grunt
+  kind: 2
   prefab: {fileID: 5402105661545764611, guid: ff0ce3f199f149042b079e9af277fdf2, type: 3}
   baseHp: 400
   speed: 0.6

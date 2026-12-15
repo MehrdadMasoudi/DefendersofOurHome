@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Frost
   prefab: {fileID: 6545588677559442031, guid: 4d5761a369efd9340bb48bf61d3f145d, type: 3}
   projectilePrefab: {fileID: 3818888333120707910, guid: 9e3276aed8a9a534dbf696c7de205b1f, type: 3}
+  damageType: 2
   cost: 75
   damage: 1
   range: 3
@@ -26,3 +27,5 @@ MonoBehaviour:
   splashRadius: 0
   slowFraction: 0.5
   slowDuration: 1.5
+  branchLevel: 3
+  branches: []

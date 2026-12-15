@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
     public static event Action<Vector3, float> Damaged;
     public static event Action<Vector3> Died;
 
+    public EnemyKind Kind => type.kind;
     public bool IsFlying => type.isFlying;
     public float Progress => mover.Progress;
     public float CurrentHp => health.Current;
@@ -50,7 +51,7 @@ public class Enemy : MonoBehaviour
         if (finished) return;
 
         float before = health.Current;
-        bool dead = health.TakeDamage(damage, (ignoreArmor ? 0f : type.armor));
+        bool dead = health.TakeDamage(damage, ignoreArmor ? 0f : type.armor);
 
         Damaged?.Invoke(transform.position, before - health.Current);
 

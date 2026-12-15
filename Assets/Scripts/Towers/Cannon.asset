@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Cannon
   prefab: {fileID: 6534021046186522637, guid: 85dc924ae93a62c4eacaaec3ba6e830c, type: 3}
   projectilePrefab: {fileID: 3818888333120707910, guid: 9e3276aed8a9a534dbf696c7de205b1f, type: 3}
+  damageType: 1
   cost: 100
   damage: 30
   range: 2.5
@@ -26,3 +27,5 @@ MonoBehaviour:
   splashRadius: 1
   slowFraction: 0
   slowDuration: 1.5
+  branchLevel: 3
+  branches: []
