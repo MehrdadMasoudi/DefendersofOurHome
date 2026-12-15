@@ -57,7 +57,7 @@ public class Projectile : MonoBehaviour
 
     private void Affect(Enemy enemy, float amount)
     {
-        if (amount > 0f) enemy.TakeDamage(amount);
+        if (amount > 0f) enemy.TakeDamage(amount, type.ignoresArmor);
 
         if (type.slowFraction > 0f && type.slowDuration > 0f)
             enemy.ApplySlow(type.slowFraction, type.slowDuration);

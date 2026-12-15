@@ -12,6 +12,7 @@ public class TowerType : ScriptableObject
     public float fireRate = 2f;
     public float projectileSpeed = 12f;
     public bool targetsAir = true;
+    public bool ignoresArmor;
     public TargetingMode defaultTargeting = TargetingMode.First;
 
     [Header("Splash")]

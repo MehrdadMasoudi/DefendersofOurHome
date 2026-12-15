@@ -14,9 +14,10 @@ public class Tower : MonoBehaviour
     public TargetingMode Mode { get; private set; }
     public int Level { get; private set; } = 1;
     public int TotalInvested { get; private set; }
+    public float RangeMultiplier { get; private set; } = 1f;
 
     public float Damage => TowerStats.Damage(type.damage, Level);
-    public float Range => TowerStats.Range(type.range, Level);
+    public float Range => TowerStats.Range(type.range, Level) * RangeMultiplier;
     public float FireRate => TowerStats.FireRate(type.fireRate, Level);
     public int UpgradeCost => TowerStats.UpgradeCost(type.cost, Level);
     public int SellValue => TowerStats.SellRefund(TotalInvested);
@@ -39,6 +40,12 @@ public class Tower : MonoBehaviour
         TotalInvested = type.cost;
         Mode = type.defaultTargeting;
         SetSelected(false);
+    }
+
+    public void SetRangeMultiplier(float multiplier)
+    {
+        RangeMultiplier = multiplier;
+        UpdateRangeIndicator();
     }
 
     public void Upgrade()

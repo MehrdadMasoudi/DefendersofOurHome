@@ -45,12 +45,12 @@ public class Enemy : MonoBehaviour
         EnemyRegistry.Add(this);
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, bool ignoreArmor = false)
     {
         if (finished) return;
 
         float before = health.Current;
-        bool dead = health.TakeDamage(damage, type.armor);
+        bool dead = health.TakeDamage(damage, (ignoreArmor ? 0f : type.armor));
 
         Damaged?.Invoke(transform.position, before - health.Current);
 

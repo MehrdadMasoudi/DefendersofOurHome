@@ -3,63 +3,57 @@ using UnityEngine;
 
 public class BuildManager : MonoBehaviour
 {
-    [SerializeField] private Waypoints path;
     [SerializeField] private EconomyManager economyManager;
-    [SerializeField] private BuildMenu menu;
+    [SerializeField] private BuildMenu buildMenu;
+    [SerializeField] private SpotMenu spotMenu;
     [SerializeField] private Camera worldCamera;
+    [SerializeField] private Transform spotsRoot;
     [SerializeField] private TowerType[] towerTypes;
+    [SerializeField] private float clickRadius = 0.7f;
 
-    [Header("Grid")]
-    [SerializeField] private float cellSize = 1f;
-    [SerializeField] private float pathBlockRadius = 0.75f;
-
-    [Header("Preview")]
-    [SerializeField] private SpriteRenderer preview;
-    [SerializeField] private RangeIndicator previewRange;
-    [SerializeField] private Color validColor = new Color(0.3f, 1f, 0.3f, 0.6f);
-    [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.6f);
-
-    private readonly Dictionary<Vector2Int, Tower> towerByCell = new Dictionary<Vector2Int, Tower>();
-    private readonly Dictionary<Tower, Vector2Int> cellByTower = new Dictionary<Tower, Vector2Int>();
-    private PlacementGrid grid;
+    private BuildSpot[] spots;
+    private float[] spotX;
+    private float[] spotY;
 
     public IReadOnlyList<TowerType> TowerTypes => towerTypes;
-    public TowerType Placing { get; private set; }
+    public BuildSpot OpenedSpot { get; private set; }
     public Tower SelectedTower { get; private set; }
 
     private void Start()
     {
         if (worldCamera == null) worldCamera = Camera.main;
 
-        grid = CreateGrid();
-        preview.gameObject.SetActive(false);
+        spots = spotsRoot.GetComponentsInChildren<BuildSpot>();
+        CacheSpotPositions();
     }
 
     private void Update()
     {
         if (Time.timeScale <= 0f) return;
-        if (PointerInput.CancelPressed || PointerInput.RightClicked) Cancel();
+
+        if (PointerInput.CancelPressed || PointerInput.RightClicked) CloseAll();
+        if (!PointerInput.LeftClicked) return;
 
         Vector2 screen = PointerInput.ScreenPosition;
-        bool overMenu = menu != null && menu.Contains(screen);
+        if (IsOverMenu(screen)) return;
 
-        if (Placing != null)
-            UpdatePlacing(screen, overMenu);
-        else if (PointerInput.LeftClicked && !overMenu)
-            Select(TowerAt(CellUnder(screen)));
+        Click(WorldPoint(screen));
     }
 
-    public void StartPlacing(TowerType type)
+    public bool Build(TowerType type)
     {
-        Select(null);
+        if (OpenedSpot == null) return false;
+        if (!economyManager.Economy.TrySpend(type.cost)) return false;
 
-        if (Placing == type)
-        {
-            StopPlacing();
-            return;
-        }
+        BuildSpot spot = OpenedSpot;
+        Tower tower = Instantiate(type.prefab, spot.Position, Quaternion.identity);
+        tower.Initialize(type);
+        tower.SetRangeMultiplier(spot.RangeMultiplier);
+        spot.Occupy(tower);
 
-        Placing = type;
+        OpenedSpot = null;
+        Select(tower);
+        return true;
     }
 
     public bool UpgradeSelected()
@@ -81,64 +75,32 @@ public class BuildManager : MonoBehaviour
         if (SelectedTower == null) return;
 
         Tower tower = SelectedTower;
-        Vector2Int cell = cellByTower[tower];
-
         economyManager.Economy.AddGold(tower.SellValue);
-        grid.Free(cell.x, cell.y);
-        towerByCell.Remove(cell);
-        cellByTower.Remove(tower);
+
+        BuildSpot spot = SpotOf(tower);
+        if (spot != null) spot.Free();
 
         Select(null);
         Destroy(tower.gameObject);
     }
 
-    private void UpdatePlacing(Vector2 screen, bool overMenu)
+    private void Click(Vector3 world)
     {
-        preview.gameObject.SetActive(!overMenu);
-        if (overMenu) return;
+        int index = SpotPicker.IndexOfNearest(world.x, world.y, spotX, spotY, clickRadius);
 
-        Vector2Int cell = CellUnder(screen);
-        bool canPlace = CanPlaceAt(cell);
-        ShowPreview(cell, canPlace);
+        CloseAll();
+        if (index < 0) return;
 
-        if (PointerInput.LeftClicked && canPlace) Place(cell);
+        BuildSpot spot = spots[index];
+
+        if (spot.Tower == null) OpenedSpot = spot;
+        else Select(spot.Tower);
     }
 
-    private bool CanPlaceAt(Vector2Int cell)
+    private void CloseAll()
     {
-        return grid.CanBuild(cell.x, cell.y) && economyManager.Economy.Gold >= Placing.cost;
-    }
-
-    private void Place(Vector2Int cell)
-    {
-        if (!economyManager.Economy.TrySpend(Placing.cost)) return;
-
-        Vector3 position = new Vector3(grid.CenterX(cell.x), grid.CenterY(cell.y), 0f);
-        Tower tower = Instantiate(Placing.prefab, position, Quaternion.identity);
-        tower.Initialize(Placing);
-
-        grid.Occupy(cell.x, cell.y);
-        towerByCell[cell] = tower;
-        cellByTower[tower] = cell;
-    }
-
-    private void ShowPreview(Vector2Int cell, bool valid)
-    {
-        preview.transform.position = new Vector3(grid.CenterX(cell.x), grid.CenterY(cell.y), 0f);
-        preview.color = valid ? validColor : invalidColor;
-        previewRange.SetRadius(Placing.range);
-    }
-
-    private void Cancel()
-    {
-        if (Placing != null) StopPlacing();
-        else Select(null);
-    }
-
-    private void StopPlacing()
-    {
-        Placing = null;
-        preview.gameObject.SetActive(false);
+        OpenedSpot = null;
+        Select(null);
     }
 
     private void Select(Tower tower)
@@ -150,31 +112,36 @@ public class BuildManager : MonoBehaviour
         if (SelectedTower != null) SelectedTower.SetSelected(true);
     }
 
-    private Tower TowerAt(Vector2Int cell)
+    private bool IsOverMenu(Vector2 screen)
     {
-        towerByCell.TryGetValue(cell, out Tower tower);
-        return tower;
+        return buildMenu.Contains(screen) || spotMenu.Contains(screen);
     }
 
-    private Vector2Int CellUnder(Vector2 screen)
+    private BuildSpot SpotOf(Tower tower)
     {
-        float depth = -worldCamera.transform.position.z;
-        Vector3 world = worldCamera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
-        return new Vector2Int(grid.CellX(world.x), grid.CellY(world.y));
-    }
-
-    private PlacementGrid CreateGrid()
-    {
-        float[] xs = new float[path.Count];
-        float[] ys = new float[path.Count];
-
-        for (int i = 0; i < path.Count; i++)
+        foreach (BuildSpot spot in spots)
         {
-            Vector3 point = path.Get(i);
-            xs[i] = point.x;
-            ys[i] = point.y;
+            if (spot.Tower == tower) return spot;
         }
 
-        return new PlacementGrid(cellSize, xs, ys, pathBlockRadius);
+        return null;
+    }
+
+    private Vector3 WorldPoint(Vector2 screen)
+    {
+        float depth = -worldCamera.transform.position.z;
+        return worldCamera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
+    }
+
+    private void CacheSpotPositions()
+    {
+        spotX = new float[spots.Length];
+        spotY = new float[spots.Length];
+
+        for (int i = 0; i < spots.Length; i++)
+        {
+            spotX[i] = spots[i].Position.x;
+            spotY[i] = spots[i].Position.y;
+        }
     }
 }
