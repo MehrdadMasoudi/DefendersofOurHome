@@ -11,8 +11,10 @@ public class BuildManager : MonoBehaviour
     [SerializeField] private TowerType[] towerTypes;
     [SerializeField] private float clickRadius = 0.7f;
 
-    private readonly List<BuildSpot> available = new List<BuildSpot>();
     private BuildSpot[] spots;
+    private BuildSpot hoveredSpot;
+    private float[] spotX;
+    private float[] spotY;
 
     public IReadOnlyList<TowerType> TowerTypes => towerTypes;
     public BuildSpot OpenedSpot { get; private set; }
@@ -23,6 +25,8 @@ public class BuildManager : MonoBehaviour
         if (worldCamera == null) worldCamera = Camera.main;
 
         spots = spotsRoot.GetComponentsInChildren<BuildSpot>(true);
+        spotX = new float[spots.Length];
+        spotY = new float[spots.Length];
     }
 
     private void Update()
@@ -30,10 +34,13 @@ public class BuildManager : MonoBehaviour
         if (Time.timeScale <= 0f) return;
 
         if (PointerInput.CancelPressed || PointerInput.RightClicked) CloseAll();
-        if (!PointerInput.LeftClicked) return;
 
         Vector2 screen = PointerInput.ScreenPosition;
-        if (IsOverMenu(screen)) return;
+        bool overMenu = IsOverMenu(screen);
+
+        UpdateHover(screen, overMenu);
+
+        if (!PointerInput.LeftClicked || overMenu) return;
 
         Click(WorldPoint(screen));
     }
@@ -51,6 +58,8 @@ public class BuildManager : MonoBehaviour
 
         OpenedSpot = null;
         Select(tower);
+
+        FeelEvents.RaiseTowerBuilt(tower);
         return true;
     }
 
@@ -83,12 +92,27 @@ public class BuildManager : MonoBehaviour
 
         Tower tower = SelectedTower;
         economyManager.Economy.AddGold(tower.SellValue);
+        FeelEvents.RaiseTowerSold(tower.transform.position);
 
         BuildSpot spot = SpotOf(tower);
         if (spot != null) spot.Free();
 
         Select(null);
         Destroy(tower.gameObject);
+    }
+
+    private void UpdateHover(Vector2 screen, bool overMenu)
+    {
+        bool canHover = !overMenu && OpenedSpot == null;
+        BuildSpot spot = canHover ? NearestAvailableSpot(WorldPoint(screen)) : null;
+
+        if (spot == hoveredSpot) return;
+
+        if (hoveredSpot != null) hoveredSpot.SetHovered(false);
+
+        hoveredSpot = spot;
+
+        if (hoveredSpot != null) hoveredSpot.SetHovered(true);
     }
 
     private void Click(Vector3 world)
@@ -104,24 +128,15 @@ public class BuildManager : MonoBehaviour
 
     private BuildSpot NearestAvailableSpot(Vector3 world)
     {
-        available.Clear();
-
-        foreach (BuildSpot spot in spots)
+        for (int i = 0; i < spots.Length; i++)
         {
-            if (spot.gameObject.activeInHierarchy) available.Add(spot);
+            bool active = spots[i].gameObject.activeInHierarchy;
+            spotX[i] = active ? spots[i].Position.x : float.MaxValue;
+            spotY[i] = active ? spots[i].Position.y : float.MaxValue;
         }
 
-        float[] xs = new float[available.Count];
-        float[] ys = new float[available.Count];
-
-        for (int i = 0; i < available.Count; i++)
-        {
-            xs[i] = available[i].Position.x;
-            ys[i] = available[i].Position.y;
-        }
-
-        int index = SpotPicker.IndexOfNearest(world.x, world.y, xs, ys, clickRadius);
-        return index < 0 ? null : available[index];
+        int index = SpotPicker.IndexOfNearest(world.x, world.y, spotX, spotY, clickRadius);
+        return index < 0 ? null : spots[index];
     }
 
     private void CloseAll()

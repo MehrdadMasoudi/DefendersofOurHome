@@ -10,8 +10,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 500488894629759818, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
       propertyPath: m_Name
-      value: Tower
+      value: Frost
       objectReference: {fileID: 0}
+    - target: {fileID: 4014515568261682180, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1741004194300922800, guid: f09c4559604d864428eb268b72099a56, type: 3}
     - target: {fileID: 6016057812024416910, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

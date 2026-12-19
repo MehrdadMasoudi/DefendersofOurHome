@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 500488894629759818, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
       propertyPath: m_Name
-      value: Tower
+      value: Cannon
       objectReference: {fileID: 0}
     - target: {fileID: 6016057812024416910, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
       propertyPath: m_LocalPosition.x

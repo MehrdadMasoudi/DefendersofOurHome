@@ -14,10 +14,13 @@ public class Enemy : MonoBehaviour
     public static event Action<Vector3, float> Damaged;
     public static event Action<Vector3> Died;
 
+    public event Action DamageTaken;
+
     public EnemyKind Kind => type.kind;
     public bool IsFlying => type.isFlying;
     public float Progress => mover.Progress;
     public float CurrentHp => health.Current;
+    public float HealthFraction => health == null ? 1f : health.Current / health.Max;
 
     private void Awake()
     {
@@ -52,8 +55,10 @@ public class Enemy : MonoBehaviour
 
         float before = health.Current;
         bool dead = health.TakeDamage(damage, ignoreArmor ? 0f : type.armor);
+        float dealt = before - health.Current;
 
-        Damaged?.Invoke(transform.position, before - health.Current);
+        Damaged?.Invoke(transform.position, dealt);
+        if (dealt > 0f) DamageTaken?.Invoke();
 
         if (dead) Kill();
     }
@@ -68,6 +73,7 @@ public class Enemy : MonoBehaviour
     {
         finished = true;
         economy.AddGold(reward);
+        FeelEvents.RaiseGoldGained(transform.position, reward);
         Died?.Invoke(transform.position);
         Remove();
     }
@@ -78,6 +84,7 @@ public class Enemy : MonoBehaviour
 
         finished = true;
         economy.LoseLives(type.leakDamage);
+        FeelEvents.RaiseEnemyLeaked(transform.position, type.leakDamage);
         Remove();
     }
 

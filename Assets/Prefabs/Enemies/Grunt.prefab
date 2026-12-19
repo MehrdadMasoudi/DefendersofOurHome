@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7721700915943636098}
   - component: {fileID: 9143219154726770010}
   - component: {fileID: 8213994556964884182}
+  - component: {fileID: -1954515439301231657}
   m_Layer: 0
   m_Name: Grunt
   m_TagString: Untagged
@@ -28,9 +29,9 @@ Transform:
   m_GameObject: {fileID: 5647425296869988421}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4, y: 1.78, z: 0}
-  m_LocalScale: {x: 0.69594, y: 0.69594, z: 0.69594}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -83,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 5539851184994975433, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -119,3 +120,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15caf9f6f04c1e9409f95503a1554cb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::Enemy
+--- !u!114 &-1954515439301231657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5647425296869988421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78d4676b8d39b8747bd97142eac50382, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::DirectionalSprite
+  spriteRenderer: {fileID: 7721700915943636098}
+  sideSprite: {fileID: 5539851184994975433, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
+  upSprite: {fileID: 6126239939979133127, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
+  downSprite: {fileID: 6126239939979133127, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
+  sideFacesRight: 1
+  verticalBias: 1.1

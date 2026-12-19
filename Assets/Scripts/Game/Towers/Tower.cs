@@ -10,6 +10,9 @@ public class Tower : MonoBehaviour
     private readonly List<TargetCandidate> candidates = new List<TargetCandidate>();
     private float cooldown;
 
+    public event Action<Vector3> Fired;
+    public event Action Upgraded;
+
     public TowerType Type => type;
     public TowerBranch Branch { get; private set; }
     public TargetingMode Mode { get; private set; }
@@ -62,6 +65,7 @@ public class Tower : MonoBehaviour
         TotalInvested += UpgradeCost;
         Level++;
         UpdateRangeIndicator();
+        AnnounceUpgrade();
     }
 
     public void ChooseBranch(TowerBranch branch)
@@ -71,6 +75,7 @@ public class Tower : MonoBehaviour
         Branch = branch;
         TotalInvested += branch.cost;
         UpdateRangeIndicator();
+        AnnounceUpgrade();
     }
 
     public void CycleMode()
@@ -125,6 +130,15 @@ public class Tower : MonoBehaviour
     {
         Projectile projectile = Instantiate(type.projectilePrefab, transform.position, Quaternion.identity);
         projectile.Launch(target, Damage, CreateProfile());
+
+        Fired?.Invoke(target.transform.position);
+        FeelEvents.RaiseTowerFired(this);
+    }
+
+    private void AnnounceUpgrade()
+    {
+        Upgraded?.Invoke();
+        FeelEvents.RaiseTowerUpgraded(this);
     }
 
     private AttackProfile CreateProfile()

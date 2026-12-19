@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class GameFlow : MonoBehaviour
 {
+    private const float FadeSeconds = 0.3f;
     private static readonly BestScore Best = new BestScore();
 
     [SerializeField] private EconomyManager economyManager;
@@ -11,6 +12,7 @@ public class GameFlow : MonoBehaviour
 
     private GUIStyle centered;
     private Action pending;
+    private float overlayStart;
     private bool paused;
     private bool gameOver;
     private bool newBest;
@@ -18,7 +20,7 @@ public class GameFlow : MonoBehaviour
 
     private void Start()
     {
-        Time.timeScale = 1f;
+        Time.timeScale = GameSpeed.Multiplier;
         economyManager.Economy.LivesDepleted += OnGameOver;
     }
 
@@ -31,7 +33,10 @@ public class GameFlow : MonoBehaviour
     {
         RunPending();
 
-        if (!gameOver && PointerInput.PausePressed) SetPaused(!paused);
+        if (gameOver) return;
+
+        if (PointerInput.PausePressed) SetPaused(!paused);
+        if (PointerInput.SpeedPressed && !paused) CycleSpeed();
     }
 
     private void RunPending()
@@ -46,12 +51,20 @@ public class GameFlow : MonoBehaviour
     private void SetPaused(bool value)
     {
         paused = value;
-        Time.timeScale = paused ? 0f : 1f;
+        overlayStart = Time.unscaledTime;
+        Time.timeScale = paused ? 0f : GameSpeed.Multiplier;
+    }
+
+    private void CycleSpeed()
+    {
+        GameSpeed.Cycle();
+        Time.timeScale = GameSpeed.Multiplier;
     }
 
     private void OnGameOver()
     {
         gameOver = true;
+        overlayStart = Time.unscaledTime;
         reachedWave = waveManager.CurrentWave;
         newBest = Best.Submit(reachedWave);
         Time.timeScale = 0f;
@@ -59,7 +72,7 @@ public class GameFlow : MonoBehaviour
 
     private void Restart()
     {
-        Time.timeScale = 1f;
+        Time.timeScale = GameSpeed.Multiplier;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -71,13 +84,16 @@ public class GameFlow : MonoBehaviour
 
         if (gameOver) DrawGameOver();
         else if (paused) DrawPaused();
-        else DrawPauseButton();
+        else DrawTopButtons();
     }
 
-    private void DrawPauseButton()
+    private void DrawTopButtons()
     {
         if (GUI.Button(new Rect(Screen.width / 2f - 90f, 10f, 180f, 44f), "Pause (P)"))
             pending = () => SetPaused(true);
+
+        if (GUI.Button(new Rect(Screen.width / 2f + 100f, 10f, 150f, 44f), "Speed x" + GameSpeed.Level + " (F)"))
+            pending = CycleSpeed;
     }
 
     private void DrawPaused()
@@ -106,10 +122,12 @@ public class GameFlow : MonoBehaviour
 
     private void BeginOverlay()
     {
-        GUI.color = new Color(0f, 0f, 0f, 0.6f);
-        GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
-        GUI.color = Color.white;
+        float fade = Mathf.Clamp01((Time.unscaledTime - overlayStart) / FadeSeconds);
 
+        GUI.color = new Color(0f, 0f, 0f, 0.6f * fade);
+        GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
+
+        GUI.color = new Color(1f, 1f, 1f, fade);
         GUI.Button(new Rect(0f, 0f, Screen.width, Screen.height), GUIContent.none, GUIStyle.none);
 
         Rect panel = new Rect(Screen.width / 2f - 200f, Screen.height / 2f - 160f, 400f, 320f);
@@ -119,6 +137,7 @@ public class GameFlow : MonoBehaviour
     private void EndOverlay()
     {
         GUILayout.EndArea();
+        GUI.color = Color.white;
     }
 
     private void Title(string text)

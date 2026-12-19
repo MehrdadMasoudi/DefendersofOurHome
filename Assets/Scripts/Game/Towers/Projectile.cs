@@ -23,11 +23,18 @@ public class Projectile : MonoBehaviour
     {
         if (target != null) aimPoint = target.transform.position;
 
+        FaceAim();
         transform.position = Vector3.MoveTowards(transform.position, aimPoint, profile.Speed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, aimPoint) > 0.01f) return;
 
         Hit();
+    }
+
+    private void FaceAim()
+    {
+        Vector3 direction = aimPoint - transform.position;
+        if (direction.sqrMagnitude > 0.0001f) transform.right = direction;
     }
 
     private void Hit()
@@ -40,6 +47,8 @@ public class Projectile : MonoBehaviour
 
     private void HitTarget()
     {
+        FeelEvents.RaiseProjectileImpact(transform.position);
+
         if (target != null) Affect(target, damage);
     }
 
@@ -56,6 +65,8 @@ public class Projectile : MonoBehaviour
 
             Affect(enemy, SplashMath.Damage(damage, enemy == target));
         }
+
+        FeelEvents.RaiseExplosion(aimPoint, profile.SplashRadius);
 
         if (CameraShake.Instance != null) CameraShake.Instance.Shake(ShakeMagnitude, ShakeDuration);
     }
