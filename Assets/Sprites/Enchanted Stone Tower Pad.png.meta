@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: 544dc0ad1cf4ddb4cafcba87db683430
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5356925019529810823
+    second: Enchanted Stone Tower Pad_0
+  - first:
+      213: -4240107412052172502
+    second: Enchanted Stone Tower Pad_1
+  - first:
+      213: -881135915964715199
+    second: Enchanted Stone Tower Pad_2
+  - first:
+      213: -523504033970678986
+    second: Enchanted Stone Tower Pad_3
+  - first:
+      213: -1546974645555748341
+    second: Enchanted Stone Tower Pad_4
+  - first:
+      213: -7196591781446411450
+    second: Enchanted Stone Tower Pad_5
+  - first:
+      213: -8540205281592367182
+    second: Enchanted Stone Tower Pad_6
+  - first:
+      213: 3472716832736178258
+    second: Enchanted Stone Tower Pad_7
+  - first:
+      213: 8985597072097125232
+    second: Enchanted Stone Tower Pad_8
+  - first:
+      213: 1477264474750451160
+    second: Enchanted Stone Tower Pad_9
+  - first:
+      213: -1674608416708995598
+    second: Enchanted Stone Tower Pad_10
+  - first:
+      213: 8604549833719045304
+    second: Enchanted Stone Tower Pad_11
+  - first:
+      213: -4274598894266615134
+    second: Enchanted Stone Tower Pad_12
+  - first:
+      213: -6654836527430187361
+    second: Enchanted Stone Tower Pad_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 600
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1499
+        height: 1006
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ce582b31168a5b0800000000000000
+      internalID: -5356925019529810823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_1
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 931
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21212716cc1825c0800000000000000
+      internalID: -4240107412052172502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_2
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 803
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14fa51a8d8395c3f0800000000000000
+      internalID: -881135915964715199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 493
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63391b0dad32cb8f0800000000000000
+      internalID: -523504033970678986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_4
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 455
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b022d1f81ca088ae0800000000000000
+      internalID: -1546974645555748341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_5
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 406
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b146967e1902c90800000000000000
+      internalID: -7196591781446411450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_6
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 383
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7a5c95b881b7980800000000000000
+      internalID: -8540205281592367182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 227
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25072c46f81913030800000000000000
+      internalID: 3472716832736178258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_8
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 223
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 073a329ede043bc70800000000000000
+      internalID: 8985597072097125232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_9
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 44
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddfdc0863c408410800000000000000
+      internalID: 1477264474750451160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_10
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 12
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f55e28748892c8e0800000000000000
+      internalID: -1674608416708995598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_11
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 15
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc58f22c70896770800000000000000
+      internalID: 8604549833719045304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_12
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 15
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aaf5f514f29da4c0800000000000000
+      internalID: -4274598894266615134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Stone Tower Pad_13
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 15
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96ca38ef6545a3a0800000000000000
+      internalID: -6654836527430187361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Enchanted Stone Tower Pad_0: -5356925019529810823
+      Enchanted Stone Tower Pad_1: -4240107412052172502
+      Enchanted Stone Tower Pad_10: -1674608416708995598
+      Enchanted Stone Tower Pad_11: 8604549833719045304
+      Enchanted Stone Tower Pad_12: -4274598894266615134
+      Enchanted Stone Tower Pad_13: -6654836527430187361
+      Enchanted Stone Tower Pad_2: -881135915964715199
+      Enchanted Stone Tower Pad_3: -523504033970678986
+      Enchanted Stone Tower Pad_4: -1546974645555748341
+      Enchanted Stone Tower Pad_5: -7196591781446411450
+      Enchanted Stone Tower Pad_6: -8540205281592367182
+      Enchanted Stone Tower Pad_7: 3472716832736178258
+      Enchanted Stone Tower Pad_8: 8985597072097125232
+      Enchanted Stone Tower Pad_9: 1477264474750451160
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
