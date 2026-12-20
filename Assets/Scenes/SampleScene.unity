@@ -267,8 +267,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a22d68f489c61043a8185b8f000c6de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::ImpactEffects
-  particleSprite: {fileID: 0}
-  ringSprite: {fileID: 0}
+  particleSprite: {fileID: 7482667652216324306, guid: 73bfd33b55388a648b8bf4abbd92b289, type: 3}
+  ringSprite: {fileID: -2413806693520163455, guid: 58b770b0d57606d41bd3b544fc89fb04, type: 3}
   sparkColor: {r: 1, g: 0.9, b: 0.5, a: 1}
   explosionColor: {r: 1, g: 0.6, b: 0.2, a: 0.8}
   sparkCount: 4
@@ -283,11 +283,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 184395271}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b47bcad5ae5ee049aa9db280b274a7c, type: 3}
+  m_Script: {fileID: 11500000, guid: e9e46fc4173943a4eabaa068b4a98f8e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::GameFlow
-  economyManager: {fileID: 184395272}
-  waveManager: {fileID: 184395273}
+  m_EditorClassIdentifier: TowerDefinition.Core::HitEffects
+  particleSprite: {fileID: 7482667652216324306, guid: 73bfd33b55388a648b8bf4abbd92b289, type: 3}
+  color: {r: 1, g: 0.8, b: 0.3, a: 1}
+  particlesPerBurst: 8
+  speed: 2.5
+  lifetime: 0.4
+  size: 0.12
 --- !u!1 &187562092
 GameObject:
   m_ObjectHideFlags: 0
@@ -595,6 +599,69 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1716266748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &589691231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 589691233}
+  - component: {fileID: 589691232}
+  - component: {fileID: 589691234}
+  m_Layer: 0
+  m_Name: GUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &589691232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589691231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b47bcad5ae5ee049aa9db280b274a7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::GameFlow
+  economyManager: {fileID: 184395272}
+  waveManager: {fileID: 184395273}
+--- !u!4 &589691233
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589691231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.64758, y: -6.06964, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &589691234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589691231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd9f0c1ca2ac01b40843bf979fac8f0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::DebugHud
+  economyManager: {fileID: 184395272}
+  waveManager: {fileID: 184395273}
+  countSpeed: 8
+  tintSeconds: 0.35
 --- !u!1 &643430920
 GameObject:
   m_ObjectHideFlags: 0
@@ -9937,3 +10004,4 @@ SceneRoots:
   - {fileID: 821962764}
   - {fileID: 1360200945}
   - {fileID: 1694020750}
+  - {fileID: 589691233}
