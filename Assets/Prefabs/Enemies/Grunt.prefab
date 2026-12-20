@@ -220,7 +220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyHealthBar
   enemy: {fileID: 8213994556964884182}
-  barSprite: {fileID: 0}
+  barSprite: {fileID: 7482667652216324306, guid: 73bfd33b55388a648b8bf4abbd92b289, type: 3}
   size: {x: 0.6, y: 0.08}
   offset: {x: 0, y: 0.55, z: 0}
   backColor: {r: 0.1, g: 0.1, b: 0.15, a: 0.8}

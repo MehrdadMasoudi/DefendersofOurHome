@@ -22,6 +22,7 @@ public class ExpandingRing : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = sprite;
+        spriteRenderer.sortingLayerName = "Towers";
         spriteRenderer.sortingOrder = 40;
 
         color = ringColor;

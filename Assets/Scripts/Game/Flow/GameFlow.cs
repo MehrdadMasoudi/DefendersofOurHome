@@ -122,15 +122,25 @@ public class GameFlow : MonoBehaviour
 
     private void BeginOverlay()
     {
-        float fade = Mathf.Clamp01((Time.unscaledTime - overlayStart) / FadeSeconds);
+        float fade = Mathf.Clamp01(
+        (Time.unscaledTime - overlayStart) / FadeSeconds
+        );
 
         GUI.color = new Color(0f, 0f, 0f, 0.6f * fade);
-        GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
+        GUI.DrawTexture(
+            new Rect(0f, 0f, Screen.width, Screen.height),
+            Texture2D.whiteTexture
+        );
 
         GUI.color = new Color(1f, 1f, 1f, fade);
-        GUI.Button(new Rect(0f, 0f, Screen.width, Screen.height), GUIContent.none, GUIStyle.none);
 
-        Rect panel = new Rect(Screen.width / 2f - 200f, Screen.height / 2f - 160f, 400f, 320f);
+        Rect panel = new Rect(
+            Screen.width / 2f - 200f,
+            Screen.height / 2f - 160f,
+            400f,
+            320f
+        );
+
         GUILayout.BeginArea(panel, GUI.skin.box);
     }
 

@@ -15,6 +15,7 @@ public static class ParticleSpawner
             SpriteRenderer spriteRenderer = go.AddComponent<SpriteRenderer>();
             spriteRenderer.sprite = sprite;
             spriteRenderer.color = color;
+            spriteRenderer.sortingLayerName = "Towers";
             spriteRenderer.sortingOrder = 50;
 
             Vector2 velocity = Random.insideUnitCircle.normalized * speed * Random.Range(0.5f, 1f);
