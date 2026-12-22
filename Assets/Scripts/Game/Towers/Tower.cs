@@ -4,14 +4,22 @@ using UnityEngine;
 
 public class Tower : MonoBehaviour
 {
+    private const float CurseFireRateMultiplier = 0.5f;
+
     [SerializeField] private TowerType type;
     [SerializeField] private RangeIndicator rangeIndicator;
+    [SerializeField] private float collapseSeconds = 0.8f;
 
     private readonly List<TargetCandidate> candidates = new List<TargetCandidate>();
     private float cooldown;
+    private float curseRemaining;
+    private bool collapsing;
 
     public event Action<Vector3> Fired;
     public event Action Upgraded;
+    public event Action Cursed;
+    public event Action CurseEnded;
+    public event Action Collapsing;
 
     public TowerType Type => type;
     public TowerBranch Branch { get; private set; }
@@ -20,11 +28,16 @@ public class Tower : MonoBehaviour
     public int TotalInvested { get; private set; }
     public float RangeMultiplier { get; private set; } = 1f;
 
+    public bool IsCursed => curseRemaining > 0f;
+    public float CurseRemaining => curseRemaining;
     public bool CanChooseBranch => Branch == null && Level >= type.branchLevel && type.branches != null && type.branches.Length > 0;
 
-    public float Damage => TowerStats.Damage(type.damage, Level) * BranchDamageMultiplier + BranchExtraDamage;
-    public float Range => TowerStats.Range(type.range, Level) * RangeMultiplier * BranchRangeMultiplier;
-    public float FireRate => TowerStats.FireRate(type.fireRate, Level) * BranchFireRateMultiplier;
+    public float Damage => DamageAt(Level);
+    public float Range => RangeAt(Level);
+    public float FireRate => FireRateAt(Level);
+    public float NextLevelDamage => DamageAt(Level + 1);
+    public float NextLevelRange => RangeAt(Level + 1);
+    public float NextLevelFireRate => FireRateAt(Level + 1);
     public int UpgradeCost => TowerStats.UpgradeCost(type.cost, Level);
     public int SellValue => TowerStats.SellRefund(TotalInvested);
 
@@ -78,6 +91,26 @@ public class Tower : MonoBehaviour
         AnnounceUpgrade();
     }
 
+    public void Curse(float seconds)
+    {
+        if (collapsing) return;
+
+        bool wasCursed = IsCursed;
+        curseRemaining = Mathf.Max(curseRemaining, seconds);
+
+        if (!wasCursed) Cursed?.Invoke();
+    }
+
+    public void Collapse()
+    {
+        if (collapsing) return;
+
+        collapsing = true;
+        SetSelected(false);
+        Collapsing?.Invoke();
+        Destroy(gameObject, collapseSeconds);
+    }
+
     public void CycleMode()
     {
         int modeCount = Enum.GetValues(typeof(TargetingMode)).Length;
@@ -92,8 +125,29 @@ public class Tower : MonoBehaviour
         if (selected) UpdateRangeIndicator();
     }
 
+    private float DamageAt(int level)
+    {
+        float scaled = TowerStats.Damage(type.damage, level) * BranchDamageMultiplier + BranchExtraDamage;
+        return scaled * Modifiers.Current.DamageMultiplier(type.damageType);
+    }
+
+    private float RangeAt(int level)
+    {
+        return TowerStats.Range(type.range, level) * RangeMultiplier * BranchRangeMultiplier;
+    }
+
+    private float FireRateAt(int level)
+    {
+        float rate = TowerStats.FireRate(type.fireRate, level) * BranchFireRateMultiplier;
+        return IsCursed ? rate * CurseFireRateMultiplier : rate;
+    }
+
     private void Update()
     {
+        if (collapsing) return;
+
+        TickCurse();
+
         cooldown -= Time.deltaTime;
         if (cooldown > 0f) return;
 
@@ -102,6 +156,17 @@ public class Tower : MonoBehaviour
 
         Shoot(target);
         cooldown = 1f / FireRate;
+    }
+
+    private void TickCurse()
+    {
+        if (curseRemaining <= 0f) return;
+
+        curseRemaining -= Time.deltaTime;
+        if (curseRemaining > 0f) return;
+
+        curseRemaining = 0f;
+        CurseEnded?.Invoke();
     }
 
     private Enemy FindTarget()

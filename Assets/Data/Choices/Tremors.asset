@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3253253a308ca448875a18824ca67e0, type: 3}
+  m_Name: Tremors
+  m_EditorClassIdentifier: TowerDefinition.Core::ChoiceEvent
+  title: Tremors
+  description: The ground shakes beneath your towers.
+  weight: 1
+  minWave: 3
+  minTowers: 2
+  minEmptySpots: 0
+  minGold: 0
+  options:
+  - label: Repair the ground
+    description: 
+    effects:
+    - kind: 1
+      amount: 150
+      count: 1
+      seconds: 15
+      damageType: 0
+      enemyKind: 4
+  - label: Brace for it
+    description: 
+    effects:
+    - kind: 4
+      amount: 0
+      count: 1
+      seconds: 15
+      damageType: 0
+      enemyKind: 4

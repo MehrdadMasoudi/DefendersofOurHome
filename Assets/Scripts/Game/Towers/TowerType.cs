@@ -4,6 +4,8 @@ using UnityEngine;
 public class TowerType : ScriptableObject
 {
     public string displayName = "Arrow";
+    [TextArea] public string description;
+    public Sprite icon;
     public Tower prefab;
     public Projectile projectilePrefab;
     public DamageType damageType = DamageType.Pierce;

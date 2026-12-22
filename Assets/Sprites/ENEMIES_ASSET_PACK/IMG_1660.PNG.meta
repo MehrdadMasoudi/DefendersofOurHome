@@ -156,37 +156,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_1660_0
-      rect:
-        serializedVersion: 2
-        x: 80
-        y: 625
-        width: 147
-        height: 249
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9605956842d26ceb0800000000000000
-      internalID: -4700019526218461079
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: IMG_1660_1
       rect:
         serializedVersion: 2
-        x: 166
-        y: 533
-        width: 595
-        height: 452
+        x: 304
+        y: 589
+        width: 363
+        height: 395
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +181,12 @@ TextureImporter:
       name: IMG_1660_2
       rect:
         serializedVersion: 2
-        x: 768
-        y: 71
-        width: 747
-        height: 908
+        x: 911
+        y: 584
+        width: 316
+        height: 394
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +203,12 @@ TextureImporter:
       name: IMG_1660_3
       rect:
         serializedVersion: 2
-        x: 783
-        y: 671
-        width: 10
-        height: 17
+        x: 784
+        y: 672
+        width: 8
+        height: 15
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +225,12 @@ TextureImporter:
       name: IMG_1660_4
       rect:
         serializedVersion: 2
-        x: 1248
-        y: 642
-        width: 7
-        height: 6
+        x: 1249
+        y: 643
+        width: 5
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +247,12 @@ TextureImporter:
       name: IMG_1660_5
       rect:
         serializedVersion: 2
-        x: 622
-        y: 594
-        width: 13
-        height: 16
+        x: 623
+        y: 595
+        width: 11
+        height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +269,12 @@ TextureImporter:
       name: IMG_1660_6
       rect:
         serializedVersion: 2
-        x: 576
-        y: 495
-        width: 15
-        height: 18
+        x: 577
+        y: 496
+        width: 13
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -310,59 +288,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: IMG_1660_7
-      rect:
-        serializedVersion: 2
-        x: 1264
-        y: 505
-        width: 15
-        height: 47
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 709d03c9607610260800000000000000
-      internalID: 7062038968781560071
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IMG_1660_8
-      rect:
-        serializedVersion: 2
-        x: 1277
-        y: 518
-        width: 14
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c7553fcd071858580800000000000000
-      internalID: -8825505573019363972
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: IMG_1660_9
       rect:
         serializedVersion: 2
-        x: 70
-        y: 47
-        width: 693
-        height: 438
+        x: 254
+        y: 78
+        width: 508
+        height: 406
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +313,12 @@ TextureImporter:
       name: IMG_1660_10
       rect:
         serializedVersion: 2
-        x: 864
-        y: 0
-        width: 398
-        height: 470
+        x: 865
+        y: 52
+        width: 392
+        height: 417
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,7 +335,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3db0071dc864358469933f582858f9c4
     internalID: 0
     vertices: []
     indices: 
@@ -409,11 +343,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       IMG_1660_0: -4700019526218461079
       IMG_1660_1: -5912126790605319381
       IMG_1660_10: 7483018049010802065
+      IMG_1660_11: 777541894
       IMG_1660_2: -3829703869611863217
       IMG_1660_3: -4741689657537594379
       IMG_1660_4: 5754890599755721985

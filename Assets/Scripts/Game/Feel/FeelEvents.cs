@@ -7,6 +7,7 @@ public static class FeelEvents
     public static event Action<Tower> TowerUpgraded;
     public static event Action<Tower> TowerFired;
     public static event Action<Vector3> TowerSold;
+    public static event Action<Vector3> TowerDestroyed;
     public static event Action<Vector3> ProjectileImpact;
     public static event Action<Vector3, float> Explosion;
     public static event Action<Vector3, int> GoldGained;
@@ -30,6 +31,11 @@ public static class FeelEvents
     public static void RaiseTowerSold(Vector3 position)
     {
         TowerSold?.Invoke(position);
+    }
+
+    public static void RaiseTowerDestroyed(Vector3 position)
+    {
+        TowerDestroyed?.Invoke(position);
     }
 
     public static void RaiseProjectileImpact(Vector3 position)

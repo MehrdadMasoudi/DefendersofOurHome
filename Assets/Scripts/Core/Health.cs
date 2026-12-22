@@ -25,4 +25,11 @@ public class Health
         Died?.Invoke();
         return true;
     }
+
+    public void Heal(float amount)
+    {
+        if (IsDead || amount <= 0f) return;
+
+        Current = Math.Min(Max, Current + amount);
+    }
 }

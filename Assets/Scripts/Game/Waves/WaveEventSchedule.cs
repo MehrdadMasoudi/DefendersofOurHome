@@ -18,8 +18,6 @@ public class WaveEventSchedule : MonoBehaviour
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private Entry[] entries;
 
-    public event Action<string> Announced;
-
     private void OnEnable()
     {
         waveManager.WaveStarted += OnWaveStarted;
@@ -44,7 +42,7 @@ public class WaveEventSchedule : MonoBehaviour
 
     private void Fire(string message, UnityEvent action)
     {
-        if (!string.IsNullOrEmpty(message)) Announced?.Invoke(message);
+        Announcements.Show(message);
         if (action != null) action.Invoke();
     }
 }

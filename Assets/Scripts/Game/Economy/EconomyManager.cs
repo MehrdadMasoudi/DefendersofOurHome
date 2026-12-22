@@ -9,6 +9,8 @@ public class EconomyManager : MonoBehaviour
 
     private void Awake()
     {
+        Modifiers.Reset();
+
         Economy = new Economy(startingGold, startingLives);
         Economy.LivesDepleted += () => Debug.Log("Game over");
     }

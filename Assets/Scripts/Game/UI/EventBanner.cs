@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class EventBanner : MonoBehaviour
 {
-    [SerializeField] private WaveEventSchedule schedule;
     [SerializeField] private float showSeconds = 4f;
     [SerializeField] private Color color = new Color(1f, 0.6f, 0.2f);
 
@@ -12,12 +11,12 @@ public class EventBanner : MonoBehaviour
 
     private void OnEnable()
     {
-        if (schedule != null) schedule.Announced += Show;
+        Announcements.Raised += Show;
     }
 
     private void OnDisable()
     {
-        if (schedule != null) schedule.Announced -= Show;
+        Announcements.Raised -= Show;
     }
 
     private void Show(string text)

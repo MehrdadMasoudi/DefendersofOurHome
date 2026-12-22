@@ -4,8 +4,8 @@ using UnityEngine;
 public class BuildManager : MonoBehaviour
 {
     [SerializeField] private EconomyManager economyManager;
-    [SerializeField] private BuildMenu buildMenu;
-    [SerializeField] private SpotMenu spotMenu;
+    [SerializeField] private RadialMenu radialMenu;
+    [SerializeField] private ChoicePanel choicePanel;
     [SerializeField] private Camera worldCamera;
     [SerializeField] private Transform spotsRoot;
     [SerializeField] private TowerType[] towerTypes;
@@ -20,6 +20,9 @@ public class BuildManager : MonoBehaviour
     public BuildSpot OpenedSpot { get; private set; }
     public Tower SelectedTower { get; private set; }
 
+    public int TowerCount => CountSpots(spot => spot.Tower != null);
+    public int EmptySpotCount => CountSpots(spot => spot.Tower == null && !spot.IsRuined);
+
     private void Start()
     {
         if (worldCamera == null) worldCamera = Camera.main;
@@ -27,16 +30,19 @@ public class BuildManager : MonoBehaviour
         spots = spotsRoot.GetComponentsInChildren<BuildSpot>(true);
         spotX = new float[spots.Length];
         spotY = new float[spots.Length];
+
+        WarnAboutCrowdedSpots();
     }
 
     private void Update()
     {
         if (Time.timeScale <= 0f) return;
+        if (choicePanel != null && choicePanel.IsOpen) return;
 
         if (PointerInput.CancelPressed || PointerInput.RightClicked) CloseAll();
 
         Vector2 screen = PointerInput.ScreenPosition;
-        bool overMenu = IsOverMenu(screen);
+        bool overMenu = radialMenu.Contains(screen);
 
         UpdateHover(screen, overMenu);
 
@@ -47,7 +53,7 @@ public class BuildManager : MonoBehaviour
 
     public bool Build(TowerType type)
     {
-        if (OpenedSpot == null) return false;
+        if (OpenedSpot == null || OpenedSpot.IsRuined) return false;
         if (!economyManager.Economy.TrySpend(type.cost)) return false;
 
         BuildSpot spot = OpenedSpot;
@@ -60,6 +66,16 @@ public class BuildManager : MonoBehaviour
         Select(tower);
 
         FeelEvents.RaiseTowerBuilt(tower);
+        return true;
+    }
+
+    public bool ClearRuins()
+    {
+        if (OpenedSpot == null || !OpenedSpot.IsRuined) return false;
+        if (!economyManager.Economy.TrySpend(OpenedSpot.ClearCost)) return false;
+
+        OpenedSpot.ClearRuins();
+        OpenedSpot = null;
         return true;
     }
 
@@ -101,6 +117,85 @@ public class BuildManager : MonoBehaviour
         Destroy(tower.gameObject);
     }
 
+    public void DestroyTowers(int count, string spotId)
+    {
+        List<BuildSpot> candidates = SpotsWithTowers(spotId, false);
+
+        for (int i = 0; i < count && candidates.Count > 0; i++)
+        {
+            int index = Random.Range(0, candidates.Count);
+            Collapse(candidates[index]);
+            candidates.RemoveAt(index);
+        }
+    }
+
+    public void CurseTowers(int count, float seconds)
+    {
+        List<BuildSpot> candidates = SpotsWithTowers(string.Empty, true);
+
+        for (int i = 0; i < count && candidates.Count > 0; i++)
+        {
+            int index = Random.Range(0, candidates.Count);
+            candidates[index].Tower.Curse(seconds);
+            candidates.RemoveAt(index);
+        }
+    }
+
+    public void DisableSpots(int count)
+    {
+        List<BuildSpot> candidates = new List<BuildSpot>();
+
+        foreach (BuildSpot spot in spots)
+        {
+            if (spot.gameObject.activeInHierarchy && spot.Tower == null && !spot.IsRuined) candidates.Add(spot);
+        }
+
+        for (int i = 0; i < count && candidates.Count > 0; i++)
+        {
+            int index = Random.Range(0, candidates.Count);
+            candidates[index].gameObject.SetActive(false);
+            candidates.RemoveAt(index);
+        }
+    }
+
+    private int CountSpots(System.Func<BuildSpot, bool> predicate)
+    {
+        int count = 0;
+
+        foreach (BuildSpot spot in spots)
+        {
+            if (spot.gameObject.activeInHierarchy && predicate(spot)) count++;
+        }
+
+        return count;
+    }
+
+    private List<BuildSpot> SpotsWithTowers(string spotId, bool skipCursed)
+    {
+        List<BuildSpot> result = new List<BuildSpot>();
+
+        foreach (BuildSpot spot in spots)
+        {
+            if (spot.Tower == null) continue;
+            if (skipCursed && spot.Tower.IsCursed) continue;
+            if (!string.IsNullOrEmpty(spotId) && spot.Id != spotId) continue;
+
+            result.Add(spot);
+        }
+
+        return result;
+    }
+
+    private void Collapse(BuildSpot spot)
+    {
+        Tower tower = spot.Tower;
+        if (SelectedTower == tower) Select(null);
+
+        FeelEvents.RaiseTowerDestroyed(tower.transform.position);
+        spot.Ruin();
+        tower.Collapse();
+    }
+
     private void UpdateHover(Vector2 screen, bool overMenu)
     {
         bool canHover = !overMenu && OpenedSpot == null;
@@ -122,8 +217,8 @@ public class BuildManager : MonoBehaviour
         BuildSpot spot = NearestAvailableSpot(world);
         if (spot == null) return;
 
-        if (spot.Tower == null) OpenedSpot = spot;
-        else Select(spot.Tower);
+        if (spot.Tower != null) Select(spot.Tower);
+        else OpenedSpot = spot;
     }
 
     private BuildSpot NearestAvailableSpot(Vector3 world)
@@ -139,6 +234,20 @@ public class BuildManager : MonoBehaviour
         return index < 0 ? null : spots[index];
     }
 
+    private void WarnAboutCrowdedSpots()
+    {
+        for (int i = 0; i < spots.Length; i++)
+        {
+            for (int j = i + 1; j < spots.Length; j++)
+            {
+                if (Vector2.Distance(spots[i].Position, spots[j].Position) >= clickRadius) continue;
+
+                Debug.LogWarning("Build spots '" + spots[i].name + "' and '" + spots[j].name +
+                                 "' are closer than the click radius, so only one of them can be used.", spots[j]);
+            }
+        }
+    }
+
     private void CloseAll()
     {
         OpenedSpot = null;
@@ -152,11 +261,6 @@ public class BuildManager : MonoBehaviour
         SelectedTower = tower;
 
         if (SelectedTower != null) SelectedTower.SetSelected(true);
-    }
-
-    private bool IsOverMenu(Vector2 screen)
-    {
-        return buildMenu.Contains(screen) || spotMenu.Contains(screen);
     }
 
     private BuildSpot SpotOf(Tower tower)

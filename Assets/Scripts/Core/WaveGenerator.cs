@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-public enum EnemyKind { Grunt, Runner, Tank, Flyer, Swarm }
+public enum EnemyKind { Grunt, Runner, Tank, Flyer, Swarm, Boss }
 
 public static class WaveGenerator
 {

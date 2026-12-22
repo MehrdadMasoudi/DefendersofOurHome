@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3253253a308ca448875a18824ca67e0, type: 3}
+  m_Name: The gamble 1
+  m_EditorClassIdentifier: TowerDefinition.Core::ChoiceEvent
+  title: The gamble
+  description: A gambler spins a golden coin.
+  weight: 1
+  minWave: 3
+  minTowers: 0
+  minEmptySpots: 0
+  minGold: 100
+  options:
+  - label: Roll the dice
+    description: 
+    effects:
+    - kind: 10
+      amount: 0.5
+      count: 1
+      seconds: 15
+      damageType: 0
+      enemyKind: 4
+  - label: Walk away
+    description: 
+    effects: []

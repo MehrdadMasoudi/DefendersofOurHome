@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     private Health health;
     private Economy economy;
     private EnemyType type;
+    private float speedScale = 1f;
     private int reward;
     private bool finished;
 
@@ -16,10 +17,12 @@ public class Enemy : MonoBehaviour
 
     public event Action DamageTaken;
 
+    public string DisplayName => type.displayName;
     public EnemyKind Kind => type.kind;
     public bool IsFlying => type.isFlying;
     public float Progress => mover.Progress;
     public float CurrentHp => health.Current;
+    public float MaxHp => health.Max;
     public float HealthFraction => health == null ? 1f : health.Current / health.Max;
 
     private void Awake()
@@ -32,7 +35,7 @@ public class Enemy : MonoBehaviour
         if (health == null) return;
 
         slow.Tick(Time.deltaTime);
-        mover.SpeedMultiplier = slow.Multiplier;
+        mover.SpeedMultiplier = slow.Multiplier * speedScale;
     }
 
     public void Initialize(EnemyType enemyType, int wave, Waypoints path, Economy gameEconomy)
@@ -63,6 +66,17 @@ public class Enemy : MonoBehaviour
         if (dead) Kill();
     }
 
+    public void Heal(float amount)
+    {
+        if (finished) return;
+        health.Heal(amount);
+    }
+
+    public void SetSpeedScale(float scale)
+    {
+        speedScale = scale;
+    }
+
     public void ApplySlow(float fraction, float duration)
     {
         if (finished) return;
@@ -72,8 +86,11 @@ public class Enemy : MonoBehaviour
     private void Kill()
     {
         finished = true;
-        economy.AddGold(reward);
-        FeelEvents.RaiseGoldGained(transform.position, reward);
+
+        int gold = Modifiers.Current.ScaleGold(reward);
+        economy.AddGold(gold);
+        FeelEvents.RaiseGoldGained(transform.position, gold);
+
         Died?.Invoke(transform.position);
         Remove();
     }

@@ -30,6 +30,23 @@ public class Economy
         return true;
     }
 
+    public int SpendUpTo(int amount)
+    {
+        int spent = Math.Max(0, Math.Min(amount, Gold));
+
+        Gold -= spent;
+        GoldChanged?.Invoke(Gold);
+        return spent;
+    }
+
+    public void AddLives(int amount)
+    {
+        if (Lives <= 0 || amount <= 0) return;
+
+        Lives += amount;
+        LivesChanged?.Invoke(Lives);
+    }
+
     public void LoseLives(int amount)
     {
         if (Lives <= 0) return;

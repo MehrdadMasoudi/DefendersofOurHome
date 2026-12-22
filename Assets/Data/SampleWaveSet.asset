@@ -1,0 +1,450 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c3a27774a451d44a05a53a2d963b5b, type: 3}
+  m_Name: SampleWaveSet
+  m_EditorClassIdentifier: TowerDefinition.Core::WaveSet
+  waves:
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 0.5
+      groupGap: 4.5
+      routeId: 
+    events: []
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.5
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.5
+      groupGap: 3.5
+      routeId: 
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 4
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The ground trembles
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 4
+      memberSpacing: 0.35
+      groupGap: 5
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 10
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 3
+      message: A tower collapsed!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 5
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 9
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 5
+      memberSpacing: 1
+      groupGap: 6
+      routeId: 
+    events: []
+  - title: Wings in the sky
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 5
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 8
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 2
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    events: []
+  - title: A new road
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 5
+      sizeMax: 6
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 4
+      memberSpacing: 0.15
+      groupGap: 6
+      routeId: east
+    events:
+    - action: 1
+      message: A new road opens in the east!
+      warnWavesBefore: 1
+      warnMessage: You hear rumbling to the east...
+      routeId: east
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 5
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 5
+      routeId: east
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 4
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 5
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 10
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: 
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 5
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 5
+      routeId: east
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 4
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: Dark mist
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 4
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: Dark mist curses two towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 2
+      seconds: 20
+  - title: The Warlord
+    clearBonus: 300
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 2
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 8
+      memberSpacing: 0.35
+      groupGap: 5
+      routeId: 
+    events:
+    - action: 0
+      message: THE WARLORD ARRIVES!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  endlessAfter: 1
