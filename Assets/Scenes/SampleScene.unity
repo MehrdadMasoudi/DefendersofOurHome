@@ -321,7 +321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::WaveEventRunner
   waveManager: {fileID: 184395273}
-  waveSet: {fileID: 11400000, guid: da135b281b30d6342acc0bdcfa4ffe16, type: 2}
+  waveSet: {fileID: 11400000, guid: 6b020e388ffcd574092169b18a29e334, type: 2}
   routes: {fileID: 1360200944}
   buildManager: {fileID: 2143261320}
   economyManager: {fileID: 184395272}
@@ -509,6 +509,53 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &277032921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 277032922}
+  - component: {fileID: 277032923}
+  m_Layer: 0
+  m_Name: BossBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &277032922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277032921}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 560415670}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &277032923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277032921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d69d95a31908a944cb6f38d6eb359838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::BossBar
+  width: 640
+  fillColor: {r: 0.85, g: 0.25, b: 0.3, a: 1}
+  backColor: {r: 0, g: 0, b: 0, a: 0.6}
 --- !u!1 &341221278
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,6 +648,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &448569373
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 448569374}
+  - component: {fileID: 448569375}
+  m_Layer: 0
+  m_Name: ChoicePanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &448569374
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448569373}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 560415670}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &448569375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448569373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caaaaa8832bc31349b49bffe5a971cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::ChoicePanel
+  economyManager: {fileID: 184395272}
 --- !u!1 &541989881
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,6 +723,43 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1716266748}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &560415669
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 560415670}
+  m_Layer: 0
+  m_Name: Systems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &560415670
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 560415669}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1956727232}
+  - {fileID: 1108215760}
+  - {fileID: 277032922}
+  - {fileID: 1874904693}
+  - {fileID: 1370516980}
+  - {fileID: 448569374}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &589691231
 GameObject:
@@ -711,6 +840,7 @@ MonoBehaviour:
   economyManager: {fileID: 184395272}
   waveManager: {fileID: 184395273}
   buildManager: {fileID: 2143261320}
+  choiceRunner: {fileID: 1370516981}
 --- !u!1 &643430920
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,6 +1107,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1716266748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1108215759
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1108215760}
+  - component: {fileID: 1108215761}
+  m_Layer: 0
+  m_Name: WavePreviewPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1108215760
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108215759}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 560415670}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1108215761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108215759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c3435753185ca041b1670ad6b64e703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::WavePreviewPanel
+  waveManager: {fileID: 184395273}
 --- !u!1 &1182261186
 GameObject:
   m_ObjectHideFlags: 0
@@ -1321,6 +1496,7 @@ MonoBehaviour:
   clearCost: 30
   marker: {fileID: 1051994647}
   ruinVisual: {fileID: 0}
+  hideAllChildSprites: 1
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
@@ -1461,6 +1637,63 @@ Transform:
   - {fileID: 643430921}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1370516979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1370516980}
+  - component: {fileID: 1370516981}
+  m_Layer: 0
+  m_Name: ChoiceEventRunner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1370516980
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370516979}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 560415670}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1370516981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370516979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c74ebc6fa19f74a469e6652c4d6eaa46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::ChoiceEventRunner
+  waveManager: {fileID: 184395273}
+  economyManager: {fileID: 184395272}
+  buildManager: {fileID: 2143261320}
+  panel: {fileID: 448569375}
+  events:
+  - {fileID: 11400000, guid: 66cc217a74c4c08498e042db754c0bdd, type: 2}
+  - {fileID: 11400000, guid: f9d306776f070a846a63e9ccb07392d8, type: 2}
+  - {fileID: 11400000, guid: d5dab8bb0b050674b96565b786385ece, type: 2}
+  - {fileID: 11400000, guid: a57bd899888596647aefc48760f37484, type: 2}
+  - {fileID: 11400000, guid: 08b6f9e809404bb4782db15599987470, type: 2}
+  - {fileID: 11400000, guid: b060d83769c6ee54eb84f05735933fbe, type: 2}
+  - {fileID: 11400000, guid: 432e98385ab2cce40928f7439f171c76, type: 2}
+  seed: 0
 --- !u!1 &1444103735
 GameObject:
   m_ObjectHideFlags: 0
@@ -1636,6 +1869,7 @@ MonoBehaviour:
   clearCost: 30
   marker: {fileID: 1624939411}
   ruinVisual: {fileID: 0}
+  hideAllChildSprites: 1
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
@@ -1690,6 +1924,7 @@ MonoBehaviour:
   clearCost: 30
   marker: {fileID: 187562094}
   ruinVisual: {fileID: 0}
+  hideAllChildSprites: 1
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
@@ -1866,6 +2101,7 @@ MonoBehaviour:
   clearCost: 30
   marker: {fileID: 1624939411}
   ruinVisual: {fileID: 0}
+  hideAllChildSprites: 1
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
@@ -1920,6 +2156,7 @@ MonoBehaviour:
   clearCost: 30
   marker: {fileID: 1353291465}
   ruinVisual: {fileID: 0}
+  hideAllChildSprites: 1
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
@@ -1974,9 +2211,56 @@ MonoBehaviour:
   clearCost: 30
   marker: {fileID: 1624939411}
   ruinVisual: {fileID: 0}
+  hideAllChildSprites: 1
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
+--- !u!1 &1874904692
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1874904693}
+  - component: {fileID: 1874904694}
+  m_Layer: 0
+  m_Name: EventBanner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1874904693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874904692}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 560415670}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1874904694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874904692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2e4d9a240d66840a9d10f69ed38662, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::EventBanner
+  showSeconds: 4
+  color: {r: 1, g: 0.6, b: 0.2, a: 1}
 --- !u!1 &1940774415
 GameObject:
   m_ObjectHideFlags: 0
@@ -2028,6 +2312,7 @@ MonoBehaviour:
   clearCost: 30
   marker: {fileID: 341221280}
   ruinVisual: {fileID: 0}
+  hideAllChildSprites: 1
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
@@ -8476,6 +8761,67 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1956727230
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1956727232}
+  - component: {fileID: 1956727231}
+  m_Layer: 0
+  m_Name: RadialMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1956727231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956727230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25e2e939f92db814fa49c4534ac0d1e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TowerDefinition.Core::RadialMenu
+  buildManager: {fileID: 2143261320}
+  economyManager: {fileID: 184395272}
+  worldCamera: {fileID: 1182261188}
+  radius: 130
+  buttonSize: 88
+  centerSize: 100
+  openSeconds: 0.18
+  buttonColor: {r: 0.17, g: 0.23, b: 0.33, a: 0.95}
+  hoverColor: {r: 0.3, g: 0.45, b: 0.75, a: 1}
+  disabledColor: {r: 0.25, g: 0.25, b: 0.28, a: 0.8}
+  centerColor: {r: 0.08, g: 0.1, b: 0.15, a: 0.95}
+  ringColor: {r: 1, g: 0.9, b: 0.5, a: 1}
+  badgeColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  upgradeIcon: {fileID: 0}
+  sellIcon: {fileID: 0}
+  targetIcon: {fileID: 0}
+  clearIcon: {fileID: 0}
+--- !u!4 &1956727232
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956727230}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 560415670}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2131545555
 GameObject:
   m_ObjectHideFlags: 0
@@ -10024,6 +10370,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: TowerDefinition.Core::BuildMenu
   buildManager: {fileID: 2143261320}
   economyManager: {fileID: 184395272}
+  panel:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
 --- !u!114 &2143261320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10037,8 +10388,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TowerDefinition.Core::BuildManager
   economyManager: {fileID: 184395272}
-  buildMenu: {fileID: 2143261319}
-  spotMenu: {fileID: 821962763}
+  radialMenu: {fileID: 1956727231}
+  choicePanel: {fileID: 448569375}
   worldCamera: {fileID: 1182261188}
   spotsRoot: {fileID: 1208766755}
   towerTypes:
@@ -10076,3 +10427,4 @@ SceneRoots:
   - {fileID: 1360200945}
   - {fileID: 1694020750}
   - {fileID: 589691233}
+  - {fileID: 560415670}
