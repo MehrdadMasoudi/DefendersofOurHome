@@ -1,10 +1,11 @@
+
 using UnityEngine;
 
 public class RouteCallMarker : MonoBehaviour
 {
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private string routeId;
-    [SerializeField] private SpriteRenderer icon;
+    [SerializeField] private GameObject icon;
     [SerializeField] private Camera worldCamera;
     [SerializeField] private float clickRadius = 0.6f;
     [SerializeField] private float pulseSpeed = 4f;
@@ -12,55 +13,87 @@ public class RouteCallMarker : MonoBehaviour
 
     private Vector3 baseScale = Vector3.one;
     private Vector3 iconWorldPos;
+    private SpriteRenderer iconRenderer;
+    private bool wasVisible;
 
     private void Start()
     {
-        if (worldCamera == null) worldCamera = Camera.main;
-        if (icon != null) baseScale = icon.transform.localScale;
+        if (worldCamera == null)
+            worldCamera = Camera.main;
+
+        if (icon != null)
+        {
+            iconRenderer = icon.GetComponentInChildren<SpriteRenderer>(true);
+
+            baseScale = icon.transform.localScale;
+            icon.SetActive(false);
+
+            if (iconRenderer != null)
+                iconRenderer.enabled = false;
+        }
 
         Waypoints path = GetComponentInChildren<Waypoints>();
+
         if (path != null && path.Count > 0)
-        {
             iconWorldPos = path.Get(0);
-            if (icon != null)
-            {
-                icon.transform.position = iconWorldPos;
-                baseScale = icon.transform.localScale;
-            }
-        }
-        else if (icon != null)
-        {
-            iconWorldPos = icon.transform.position;
-        }
         else
-        {
             iconWorldPos = transform.position;
-        }
+
+        if (icon != null)
+            icon.transform.position = iconWorldPos;
     }
 
     private void Update()
     {
-        bool visible = waveManager.IsInBreak && waveManager.UpcomingUsesRoute(routeId);
+        if (waveManager == null || icon == null)
+            return;
 
-        if (icon != null)
+        bool visible = waveManager.IsInBreak &&
+                       waveManager.UpcomingUsesRoute(routeId);
+
+        if (visible != wasVisible)
         {
-            icon.enabled = visible;
-            icon.transform.position = iconWorldPos;
-            icon.transform.localScale = baseScale * (1f + Mathf.Sin(Time.unscaledTime * pulseSpeed) * pulseAmount);
+            icon.SetActive(visible);
+
+            if (iconRenderer != null)
+                iconRenderer.enabled = visible;
+
+            if (visible)
+                icon.transform.localScale = baseScale;
         }
 
-        if (!visible || Time.timeScale <= 0f) return;
+        if (visible)
+        {
+            icon.transform.position = iconWorldPos;
 
-        if (PointerInput.LeftClicked && IsMouseOver()) waveManager.RequestEarlyCall();
+            float pulse = 1f +
+                Mathf.Sin(Time.unscaledTime * pulseSpeed) * pulseAmount;
+
+            icon.transform.localScale = baseScale * pulse;
+        }
+
+        wasVisible = visible;
+
+        if (!visible || Time.timeScale <= 0f)
+            return;
+
+        if (PointerInput.LeftClicked && IsMouseOver())
+            waveManager.RequestEarlyCall();
     }
 
     private bool IsMouseOver()
     {
-        Vector2 screen = PointerInput.ScreenPosition;
-        float depth = -worldCamera.transform.position.z;
-        Vector3 world = worldCamera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
+        if (worldCamera == null)
+            return false;
 
-        Vector3 markerPos = icon != null ? icon.transform.position : transform.position;
-        return Vector2.Distance(world, markerPos) <= clickRadius;
+        Vector2 screen = PointerInput.ScreenPosition;
+
+        float depth = -worldCamera.transform.position.z;
+
+        Vector3 world = worldCamera.ScreenToWorldPoint(
+            new Vector3(screen.x, screen.y, depth)
+        );
+
+        return Vector2.Distance(world, iconWorldPos) <= clickRadius;
     }
 }
