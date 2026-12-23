@@ -47,6 +47,9 @@ TagManager:
   - name: Building
     uniqueID: 1173630565
     locked: 0
+  - name: NewRoads
+    uniqueID: 135036057
+    locked: 0
   - name: Towers
     uniqueID: 3146592425
     locked: 0

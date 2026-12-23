@@ -11,11 +11,31 @@ public class RouteCallMarker : MonoBehaviour
     [SerializeField] private float pulseAmount = 0.12f;
 
     private Vector3 baseScale = Vector3.one;
+    private Vector3 iconWorldPos;
 
     private void Start()
     {
         if (worldCamera == null) worldCamera = Camera.main;
         if (icon != null) baseScale = icon.transform.localScale;
+
+        Waypoints path = GetComponentInChildren<Waypoints>();
+        if (path != null && path.Count > 0)
+        {
+            iconWorldPos = path.Get(0);
+            if (icon != null)
+            {
+                icon.transform.position = iconWorldPos;
+                baseScale = icon.transform.localScale;
+            }
+        }
+        else if (icon != null)
+        {
+            iconWorldPos = icon.transform.position;
+        }
+        else
+        {
+            iconWorldPos = transform.position;
+        }
     }
 
     private void Update()
@@ -25,6 +45,7 @@ public class RouteCallMarker : MonoBehaviour
         if (icon != null)
         {
             icon.enabled = visible;
+            icon.transform.position = iconWorldPos;
             icon.transform.localScale = baseScale * (1f + Mathf.Sin(Time.unscaledTime * pulseSpeed) * pulseAmount);
         }
 
@@ -39,6 +60,7 @@ public class RouteCallMarker : MonoBehaviour
         float depth = -worldCamera.transform.position.z;
         Vector3 world = worldCamera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
 
-        return Vector2.Distance(world, transform.position) <= clickRadius;
+        Vector3 markerPos = icon != null ? icon.transform.position : transform.position;
+        return Vector2.Distance(world, markerPos) <= clickRadius;
     }
 }

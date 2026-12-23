@@ -24,7 +24,7 @@ MonoBehaviour:
       startDelay: 0
       memberSpacing: 0.5
       groupGap: 4.5
-      routeId: 
+      routeId: West
     events: []
   - title: 
     clearBonus: -1

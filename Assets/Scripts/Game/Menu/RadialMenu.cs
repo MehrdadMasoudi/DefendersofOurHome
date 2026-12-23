@@ -11,7 +11,6 @@ public class RadialMenu : MonoBehaviour
     [Header("Layout (pixels at 1080p)")]
     [SerializeField] private float radius = 130f;
     [SerializeField] private float buttonSize = 88f;
-    [SerializeField] private float centerSize = 100f;
     [SerializeField] private float openSeconds = 0.18f;
 
     [Header("Colors")]
@@ -33,6 +32,7 @@ public class RadialMenu : MonoBehaviour
     private GUIStyle badgeStyle;
     private GUIStyle centerStyle;
     private GUIStyle tipStyle;
+    private GUISkin cachedSkin;
     private object context;
     private Action pending;
     private float openedAt;
@@ -86,7 +86,9 @@ public class RadialMenu : MonoBehaviour
     private void OnGUI()
     {
         rects.Clear();
+
         if (context == null) return;
+        if (GUI.skin == null) return;   // skin not ready yet on first frame
 
         CreateStyles();
 
@@ -101,8 +103,6 @@ public class RadialMenu : MonoBehaviour
         int hovered = HoveredIndex(items.Count, center, scale, grow);
 
         GUI.color = new Color(1f, 1f, 1f, open);
-
-        DrawCenter(center, scale);
 
         for (int i = 0; i < items.Count; i++)
             DrawItem(items[i], ItemRect(i, items.Count, center, scale, grow), i == hovered, scale);
@@ -270,34 +270,6 @@ public class RadialMenu : MonoBehaviour
         return -1;
     }
 
-    private void DrawCenter(Vector2 center, float scale)
-    {
-        float size = centerSize * scale;
-        Rect rect = new Rect(center.x - size / 2f, center.y - size / 2f, size, size);
-        rects.Add(rect);
-
-        if (Event.current.type != EventType.Repaint) return;
-
-        Color previous = GUI.color;
-        GUI.color = new Color(centerColor.r, centerColor.g, centerColor.b, centerColor.a * previous.a);
-        GUI.DrawTexture(rect, MenuGraphics.Circle);
-        GUI.color = previous;
-
-        centerStyle.fontSize = Mathf.RoundToInt(15f * scale);
-        GUI.Label(rect, CenterText(), centerStyle);
-    }
-
-    private string CenterText()
-    {
-        BuildSpot spot = buildManager.OpenedSpot;
-        if (spot != null) return spot.IsRuined ? "Ruins" : spot.Description;
-
-        Tower tower = buildManager.SelectedTower;
-        string text = tower.Type.displayName + "\nLv " + tower.Level;
-
-        return tower.IsCursed ? text + "\nCURSED" : text;
-    }
-
     private void DrawItem(RadialItem item, Rect rect, bool hovered, float scale)
     {
         float badgeHeight = 26f * scale;
@@ -345,11 +317,14 @@ public class RadialMenu : MonoBehaviour
     {
         if (string.IsNullOrEmpty(text)) return;
 
-        badgeStyle.fontSize = Mathf.RoundToInt(17f * scale);
-        badgeStyle.normal.textColor = new Color(badgeColor.r, badgeColor.g, badgeColor.b, alpha);
+        // Clone so we never mutate the cached style's font/state.
+        GUIStyle badge = new GUIStyle(badgeStyle);
+        badge.fontSize = Mathf.RoundToInt(17f * scale);
+        badge.normal.textColor = new Color(badgeColor.r, badgeColor.g, badgeColor.b, alpha);
 
         GUI.color = new Color(1f, 1f, 1f, alpha);
-        GUI.Label(new Rect(rect.x - 12f * scale, rect.yMax - 2f * scale, rect.width + 24f * scale, height), text, badgeStyle);
+        GUI.Label(new Rect(rect.x - 12f * scale, rect.yMax - 2f * scale,
+                           rect.width + 24f * scale, height), text, badge);
     }
 
     private void DrawTooltip(RadialItem item, Vector2 center, float scale)
@@ -380,11 +355,33 @@ public class RadialMenu : MonoBehaviour
 
     private void CreateStyles()
     {
-        if (labelStyle != null) return;
+        // Rebuild if never built, or if the active skin changed (first-play skin
+        // can differ from the real skin once it finishes loading).
+        if (labelStyle != null && ReferenceEquals(cachedSkin, GUI.skin)) return;
 
-        labelStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = true, fontStyle = FontStyle.Bold };
-        badgeStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperCenter, fontStyle = FontStyle.Bold };
-        centerStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = true, fontStyle = FontStyle.Bold };
-        tipStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, wordWrap = true };
+        cachedSkin = GUI.skin;
+
+        labelStyle = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            wordWrap = true,
+            fontStyle = FontStyle.Bold
+        };
+        badgeStyle = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.UpperCenter,
+            fontStyle = FontStyle.Bold
+        };
+        centerStyle = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            wordWrap = true,
+            fontStyle = FontStyle.Bold
+        };
+        tipStyle = new GUIStyle(GUI.skin.box)
+        {
+            alignment = TextAnchor.UpperLeft,
+            wordWrap = true
+        };
     }
 }
