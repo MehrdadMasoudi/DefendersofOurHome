@@ -36,6 +36,8 @@ public class RadialMenu : MonoBehaviour
     private object context;
     private Action pending;
     private float openedAt;
+    private int openedFrame;
+    private int armed = -1;
 
     private int Gold => economyManager.Economy.Gold;
 
@@ -66,6 +68,8 @@ public class RadialMenu : MonoBehaviour
         {
             context = current;
             openedAt = Time.unscaledTime;
+            openedFrame = Time.frameCount;
+            armed = -1;
         }
 
         if (pending == null) return;
@@ -100,12 +104,13 @@ public class RadialMenu : MonoBehaviour
         if (items.Count == 0) return;
 
         Vector2 center = MenuCenter(scale);
-        int hovered = HoveredIndex(items.Count, center, scale, grow);
+        int hovered = PointerInput.IsTouch ? armed : HoveredIndex(items.Count, center, scale, grow);
+        if (hovered >= items.Count) hovered = -1;
 
         GUI.color = new Color(1f, 1f, 1f, open);
 
         for (int i = 0; i < items.Count; i++)
-            DrawItem(items[i], ItemRect(i, items.Count, center, scale, grow), i == hovered, scale);
+            DrawItem(i, items[i], ItemRect(i, items.Count, center, scale, grow), i == hovered, scale);
 
         if (hovered >= 0) DrawTooltip(items[hovered], center, scale);
 
@@ -260,7 +265,7 @@ public class RadialMenu : MonoBehaviour
 
     private int HoveredIndex(int count, Vector2 center, float scale, float grow)
     {
-        Vector2 mouse = Event.current.mousePosition;
+        Vector2 mouse = GuiInput.MousePosition;
 
         for (int i = 0; i < count; i++)
         {
@@ -270,14 +275,30 @@ public class RadialMenu : MonoBehaviour
         return -1;
     }
 
-    private void DrawItem(RadialItem item, Rect rect, bool hovered, float scale)
+    private void DrawItem(int index, RadialItem item, Rect rect, bool hovered, float scale)
     {
         float badgeHeight = 26f * scale;
         rects.Add(new Rect(rect.x, rect.y, rect.width, rect.height + badgeHeight));
 
         if (Event.current.type == EventType.Repaint) Paint(item, rect, hovered && item.Enabled, scale, badgeHeight);
 
-        if (GUI.Button(rect, GUIContent.none, GUIStyle.none) && item.Enabled) pending = item.OnClick;
+        if (GuiInput.Button(rect, GUIContent.none, GUIStyle.none)) Press(index, item);
+    }
+
+    private void Press(int index, RadialItem item)
+    {
+        if (Time.frameCount == openedFrame || !ReferenceEquals(context, CurrentContext())) return;
+
+        if (PointerInput.IsTouch && armed != index)
+        {
+            armed = index;
+            return;
+        }
+
+        if (!item.Enabled) return;
+
+        armed = -1;
+        pending = item.OnClick;
     }
 
     private void Paint(RadialItem item, Rect rect, bool hovered, float scale, float badgeHeight)

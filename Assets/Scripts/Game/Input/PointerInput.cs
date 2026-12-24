@@ -1,20 +1,16 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public static class PointerInput
 {
-#if ENABLE_LEGACY_INPUT_MANAGER
-    public static Vector2 ScreenPosition => Input.mousePosition;
-    public static bool LeftClicked => Input.GetMouseButtonDown(0);
-    public static bool RightClicked => Input.GetMouseButtonDown(1);
-    public static bool CancelPressed => Input.GetKeyDown(KeyCode.Escape);
-    public static bool PausePressed => Input.GetKeyDown(KeyCode.P);
-    public static bool SpeedPressed => Input.GetKeyDown(KeyCode.F);
-#else
-    public static Vector2 ScreenPosition => Vector2.zero;
-    public static bool LeftClicked => false;
-    public static bool RightClicked => false;
-    public static bool CancelPressed => false;
-    public static bool PausePressed => false;
-    public static bool SpeedPressed => false;
-#endif
+    public static Vector2 ScreenPosition => Pointer.current?.position.ReadValue() ?? Vector2.zero;
+    public static bool Pressed => Pointer.current?.press.wasPressedThisFrame ?? false;
+    public static bool Held => Pointer.current?.press.isPressed ?? false;
+    public static bool IsTouch => Pointer.current is Touchscreen;
+    public static bool RightClicked => Mouse.current?.rightButton.wasPressedThisFrame ?? false;
+    public static bool CancelPressed => KeyPressed(Key.Escape);
+    public static bool PausePressed => KeyPressed(Key.P);
+    public static bool SpeedPressed => KeyPressed(Key.F);
+
+    public static bool KeyPressed(Key key) => Keyboard.current?[key].wasPressedThisFrame ?? false;
 }

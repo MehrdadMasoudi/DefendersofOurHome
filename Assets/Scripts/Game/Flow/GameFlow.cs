@@ -27,6 +27,7 @@ public class GameFlow : MonoBehaviour
     private void OnDestroy()
     {
         Time.timeScale = 1f;
+        if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
     }
 
     private void Update()
@@ -35,7 +36,7 @@ public class GameFlow : MonoBehaviour
 
         if (gameOver) return;
 
-        if (PointerInput.PausePressed) SetPaused(!paused);
+        if (PointerInput.PausePressed && (GuiInput.ModalOwner == null || paused)) SetPaused(!paused);
         if (PointerInput.SpeedPressed && !paused) CycleSpeed();
     }
 
@@ -51,8 +52,15 @@ public class GameFlow : MonoBehaviour
     private void SetPaused(bool value)
     {
         paused = value;
+        UpdateModal();
         overlayStart = Time.unscaledTime;
         Time.timeScale = paused ? 0f : GameSpeed.Multiplier;
+    }
+
+    private void UpdateModal()
+    {
+        if (paused) GuiInput.ModalOwner = this;
+        else if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
     }
 
     private void CycleSpeed()
@@ -64,6 +72,7 @@ public class GameFlow : MonoBehaviour
     private void OnGameOver()
     {
         gameOver = true;
+        GuiInput.ModalOwner = this;
         overlayStart = Time.unscaledTime;
         reachedWave = waveManager.CurrentWave;
         newBest = Best.Submit(reachedWave);
@@ -89,10 +98,10 @@ public class GameFlow : MonoBehaviour
 
     private void DrawTopButtons()
     {
-        if (GUI.Button(new Rect(Screen.width / 2f - 90f, 10f, 180f, 44f), "Pause (P)"))
+        if (GuiInput.Button(new Rect(Screen.width / 2f - 90f, 10f, 180f, 44f), "Pause (P)"))
             pending = () => SetPaused(true);
 
-        if (GUI.Button(new Rect(Screen.width / 2f + 100f, 10f, 150f, 44f), "Speed x" + GameSpeed.Level + " (F)"))
+        if (GuiInput.Button(new Rect(Screen.width / 2f + 100f, 10f, 150f, 44f), "Speed x" + GameSpeed.Level + " (F)"))
             pending = CycleSpeed;
     }
 
@@ -101,8 +110,8 @@ public class GameFlow : MonoBehaviour
         BeginOverlay();
         Title("Paused");
 
-        if (GUILayout.Button("Resume", GUILayout.Height(56f))) pending = () => SetPaused(false);
-        if (GUILayout.Button("Restart", GUILayout.Height(56f))) pending = Restart;
+        if (GuiInput.LayoutButton("Resume", this, GUILayout.Height(56f))) pending = () => SetPaused(false);
+        if (GuiInput.LayoutButton("Restart", this, GUILayout.Height(56f))) pending = Restart;
 
         EndOverlay();
     }
@@ -115,7 +124,7 @@ public class GameFlow : MonoBehaviour
         GUILayout.Label("Wave reached: " + reachedWave, Centered());
         GUILayout.Label("Best: " + Best.Best + (newBest ? "  (new best!)" : string.Empty), Centered());
 
-        if (GUILayout.Button("Restart", GUILayout.Height(56f))) pending = Restart;
+        if (GuiInput.LayoutButton("Restart", this, GUILayout.Height(56f))) pending = Restart;
 
         EndOverlay();
     }

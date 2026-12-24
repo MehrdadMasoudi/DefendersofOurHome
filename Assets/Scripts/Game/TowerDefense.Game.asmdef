@@ -1,16 +1,17 @@
 {
-    "name": "TowerDefinition.Core",
-    "rootNamespace": "",
-    "references": [
-        "GUID:b4ba3db5b8c4a9342b5f99575307b432"
-    ],
-    "includePlatforms": [],
-    "excludePlatforms": [],
-    "allowUnsafeCode": false,
-    "overrideReferences": false,
-    "precompiledReferences": [],
-    "autoReferenced": true,
-    "defineConstraints": [],
-    "versionDefines": [],
-    "noEngineReferences": false
+  "name": "TowerDefinition.Core",
+  "rootNamespace": "",
+  "references": [
+    "GUID:b4ba3db5b8c4a9342b5f99575307b432",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
 }

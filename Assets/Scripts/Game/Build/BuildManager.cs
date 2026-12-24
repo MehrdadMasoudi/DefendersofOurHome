@@ -42,11 +42,11 @@ public class BuildManager : MonoBehaviour
         if (PointerInput.CancelPressed || PointerInput.RightClicked) CloseAll();
 
         Vector2 screen = PointerInput.ScreenPosition;
-        bool overMenu = radialMenu.Contains(screen);
+        bool overMenu = radialMenu.Contains(screen) || GuiInput.IsOverButton(screen);
 
         UpdateHover(screen, overMenu);
 
-        if (!PointerInput.LeftClicked || overMenu) return;
+        if (!PointerInput.Pressed || overMenu) return;
 
         Click(WorldPoint(screen));
     }
@@ -198,7 +198,7 @@ public class BuildManager : MonoBehaviour
 
     private void UpdateHover(Vector2 screen, bool overMenu)
     {
-        bool canHover = !overMenu && OpenedSpot == null;
+        bool canHover = !PointerInput.IsTouch && !overMenu && OpenedSpot == null;
         BuildSpot spot = canHover ? NearestAvailableSpot(WorldPoint(screen)) : null;
 
         if (spot == hoveredSpot) return;

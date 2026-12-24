@@ -77,11 +77,11 @@ public class RouteCallMarker : MonoBehaviour
         if (!visible || Time.timeScale <= 0f)
             return;
 
-        if (PointerInput.LeftClicked && IsMouseOver())
+        if (PointerInput.Pressed && IsPointerOver() && !GuiInput.IsOverButton(PointerInput.ScreenPosition))
             waveManager.RequestEarlyCall();
     }
 
-    private bool IsMouseOver()
+    private bool IsPointerOver()
     {
         if (worldCamera == null)
             return false;

@@ -52,7 +52,7 @@ public class DebugHud : MonoBehaviour
 
         GUI.Label(new Rect(10f, 50f, 800f, 40f), "Next wave in " + waveManager.BreakRemaining.ToString("0.0") + "s");
 
-        if (GUI.Button(new Rect(10f, 95f, 460f, 50f), "Call next wave (+" + waveManager.EarlyCallBonus + " gold)"))
+        if (GuiInput.Button(new Rect(10f, 95f, 460f, 50f), "Call next wave (+" + waveManager.EarlyCallBonus + " gold)"))
             waveManager.RequestEarlyCall();
     }
 }

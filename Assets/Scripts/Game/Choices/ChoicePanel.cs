@@ -22,6 +22,12 @@ public class ChoicePanel : MonoBehaviour
         current = choice;
         onChosen = callback;
         openedAt = Time.unscaledTime;
+        GuiInput.ModalOwner = this;
+    }
+
+    private void OnDisable()
+    {
+        if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
     }
 
     private void Update()
@@ -61,16 +67,6 @@ public class ChoicePanel : MonoBehaviour
             width,
             height);
 
-        // Block clicks that land OUTSIDE the panel so the game behind
-        // doesn't react. Clicks INSIDE the panel are left for GUILayout.
-        Event e = Event.current;
-        if (e != null &&
-            (e.type == EventType.MouseDown || e.type == EventType.MouseUp) &&
-            !panel.Contains(e.mousePosition))
-        {
-            e.Use();
-        }
-
         GUI.color = new Color(1f, 1f, 1f, fade);
         GUILayout.BeginArea(panel, GUI.skin.box);
 
@@ -99,7 +95,7 @@ public class ChoicePanel : MonoBehaviour
 
         string text = option.label + "\n" + option.Summary();
 
-        if (GUILayout.Button(text, optionStyle, GUILayout.MinHeight(100f * scale)))
+        if (GuiInput.LayoutButton(new GUIContent(text), optionStyle, this, GUILayout.MinHeight(100f * scale)))
         {
             ChoiceOption chosen = option;
             pending = () => Choose(chosen);
@@ -113,6 +109,7 @@ public class ChoicePanel : MonoBehaviour
         Action<ChoiceOption> callback = onChosen;
 
         current = null;
+        if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
         onChosen = null;
 
         if (callback != null) callback(option);

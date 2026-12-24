@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class DebugCheats : MonoBehaviour
 {
@@ -9,20 +10,18 @@ public class DebugCheats : MonoBehaviour
 
     private bool Enabled => Application.isEditor || Debug.isDebugBuild;
 
-#if ENABLE_LEGACY_INPUT_MANAGER
     private void Update()
     {
         if (!Enabled) return;
 
-        if (Input.GetKeyDown(KeyCode.F1)) economyManager.Economy.AddGold(500);
-        if (Input.GetKeyDown(KeyCode.F2)) waveManager.RequestEarlyCall();
-        if (Input.GetKeyDown(KeyCode.F3)) KillAll();
-        if (Input.GetKeyDown(KeyCode.F4)) buildManager.DestroyTowers(1, string.Empty);
-        if (Input.GetKeyDown(KeyCode.F5)) buildManager.CurseTowers(2, 15f);
-        if (Input.GetKeyDown(KeyCode.F6)) waveManager.AddBonusEnemies(EnemyKind.Tank, 2);
-        if (Input.GetKeyDown(KeyCode.F7) && choiceRunner != null) choiceRunner.TriggerNow();
+        if (PointerInput.KeyPressed(Key.F1)) economyManager.Economy.AddGold(500);
+        if (PointerInput.KeyPressed(Key.F2)) waveManager.RequestEarlyCall();
+        if (PointerInput.KeyPressed(Key.F3)) KillAll();
+        if (PointerInput.KeyPressed(Key.F4)) buildManager.DestroyTowers(1, string.Empty);
+        if (PointerInput.KeyPressed(Key.F5)) buildManager.CurseTowers(2, 15f);
+        if (PointerInput.KeyPressed(Key.F6)) waveManager.AddBonusEnemies(EnemyKind.Tank, 2);
+        if (PointerInput.KeyPressed(Key.F7) && choiceRunner != null) choiceRunner.TriggerNow();
     }
-#endif
 
     private void OnGUI()
     {
