@@ -1901,7 +1901,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10.22
+  orthographic size: 8.95
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -11873,6 +11873,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 521cec4e2ee9cd1448a61a8e10085b00, type: 2}
   - {fileID: 11400000, guid: aa718f3ab424f82409dad9b79c113e5e, type: 2}
   - {fileID: 11400000, guid: 65cea4c75152bdd4a96a61dc38ae5fcd, type: 2}
+  - {fileID: 11400000, guid: 9dd1f351467830845a4939f3747516ed, type: 2}
   clickRadius: 0.7
 --- !u!4 &2143261321
 Transform:

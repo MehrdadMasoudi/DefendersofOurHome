@@ -1,0 +1,681 @@
+fileFormatVersion: 2
+guid: 2c6fccdf52b76d44da2368a7da718f5e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3380711742611252366
+    second: IMG_1732_0
+  - first:
+      213: -8871383589700360931
+    second: IMG_1732_1
+  - first:
+      213: -2238989870209877398
+    second: IMG_1732_2
+  - first:
+      213: -2106970410499331226
+    second: IMG_1732_3
+  - first:
+      213: 8666500547175513694
+    second: IMG_1732_4
+  - first:
+      213: 1749962591166955838
+    second: IMG_1732_5
+  - first:
+      213: -1212096204412409423
+    second: IMG_1732_6
+  - first:
+      213: -4655454290282041928
+    second: IMG_1732_7
+  - first:
+      213: -3587040814231809612
+    second: IMG_1732_8
+  - first:
+      213: 3316573865609984138
+    second: IMG_1732_9
+  - first:
+      213: 1767365441870142442
+    second: IMG_1732_10
+  - first:
+      213: 8850568052559325959
+    second: IMG_1732_11
+  - first:
+      213: -3229878574714382128
+    second: IMG_1732_12
+  - first:
+      213: -9103043382174105250
+    second: IMG_1732_13
+  - first:
+      213: -3327221665396575448
+    second: IMG_1732_14
+  - first:
+      213: 8209607626830066172
+    second: IMG_1732_15
+  - first:
+      213: -1499245678116378771
+    second: IMG_1732_16
+  - first:
+      213: 7017406668430120499
+    second: IMG_1732_17
+  - first:
+      213: 4955025327310374503
+    second: IMG_1732_18
+  - first:
+      213: 9129617876749173924
+    second: IMG_1732_19
+  - first:
+      213: 6887037536546627365
+    second: IMG_1732_20
+  - first:
+      213: -791770948271499068
+    second: IMG_1732_21
+  - first:
+      213: 1496712636747434999
+    second: IMG_1732_22
+  - first:
+      213: -2439745173079752217
+    second: IMG_1732_23
+  - first:
+      213: 4489423993511629680
+    second: IMG_1732_24
+  - first:
+      213: 2775131357762961057
+    second: IMG_1732_25
+  - first:
+      213: -5684961668215238611
+    second: IMG_1732_26
+  - first:
+      213: 4717468675785554916
+    second: IMG_1732_27
+  - first:
+      213: 410533040073034575
+    second: IMG_1732_28
+  - first:
+      213: 8385215495716479396
+    second: IMG_1732_29
+  - first:
+      213: -1255418418433881236
+    second: IMG_1732_30
+  - first:
+      213: -1173828805262855210
+    second: IMG_1732_31
+  - first:
+      213: 27682642259944283
+    second: IMG_1732_32
+  - first:
+      213: 2412251442129771956
+    second: IMG_1732_33
+  - first:
+      213: -6357724337749575615
+    second: IMG_1732_34
+  - first:
+      213: 8031130379805301056
+    second: IMG_1732_35
+  - first:
+      213: 6365629692672059719
+    second: IMG_1732_36
+  - first:
+      213: 3224610642404821675
+    second: IMG_1732_37
+  - first:
+      213: -4940901730017204127
+    second: IMG_1732_38
+  - first:
+      213: -1320636947935829724
+    second: IMG_1732_39
+  - first:
+      213: -8142532170782160650
+    second: IMG_1732_40
+  - first:
+      213: 3064351972573904089
+    second: IMG_1732_41
+  - first:
+      213: -2276550863974844907
+    second: IMG_1732_42
+  - first:
+      213: -7107602158236999404
+    second: IMG_1732_43
+  - first:
+      213: 157949911613626173
+    second: IMG_1732_44
+  - first:
+      213: -6472211937255452570
+    second: IMG_1732_45
+  - first:
+      213: 6240978056930242092
+    second: IMG_1732_46
+  - first:
+      213: -4084488953850167089
+    second: IMG_1732_47
+  - first:
+      213: 2455513578200112739
+    second: IMG_1732_48
+  - first:
+      213: -637651974002077063
+    second: IMG_1732_49
+  - first:
+      213: 8416105662342942421
+    second: IMG_1732_50
+  - first:
+      213: -2975734746193812442
+    second: IMG_1732_51
+  - first:
+      213: 6460597885689089478
+    second: IMG_1732_52
+  - first:
+      213: 6905367416371945127
+    second: IMG_1732_53
+  - first:
+      213: -2761815685319399036
+    second: IMG_1732_54
+  - first:
+      213: 6854007605499448158
+    second: IMG_1732_55
+  - first:
+      213: 9020642789304716843
+    second: IMG_1732_56
+  - first:
+      213: 8969871663020973933
+    second: IMG_1732_57
+  - first:
+      213: -4351626486244483947
+    second: IMG_1732_58
+  - first:
+      213: 5744405249558765837
+    second: IMG_1732_59
+  - first:
+      213: 3299885481806622195
+    second: IMG_1732_60
+  - first:
+      213: -5570389484844496062
+    second: IMG_1732_61
+  - first:
+      213: -2807981467805450125
+    second: IMG_1732_62
+  - first:
+      213: -4101368316922750969
+    second: IMG_1732_63
+  - first:
+      213: 4806168198547636516
+    second: IMG_1732_64
+  - first:
+      213: -3068784833732724735
+    second: IMG_1732_65
+  - first:
+      213: 698090902048690881
+    second: IMG_1732_66
+  - first:
+      213: -3273907408295047627
+    second: IMG_1732_67
+  - first:
+      213: 2857361375188691760
+    second: IMG_1732_68
+  - first:
+      213: -7593103101433585867
+    second: IMG_1732_69
+  - first:
+      213: -9097585531041406122
+    second: IMG_1732_70
+  - first:
+      213: 7853629342336739138
+    second: IMG_1732_71
+  - first:
+      213: -5196110065999953177
+    second: IMG_1732_72
+  - first:
+      213: 6447455763112934384
+    second: IMG_1732_73
+  - first:
+      213: 8408121309723101814
+    second: IMG_1732_74
+  - first:
+      213: 6332581368569661531
+    second: IMG_1732_75
+  - first:
+      213: -8637332152341848898
+    second: IMG_1732_76
+  - first:
+      213: -6835724264843107092
+    second: IMG_1732_77
+  - first:
+      213: 4933601277520128984
+    second: IMG_1732_78
+  - first:
+      213: 6586654591809806266
+    second: IMG_1732_79
+  - first:
+      213: 1274970542682436305
+    second: IMG_1732_80
+  - first:
+      213: 237780887944232589
+    second: IMG_1732_81
+  - first:
+      213: -3553489201232674623
+    second: IMG_1732_82
+  - first:
+      213: 2405202989956480219
+    second: IMG_1732_83
+  - first:
+      213: 9175606483508154217
+    second: IMG_1732_84
+  - first:
+      213: 1558029452852360709
+    second: IMG_1732_85
+  - first:
+      213: 7947222114102950795
+    second: IMG_1732_86
+  - first:
+      213: -6345793323589878408
+    second: IMG_1732_87
+  - first:
+      213: -8923992186937619013
+    second: IMG_1732_88
+  - first:
+      213: 435932126990095348
+    second: IMG_1732_89
+  - first:
+      213: -4153133839973802721
+    second: IMG_1732_90
+  - first:
+      213: 500948504066243220
+    second: IMG_1732_91
+  - first:
+      213: -4098827844116806527
+    second: IMG_1732_92
+  - first:
+      213: 8574863519984402896
+    second: IMG_1732_93
+  - first:
+      213: 6880546588904587375
+    second: IMG_1732_94
+  - first:
+      213: 3834130402337359840
+    second: IMG_1732_95
+  - first:
+      213: 320727260909264314
+    second: IMG_1732_96
+  - first:
+      213: 3932256514398457956
+    second: IMG_1732_97
+  - first:
+      213: 602138519602879539
+    second: IMG_1732_98
+  - first:
+      213: -889930831983520323
+    second: IMG_1732_99
+  - first:
+      213: -2532319468243566373
+    second: IMG_1732_100
+  - first:
+      213: 6273386533277051776
+    second: IMG_1732_101
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 600
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IMG_1732_0
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 465
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84e55a0b63baee20800000000000000
+      internalID: 3380711742611252366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_1
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 465
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d152ea5b0a382e480800000000000000
+      internalID: -8871383589700360931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_2
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 465
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a317263928de0e0800000000000000
+      internalID: -2238989870209877398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_3
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 465
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66bade9239982c2e0800000000000000
+      internalID: -2106970410499331226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_4
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 465
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5eff10a458954870800000000000000
+      internalID: 8666500547175513694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_5
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 99
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e318ab874bd194810800000000000000
+      internalID: 1749962591166955838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_6
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 99
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9266e8ce4cd2fe0800000000000000
+      internalID: -1212096204412409423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_7
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 99
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bdaba71df0846fb0800000000000000
+      internalID: -4655454290282041928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_8
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 99
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b192e86265483ec0800000000000000
+      internalID: -3587040814231809612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_1732_9
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 99
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88f60bdb56d60e20800000000000000
+      internalID: 3316573865609984138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8800512efb0321a4cb3d694837d1448e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":92.0,"y":166.0},"gridSpritePadding":{"x":89.0,"y":110.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      IMG_1732_0: 3380711742611252366
+      IMG_1732_1: -8871383589700360931
+      IMG_1732_2: -2238989870209877398
+      IMG_1732_3: -2106970410499331226
+      IMG_1732_4: 8666500547175513694
+      IMG_1732_5: 1749962591166955838
+      IMG_1732_6: -1212096204412409423
+      IMG_1732_7: -4655454290282041928
+      IMG_1732_8: -3587040814231809612
+      IMG_1732_9: 3316573865609984138
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

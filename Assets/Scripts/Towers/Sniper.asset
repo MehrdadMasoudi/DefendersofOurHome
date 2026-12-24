@@ -13,12 +13,15 @@ MonoBehaviour:
   m_Name: Sniper
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
   displayName: Sniper
+  description: 
+  icon: {fileID: 8666500547175513694, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
   prefab: {fileID: 4169780279798196763, guid: 8afa48a80d4163a42835d21a97a5fae0, type: 3}
-  projectilePrefab: {fileID: 3818888333120707910, guid: 9e3276aed8a9a534dbf696c7de205b1f, type: 3}
+  projectilePrefab: {fileID: 2664794429857303815, guid: 4875d2a34065c2c459ec3542444952a6, type: 3}
+  damageType: 0
   cost: 150
-  damage: 80
+  damage: 35
   range: 6
-  fireRate: 1
+  fireRate: 0.8
   projectileSpeed: 10
   targetsAir: 1
   ignoresArmor: 0
@@ -26,3 +29,5 @@ MonoBehaviour:
   splashRadius: 0
   slowFraction: 0
   slowDuration: 1.5
+  branchLevel: 3
+  branches: []

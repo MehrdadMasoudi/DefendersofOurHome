@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: Cannon
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
   displayName: Cannon
+  description: 
+  icon: {fileID: -8871383589700360931, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
   prefab: {fileID: 6534021046186522637, guid: 85dc924ae93a62c4eacaaec3ba6e830c, type: 3}
-  projectilePrefab: {fileID: 3818888333120707910, guid: 9e3276aed8a9a534dbf696c7de205b1f, type: 3}
+  projectilePrefab: {fileID: 1136879369982550117, guid: e7a4ea8dd04fdbb4499fb2cc83b26cbc, type: 3}
   damageType: 1
   cost: 100
-  damage: 30
+  damage: 50
   range: 2.5
-  fireRate: 0.75
+  fireRate: 0.5
   projectileSpeed: 8
   targetsAir: 0
   ignoresArmor: 0

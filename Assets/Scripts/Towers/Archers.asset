@@ -13,11 +13,21 @@ MonoBehaviour:
   m_Name: Archers
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
   displayName: Arrow
+  description: 
+  icon: {fileID: 3380711742611252366, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
   prefab: {fileID: 1072541383880145996, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
   projectilePrefab: {fileID: 3818888333120707910, guid: 9e3276aed8a9a534dbf696c7de205b1f, type: 3}
+  damageType: 0
   cost: 50
-  damage: 10
+  damage: 11
   range: 3
   fireRate: 2
-  projectileSpeed: 12
+  projectileSpeed: 11
   targetsAir: 1
+  ignoresArmor: 0
+  defaultTargeting: 0
+  splashRadius: 0
+  slowFraction: 0
+  slowDuration: 1.5
+  branchLevel: 3
+  branches: []

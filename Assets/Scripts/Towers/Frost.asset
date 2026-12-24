@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Frost
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
   displayName: Frost
+  description: 
+  icon: {fileID: -2238989870209877398, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
   prefab: {fileID: 6545588677559442031, guid: 4d5761a369efd9340bb48bf61d3f145d, type: 3}
   projectilePrefab: {fileID: 3134620264739524530, guid: 02055672776b1eb4489267738f9a1b7e, type: 3}
   damageType: 2
