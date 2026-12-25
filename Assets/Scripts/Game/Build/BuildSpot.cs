@@ -9,6 +9,8 @@ public class BuildSpot : MonoBehaviour
     [SerializeField] private int clearCost = 30;
     [SerializeField] private SpriteRenderer marker;
     [SerializeField] private GameObject ruinVisual;
+    [SerializeField] private SpriteRenderer ruinRenderer;
+    [SerializeField] private Sprite[] ruinSprites = new Sprite[5];
     [SerializeField] private bool hideAllChildSprites = true;
 
     [Header("Feel")]
@@ -37,7 +39,12 @@ public class BuildSpot : MonoBehaviour
         visuals = FindVisuals();
 
         if (marker != null) markerBaseScale = marker.transform.localScale;
-        if (ruinVisual != null) ruinVisual.SetActive(false);
+
+        if (ruinVisual != null)
+        {
+            ruinVisual.SetActive(false);
+            if (ruinRenderer == null) ruinRenderer = ruinVisual.GetComponent<SpriteRenderer>();
+        }
     }
 
     private void Update()
@@ -76,6 +83,9 @@ public class BuildSpot : MonoBehaviour
         ShowVisuals(false);
 
         if (ruinVisual != null) ruinVisual.SetActive(true);
+
+        if (ruinRenderer != null && ruinSprites != null && ruinSprites.Length > 0)
+            ruinRenderer.sprite = ruinSprites[Random.Range(0, ruinSprites.Length)];
     }
 
     public void ClearRuins()

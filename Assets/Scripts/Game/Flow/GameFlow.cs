@@ -54,10 +54,22 @@ public class GameFlow : MonoBehaviour
 
     private void Update()
     {
+        if (PointerInput.RestartPressed && (paused || gameOver))
+        {
+            Restart();
+            return;
+        }
+
         if (gameOver) return;
 
+        if (PointerInput.CallWavePressed && !paused) waveManager?.RequestEarlyCall();
         if (PointerInput.PausePressed) TogglePause();
         if (PointerInput.SpeedPressed && !paused) CycleSpeedAndApply();
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus && !gameOver) SetPaused(true);
     }
 
     public void TogglePause() => SetPaused(!paused);

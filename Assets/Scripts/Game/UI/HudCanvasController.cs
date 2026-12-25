@@ -73,11 +73,15 @@ public class HudCanvasController : MonoBehaviour
     private float eventBannerHideAt;
     private float eventBannerShownAt;
     private int lastWave = -1;
-    private int lastCountdownRows = -1;
+    private string shownPreview;
+    private int lastLives;
+    private float livesFlashLeft;
 
     private const float BannerFade = 0.25f;
     private const float WaveBannerFade = 0.3f;
     private const float OverlayFade = 0.25f;
+    private const float LivesFlashSeconds = 0.5f;
+    private const int LowLives = 5;
 
     private float pauseOverlayTarget;
     private float pauseOverlayAlpha;
@@ -136,6 +140,7 @@ public class HudCanvasController : MonoBehaviour
         {
             lastGold = economyManager.Economy.Gold;
             shownGold = lastGold;
+            lastLives = economyManager.Economy.Lives;
         }
 
         SetGroupAlpha(waveBannerGroup, 0f);
@@ -178,8 +183,25 @@ public class HudCanvasController : MonoBehaviour
             goldLabel.text = Mathf.RoundToInt(shownGold).ToString();
             goldLabel.color = Color.Lerp(Color.white, goldTint, goldTintLeft / 0.35f);
         }
-        if (livesLabel != null)
-            livesLabel.text = economyManager.Economy.Lives.ToString();
+        UpdateLives(dt);
+    }
+
+    private void UpdateLives(float dt)
+    {
+        int lives = economyManager.Economy.Lives;
+        if (lives < lastLives) livesFlashLeft = LivesFlashSeconds;
+        lastLives = lives;
+        livesFlashLeft = Mathf.Max(0f, livesFlashLeft - dt);
+
+        if (livesLabel == null) return;
+
+        bool low = lives > 0 && lives <= LowLives;
+        float warning = low ? Mathf.PingPong(Time.unscaledTime * 2f, 1f) : 0f;
+        float flash = livesFlashLeft / LivesFlashSeconds;
+
+        livesLabel.text = lives.ToString();
+        livesLabel.color = Color.Lerp(Color.white, new Color(1f, 0.3f, 0.3f), Mathf.Max(warning, flash));
+        livesLabel.rectTransform.localScale = Vector3.one * (1f + flash * 0.35f);
     }
 
     private void UpdateTopBarLabels()
@@ -203,7 +225,7 @@ public class HudCanvasController : MonoBehaviour
                         ? callNextWaveButton.GetComponentInChildren<TMP_Text>()
                         : null;
                     if (lbl != null)
-                        lbl.text = "Call next wave (+" + waveManager.EarlyCallBonus + " gold)";
+                        lbl.text = "Call next wave (+" + waveManager.EarlyCallBonus + " gold)  [Space]";
                 }
             }
         }
@@ -235,9 +257,14 @@ public class HudCanvasController : MonoBehaviour
         }
 
         var counts = waveManager.UpcomingCounts;
-        int rowCount = counts != null ? counts.Count : 0;
-        if (rowCount == lastCountdownRows) return;
-        lastCountdownRows = rowCount;
+        string preview = waveManager.UpcomingWave.ToString();
+        if (counts != null)
+        {
+            foreach (var entry in counts)
+                preview += "|" + entry.Key + entry.Value;
+        }
+        if (preview == shownPreview) return;
+        shownPreview = preview;
 
         if (waveRowsContainer == null || waveRowPrefab == null) return;
         for (int i = waveRowsContainer.childCount - 1; i >= 0; i--)

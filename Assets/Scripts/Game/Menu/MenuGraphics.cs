@@ -6,6 +6,7 @@ public static class MenuGraphics
 
     private static Texture2D circle;
     private static Texture2D ring;
+    private static Texture2D thinRing;
 
     public static Texture2D Circle
     {
@@ -22,6 +23,15 @@ public static class MenuGraphics
         {
             if (ring == null) ring = Create(0.86f);
             return ring;
+        }
+    }
+
+    public static Texture2D ThinRing
+    {
+        get
+        {
+            if (thinRing == null) thinRing = Create(0.97f);
+            return thinRing;
         }
     }
 

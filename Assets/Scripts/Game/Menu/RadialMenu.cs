@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class RadialMenu : MonoBehaviour
 {
@@ -38,12 +39,13 @@ public class RadialMenu : MonoBehaviour
     private float openedAt;
     private int openedFrame;
     private int armed = -1;
+    private int confirming = -1;
 
     private int Gold => economyManager.Economy.Gold;
 
     public bool Contains(Vector2 screenPosition)
     {
-        if (context == null) return false;
+        if (context == null || IsHidden) return false;
 
         Vector2 guiPosition = new Vector2(screenPosition.x, Screen.height - screenPosition.y);
 
@@ -54,6 +56,8 @@ public class RadialMenu : MonoBehaviour
 
         return false;
     }
+
+    private bool IsHidden => Time.timeScale <= 0f;
 
     private void Start()
     {
@@ -70,13 +74,31 @@ public class RadialMenu : MonoBehaviour
             openedAt = Time.unscaledTime;
             openedFrame = Time.frameCount;
             armed = -1;
+            confirming = -1;
         }
+
+        ReadHotkeys();
 
         if (pending == null) return;
 
         Action action = pending;
         pending = null;
         action();
+    }
+
+    private void ReadHotkeys()
+    {
+        if (context == null || IsHidden || GuiInput.ModalOwner != null) return;
+
+        List<RadialItem> items = BuildItems();
+
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i].Hotkey == Key.None || !PointerInput.KeyPressed(items[i].Hotkey)) continue;
+
+            Activate(i, items[i]);
+            return;
+        }
     }
 
     private object CurrentContext()
@@ -91,7 +113,7 @@ public class RadialMenu : MonoBehaviour
     {
         rects.Clear();
 
-        if (context == null) return;
+        if (context == null || IsHidden) return;
         if (GUI.skin == null) return;   // skin not ready yet on first frame
 
         CreateStyles();
@@ -109,10 +131,13 @@ public class RadialMenu : MonoBehaviour
 
         GUI.color = new Color(1f, 1f, 1f, open);
 
+        DrawRange(hovered >= 0 ? items[hovered].PreviewRange : 0f, open);
+
         for (int i = 0; i < items.Count; i++)
             DrawItem(i, items[i], ItemRect(i, items.Count, center, scale, grow), i == hovered, scale);
 
-        if (hovered >= 0) DrawTooltip(items[hovered], center, scale);
+        if (hovered >= 0) DrawTooltip(TooltipFor(items[hovered]), center, scale, true);
+        else if (buildManager.SelectedTower != null) DrawTooltip(TowerSummary(buildManager.SelectedTower), center, scale, false);
 
         GUI.color = Color.white;
     }
@@ -143,12 +168,18 @@ public class RadialMenu : MonoBehaviour
 
             items.Add(new RadialItem
             {
+                Hotkey = NumberKey(items.Count),
+                HotkeyLabel = (items.Count + 1).ToString(),
+                Cost = type.cost,
+                PreviewRange = type.range * buildManager.OpenedSpot.RangeMultiplier,
                 Label = type.displayName,
                 Icon = type.icon,
                 Badge = type.cost.ToString(),
                 Enabled = Gold >= type.cost,
                 Tooltip = type.displayName + "\n" + type.description + "\nDamage " + type.damage.ToString("0.#") +
-                          "   Range " + type.range.ToString("0.#") + "   Rate " + type.fireRate.ToString("0.#"),
+                          "   Range " + type.range.ToString("0.#") + "   Rate " + type.fireRate.ToString("0.#") +
+                          "\nDPS " + (type.damage * type.fireRate).ToString("0.#") +
+                          (type.targetsAir ? "   Hits air" : "   Ground only"),
                 OnClick = () => buildManager.Build(chosen)
             });
         }
@@ -158,6 +189,9 @@ public class RadialMenu : MonoBehaviour
     {
         return new RadialItem
         {
+            Hotkey = Key.C,
+            HotkeyLabel = "C",
+            Cost = spot.ClearCost,
             Label = "Clear",
             Icon = clearIcon,
             Badge = spot.ClearCost.ToString(),
@@ -172,11 +206,21 @@ public class RadialMenu : MonoBehaviour
         if (tower.CanChooseBranch)
         {
             foreach (TowerBranch branch in tower.Type.branches)
-                items.Add(BranchItem(branch));
+            {
+                RadialItem item = BranchItem(branch);
+                item.Hotkey = NumberKey(items.Count);
+                item.HotkeyLabel = (items.Count + 1).ToString();
+                item.PreviewRange = tower.Range * branch.rangeMultiplier;
+                items.Add(item);
+            }
         }
 
         items.Add(new RadialItem
         {
+            Hotkey = Key.U,
+            HotkeyLabel = "U",
+            Cost = tower.UpgradeCost,
+            PreviewRange = tower.NextLevelRange,
             Label = "Upgrade",
             Icon = upgradeIcon,
             Badge = tower.UpgradeCost.ToString(),
@@ -187,6 +231,9 @@ public class RadialMenu : MonoBehaviour
 
         items.Add(new RadialItem
         {
+            Hotkey = Key.T,
+            HotkeyLabel = "T",
+            PreviewRange = tower.Range,
             Label = "Target",
             Icon = targetIcon,
             Badge = tower.Mode.ToString(),
@@ -196,6 +243,9 @@ public class RadialMenu : MonoBehaviour
 
         items.Add(new RadialItem
         {
+            Hotkey = Key.X,
+            HotkeyLabel = "X",
+            NeedsConfirm = true,
             Label = "Sell",
             Icon = sellIcon,
             Badge = "+" + tower.SellValue,
@@ -210,6 +260,7 @@ public class RadialMenu : MonoBehaviour
 
         return new RadialItem
         {
+            Cost = branch.cost,
             Label = branch.displayName,
             Icon = branch.icon,
             Badge = branch.cost.ToString(),
@@ -242,10 +293,47 @@ public class RadialMenu : MonoBehaviour
         return string.Join("\n", parts);
     }
 
+    private static Key NumberKey(int index) => index < 9 ? Key.Digit1 + index : Key.None;
+
+    private static string TowerSummary(Tower tower)
+    {
+        string name = tower.Branch == null ? tower.Type.displayName : tower.Branch.displayName;
+
+        return name + "   Level " + tower.Level +
+               "\nDamage " + tower.Damage.ToString("0.#") + "   Range " + tower.Range.ToString("0.#") +
+               "\nDPS " + (tower.Damage * tower.FireRate).ToString("0.#") +
+               (tower.IsCursed ? "   Cursed " + Mathf.CeilToInt(tower.CurseRemaining) + "s" : string.Empty);
+    }
+
+    private string TooltipFor(RadialItem item)
+    {
+        int missing = item.Cost - Gold;
+        return missing > 0 ? item.Tooltip + "\nNeed " + missing + " more gold" : item.Tooltip;
+    }
+
+    private void DrawRange(float range, float alpha)
+    {
+        if (range <= 0f || Event.current.type != EventType.Repaint) return;
+
+        Vector3 world = MenuWorld();
+        Vector3 center = worldCamera.WorldToScreenPoint(world);
+        float pixels = Mathf.Abs(worldCamera.WorldToScreenPoint(world + Vector3.right * range).x - center.x);
+        Rect rect = new Rect(center.x - pixels, Screen.height - center.y - pixels, pixels * 2f, pixels * 2f);
+        Color previous = GUI.color;
+
+        GUI.color = new Color(1f, 1f, 1f, 0.1f * alpha);
+        GUI.DrawTexture(rect, MenuGraphics.Circle);
+        GUI.color = new Color(ringColor.r, ringColor.g, ringColor.b, 0.8f * alpha);
+        GUI.DrawTexture(rect, MenuGraphics.ThinRing);
+        GUI.color = previous;
+    }
+
+    private Vector3 MenuWorld() =>
+        buildManager.OpenedSpot != null ? buildManager.OpenedSpot.Position : buildManager.SelectedTower.transform.position;
+
     private Vector2 MenuCenter(float scale)
     {
-        Vector3 world = buildManager.OpenedSpot != null ? buildManager.OpenedSpot.Position : buildManager.SelectedTower.transform.position;
-        Vector3 screen = worldCamera.WorldToScreenPoint(world);
+        Vector3 screen = worldCamera.WorldToScreenPoint(MenuWorld());
 
         float margin = (radius + buttonSize) * scale;
         float x = Mathf.Clamp(screen.x, margin, Screen.width - margin);
@@ -295,9 +383,21 @@ public class RadialMenu : MonoBehaviour
             return;
         }
 
-        if (!item.Enabled) return;
+        Activate(index, item);
+    }
+
+    private void Activate(int index, RadialItem item)
+    {
+        if (Time.frameCount == openedFrame || !item.Enabled) return;
+
+        if (item.NeedsConfirm && !PointerInput.IsTouch && confirming != index)
+        {
+            confirming = index;
+            return;
+        }
 
         armed = -1;
+        confirming = -1;
         pending = item.OnClick;
     }
 
@@ -322,9 +422,23 @@ public class RadialMenu : MonoBehaviour
         if (item.Icon != null) MenuGraphics.DrawSprite(Inflate(disc, 0.62f), item.Icon);
         else DrawLabel(item.Label, disc, scale, iconAlpha);
 
-        DrawBadge(item.Badge, rect, scale, badgeHeight, alpha);
+        bool isConfirming = item.NeedsConfirm && confirming >= 0;
+        DrawBadge(isConfirming ? "Again?" : item.Badge, rect, scale, badgeHeight, alpha);
+        DrawHotkey(item.HotkeyLabel, rect, scale, alpha);
 
         GUI.color = new Color(1f, 1f, 1f, alpha);
+    }
+
+    private void DrawHotkey(string text, Rect rect, float scale, float alpha)
+    {
+        if (string.IsNullOrEmpty(text) || PointerInput.IsTouch) return;
+
+        float size = 24f * scale;
+        Rect corner = new Rect(rect.xMax - size, rect.y - size * 0.25f, size, size);
+
+        GUI.color = new Color(centerColor.r, centerColor.g, centerColor.b, alpha);
+        GUI.DrawTexture(corner, MenuGraphics.Circle);
+        DrawLabel(text, corner, scale, alpha);
     }
 
     private void DrawLabel(string text, Rect disc, float scale, float alpha)
@@ -348,22 +462,22 @@ public class RadialMenu : MonoBehaviour
                            rect.width + 24f * scale, height), text, badge);
     }
 
-    private void DrawTooltip(RadialItem item, Vector2 center, float scale)
+    private void DrawTooltip(string text, Vector2 center, float scale, bool blocksClicks)
     {
-        if (string.IsNullOrEmpty(item.Tooltip)) return;
+        if (string.IsNullOrEmpty(text)) return;
 
         tipStyle.fontSize = Mathf.RoundToInt(18f * scale);
 
         float width = 300f * scale;
-        float height = tipStyle.CalcHeight(new GUIContent(item.Tooltip), width) + 12f * scale;
+        float height = tipStyle.CalcHeight(new GUIContent(text), width) + 12f * scale;
         float x = Mathf.Clamp(center.x - width / 2f, 6f, Screen.width - width - 6f);
         float y = center.y + (radius + buttonSize * 1.1f) * scale;
         y = Mathf.Clamp(y, 6f, Screen.height - height - 6f);
 
         Rect rect = new Rect(x, y, width, height);
-        rects.Add(rect);
+        if (blocksClicks) rects.Add(rect);
 
-        if (Event.current.type == EventType.Repaint) GUI.Box(rect, item.Tooltip, tipStyle);
+        if (Event.current.type == EventType.Repaint) GUI.Box(rect, text, tipStyle);
     }
 
     private static Rect Inflate(Rect rect, float factor)

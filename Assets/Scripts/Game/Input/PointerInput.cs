@@ -12,5 +12,8 @@ public static class PointerInput
     public static bool PausePressed => KeyPressed(Key.P);
     public static bool SpeedPressed => KeyPressed(Key.F);
 
+    public static bool CallWavePressed => KeyPressed(Key.Space);
+    public static bool RestartPressed => KeyPressed(Key.R);
+
     public static bool KeyPressed(Key key) => Keyboard.current?[key].wasPressedThisFrame ?? false;
 }

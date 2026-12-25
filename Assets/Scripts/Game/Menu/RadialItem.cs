@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class RadialItem
 {
@@ -10,4 +11,9 @@ public class RadialItem
     public bool Enabled = true;
     public Color Tint = Color.white;
     public Action OnClick;
+    public Key Hotkey = Key.None;
+    public string HotkeyLabel;
+    public int Cost;
+    public float PreviewRange;
+    public bool NeedsConfirm;
 }
