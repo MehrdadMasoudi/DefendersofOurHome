@@ -38,6 +38,8 @@ public class GameFlow : MonoBehaviour
     private void Start()
     {
         Time.timeScale = GameSpeed.Multiplier;
+        MainMenu menu = FindAnyObjectByType<MainMenu>(FindObjectsInactive.Include);
+        if (menu != null) menu.Initialize(this);
 
         if (economyManager != null && economyManager.Economy != null)
             economyManager.Economy.LivesDepleted += OnGameOver;
@@ -61,7 +63,7 @@ public class GameFlow : MonoBehaviour
             return;
         }
 
-        if (gameOver) return;
+        if (gameOver || MainMenu.IsOpen) return;
 
         if (PointerInput.CallWavePressed && !paused) waveManager?.RequestEarlyCall();
         if (PointerInput.PausePressed) TogglePause();
@@ -79,7 +81,7 @@ public class GameFlow : MonoBehaviour
 
     public void CycleSpeedAndApply()
     {
-        if (paused || gameOver) return;
+        if (paused || gameOver || MainMenu.IsOpen) return;
         GameSpeed.Cycle();
         Time.timeScale = GameSpeed.Multiplier;
     }
@@ -92,7 +94,7 @@ public class GameFlow : MonoBehaviour
 
     private void SetPaused(bool value)
     {
-        if (paused == value) return;
+        if (paused == value || MainMenu.IsOpen) return;
         paused = value;
         Time.timeScale = paused ? 0f : GameSpeed.Multiplier;
         PauseChanged?.Invoke(paused);

@@ -89,7 +89,7 @@ public class WaveManager : MonoBehaviour
 
     public void RequestEarlyCall()
     {
-        if (!IsInBreak || Holding) return;
+        if (!IsInBreak || Holding || MainMenu.IsOpen) return;
 
         economyManager.Economy.AddGold(EarlyCallBonus);
         BreakRemaining = 0f;

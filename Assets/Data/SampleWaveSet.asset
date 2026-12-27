@@ -455,4 +455,2759 @@ MonoBehaviour:
       spotId: 
       amount: 1
       seconds: 15
+  - title: The road clears 1
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 1
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Blitz 1
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 1
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 2
+    clearBonus: 300
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 2
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 2
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 2
+      seconds: 16
+  - title: Supply caravan 2
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 119
+      seconds: 15
+  - title: Landslide 2
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The north east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the north east...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 2
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 2
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The north east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 2
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Blitz 2
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 2
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 3
+    clearBonus: 350
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 1
+      groupsMax: 1
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 3
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 3
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 2
+      seconds: 17
+  - title: Supply caravan 3
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 149
+      seconds: 15
+  - title: Landslide 3
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the east...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 3
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 3
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 3
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Blitz 3
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 3
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 4
+    clearBonus: 400
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 4
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 4
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 3
+      seconds: 18
+  - title: Supply caravan 4
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 179
+      seconds: 15
+  - title: Landslide 4
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The north east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the north east...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 4
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 4
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The north east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 4
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Blitz 4
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 4
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 5
+    clearBonus: 450
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 5
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 5
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 3
+      seconds: 19
+  - title: Supply caravan 5
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 209
+      seconds: 15
+  - title: Landslide 5
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the east...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 5
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 5
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 5
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 2
+      seconds: 15
+  - title: Blitz 5
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 5
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 6
+    clearBonus: 500
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 2
+      groupsMax: 2
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 6
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 6
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 3
+      seconds: 20
+  - title: Supply caravan 6
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 239
+      seconds: 15
+  - title: Landslide 6
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The north east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the north east...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 6
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 6
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The north east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 6
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 2
+      seconds: 15
+  - title: Blitz 6
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 6
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 7
+    clearBonus: 550
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 7
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 7
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 4
+      seconds: 21
+  - title: Supply caravan 7
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 269
+      seconds: 15
+  - title: Landslide 7
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the east...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 7
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 7
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 7
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 2
+      seconds: 15
+  - title: Blitz 7
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 7
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 8
+    clearBonus: 600
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 8
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 8
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 4
+      seconds: 22
+  - title: Supply caravan 8
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 299
+      seconds: 15
+  - title: Landslide 8
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The north east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the north east...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 8
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 9
+      groupsMax: 9
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 8
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The north east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 8
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 2
+      seconds: 15
+  - title: Blitz 8
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 8
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Warlord 9
+    clearBonus: 650
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 5
+      groupsMax: 5
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: War band 9
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    events: []
+  - title: Cursed night 9
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 4
+      message: A curse weakens your towers!
+      warnWavesBefore: 1
+      warnMessage: A dark mist is rolling in...
+      routeId: 
+      spotId: 
+      amount: 4
+      seconds: 23
+  - title: Supply caravan 9
+    clearBonus: -1
+    groups:
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 0
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 5
+      message: A caravan brings gold!
+      warnWavesBefore: 1
+      warnMessage: Wagons are on the way...
+      routeId: 
+      spotId: 
+      amount: 329
+      seconds: 15
+  - title: Landslide 9
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 2
+      message: The east road is blocked!
+      warnWavesBefore: 1
+      warnMessage: Rocks are falling in the east...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sky raid 9
+    clearBonus: -1
+    groups:
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 8
+      groupsMax: 8
+      startDelay: 0
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 10
+      groupsMax: 10
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: 
+    events: []
+  - title: The road clears 9
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    events:
+    - action: 1
+      message: The east road is open again!
+      warnWavesBefore: 1
+      warnMessage: You hear digging...
+      routeId: East
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: Sappers 9
+    clearBonus: -1
+    groups:
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 4
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 3
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 3
+      message: Sappers destroyed your defenses!
+      warnWavesBefore: 1
+      warnMessage: Something is shaking the ground...
+      routeId: 
+      spotId: 
+      amount: 3
+      seconds: 15
+  - title: Blitz 9
+    clearBonus: -1
+    groups:
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 12
+      groupsMax: 12
+      startDelay: 0
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: West
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 3
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: East
+    - kind: 1
+      sizeMin: 4
+      sizeMax: 4
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 6
+      memberSpacing: 0.35
+      groupGap: 4
+      routeId: NorthEast
+    events:
+    - action: 0
+      message: Full assault on every road!
+      warnWavesBefore: 1
+      warnMessage: War horns in the distance...
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
+  - title: The horde 9
+    clearBonus: -1
+    groups:
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 0
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: West
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 11
+      groupsMax: 11
+      startDelay: 3
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 6
+      memberSpacing: 1
+      groupGap: 4
+      routeId: NorthEast
+    events: []
+  - title: Final stand
+    clearBonus: 700
+    groups:
+    - kind: 5
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 3
+      groupsMax: 3
+      startDelay: 0
+      memberSpacing: 1
+      groupGap: 9
+      routeId: 
+    - kind: 2
+      sizeMin: 1
+      sizeMax: 1
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 3
+      memberSpacing: 1
+      groupGap: 5
+      routeId: 
+    - kind: 0
+      sizeMin: 3
+      sizeMax: 3
+      groupsMin: 7
+      groupsMax: 7
+      startDelay: 6
+      memberSpacing: 0.45
+      groupGap: 4
+      routeId: West
+    - kind: 3
+      sizeMin: 2
+      sizeMax: 2
+      groupsMin: 6
+      groupsMax: 6
+      startDelay: 9
+      memberSpacing: 0.6
+      groupGap: 4
+      routeId: 
+    - kind: 4
+      sizeMin: 6
+      sizeMax: 6
+      groupsMin: 4
+      groupsMax: 4
+      startDelay: 12
+      memberSpacing: 0.15
+      groupGap: 4
+      routeId: East
+    events:
+    - action: 0
+      message: The Warlord returns!
+      warnWavesBefore: 1
+      warnMessage: A boss approaches. Prepare your defenses!
+      routeId: 
+      spotId: 
+      amount: 1
+      seconds: 15
   endlessAfter: 1

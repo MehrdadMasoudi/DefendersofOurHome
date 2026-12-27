@@ -69,7 +69,7 @@ public class PauseMenu : MonoBehaviour
         if (Row(panel, 0, "Resume")) pending = flow.Resume;
         if (Row(panel, 1, confirmRestart ? "Restart? Click again" : "Restart")) pending = RequestRestart;
         if (Row(panel, 2, AudioListener.volume > 0f ? "Sound: On" : "Sound: Off")) pending = ToggleSound;
-        if (Row(panel, 3, "Quit")) pending = Application.Quit;
+        if (Row(panel, 3, "Main Menu")) pending = MainMenu.ReturnToMenu;
     }
 
     private bool Row(Rect panel, int index, string label)

@@ -1382,6 +1382,10 @@ MonoBehaviour:
     type: {fileID: 11400000, guid: d5d3135da1a7f65419be3ed7d21f4b93, type: 2}
   - kind: 3
     type: {fileID: 11400000, guid: cac9c8d694d9c704cb44ab709033dbf6, type: 2}
+  - kind: 4
+    type: {fileID: 11400000, guid: f6b3e4bb57996ad187fdd38fc067d3a5, type: 2}
+  - kind: 5
+    type: {fileID: 11400000, guid: 19aeb434cc756c34c8b6baa23dc6b04a, type: 2}
   seed: 0
 --- !u!4 &184395274
 Transform:
