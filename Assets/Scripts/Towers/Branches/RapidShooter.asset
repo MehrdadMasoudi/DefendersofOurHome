@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c315f033ee266ba44824d6e126ccac32, type: 3}
+  m_Name: RapidShooter
+  m_EditorClassIdentifier: TowerDefinition.Core::TowerBranch
+  displayName: Rapid Shooter
+  description: Trades punch for fire rate.
+  icon: {fileID: 8666500547175513694, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
+  cost: 200
+  damageMultiplier: 0.45
+  extraDamage: 0
+  rangeMultiplier: 0.85
+  fireRateMultiplier: 3.4
+  extraSplashRadius: 0
+  extraSlow: 0
+  ignoresArmor: 0

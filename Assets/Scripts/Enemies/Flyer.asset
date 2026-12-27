@@ -15,9 +15,14 @@ MonoBehaviour:
   displayName: Flyer
   kind: 3
   prefab: {fileID: 4707273732697933756, guid: 053d2f67b0fbf9949918c83d75193a6d, type: 3}
-  baseHp: 50
-  speed: 2
-  reward: 8
+  baseHp: 55
+  speed: 1.5
+  reward: 6
   armor: 0
   leakDamage: 1
   isFlying: 1
+  sizeMultiplier: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  variant: {fileID: 11400000, guid: 5236ff2e45188fb84784a127a910636c, type: 2}
+  variantFromWave: 19
+  variantChance: 0.35

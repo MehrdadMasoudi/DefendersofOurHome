@@ -13,9 +13,16 @@ MonoBehaviour:
   m_Name: Grunt
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
   prefab: {fileID: 8213994556964884182, guid: b4614353f02b34448a59605cf44e2558, type: 3}
-  baseHp: 100
+  baseHp: 70
   speed: 1
-  reward: 8
+  reward: 5
   armor: 0
   leakDamage: 1
   isFlying: 0
+  displayName: Grunt
+  kind: 0
+  sizeMultiplier: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  variant: {fileID: 11400000, guid: 5cedf330530396edd7052b21f0390b65, type: 2}
+  variantFromWave: 8
+  variantChance: 0.35

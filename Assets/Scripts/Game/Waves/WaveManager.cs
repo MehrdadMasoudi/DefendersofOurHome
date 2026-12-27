@@ -161,8 +161,15 @@ public class WaveManager : MonoBehaviour
             return;
         }
 
+        type = RollVariant(type, wave);
         Enemy enemy = Instantiate(type.prefab);
         enemy.Initialize(type, wave, route.Path, economyManager.Economy);
+    }
+
+    private EnemyType RollVariant(EnemyType type, int wave)
+    {
+        bool unlocked = type.variant != null && wave >= type.variantFromWave;
+        return unlocked && random.NextDouble() < type.variantChance ? type.variant : type;
     }
 
     private void PrepareUpcoming(int wave)

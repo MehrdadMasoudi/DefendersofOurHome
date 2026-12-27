@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public static class PointerInput
@@ -14,6 +16,18 @@ public static class PointerInput
 
     public static bool CallWavePressed => KeyPressed(Key.Space);
     public static bool RestartPressed => KeyPressed(Key.R);
+
+    private static readonly List<RaycastResult> uiHits = new List<RaycastResult>();
+
+    public static bool IsOverUI(Vector2 screenPosition)
+    {
+        EventSystem system = EventSystem.current;
+        if (system == null) return false;
+
+        uiHits.Clear();
+        system.RaycastAll(new PointerEventData(system) { position = screenPosition }, uiHits);
+        return uiHits.Count > 0;
+    }
 
     public static bool KeyPressed(Key key) => Keyboard.current?[key].wasPressedThisFrame ?? false;
 }

@@ -48,8 +48,19 @@ public class Enemy : MonoBehaviour
         mover.SetSpeed(type.speed);
         mover.ReachedGoal += OnReachedGoal;
         mover.Begin(path);
+        ApplyLook();
 
         EnemyRegistry.Add(this);
+    }
+
+    private void ApplyLook()
+    {
+        transform.localScale *= type.sizeMultiplier;
+
+        if (TryGetComponent(out HitFlash flash)) flash.Tint(type.tint);
+
+        DirectionalSprite directional = GetComponentInChildren<DirectionalSprite>();
+        if (directional != null) directional.Override(type.sideSprite, type.upSprite, type.downSprite);
     }
 
     public void TakeDamage(float damage, bool ignoreArmor = false)

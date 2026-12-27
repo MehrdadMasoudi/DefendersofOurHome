@@ -14,6 +14,7 @@ public class Route : MonoBehaviour
     public string Id => id;
     public Waypoints Path => path;
     public float Weight => weight;
+    public bool IsActive => active;
     public bool IsOpen => active && Time.time >= blockedUntil;
 
     private void Awake()

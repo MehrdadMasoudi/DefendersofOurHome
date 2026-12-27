@@ -4,7 +4,6 @@ using UnityEngine;
 public class BuildManager : MonoBehaviour
 {
     [SerializeField] private EconomyManager economyManager;
-    [SerializeField] private RadialMenu radialMenu;
     [SerializeField] private ChoicePanel choicePanel;
     [SerializeField] private Camera worldCamera;
     [SerializeField] private Transform spotsRoot;
@@ -19,6 +18,8 @@ public class BuildManager : MonoBehaviour
     public IReadOnlyList<TowerType> TowerTypes => towerTypes;
     public BuildSpot OpenedSpot { get; private set; }
     public Tower SelectedTower { get; private set; }
+
+    public bool IsChoiceOpen => choicePanel != null && choicePanel.IsOpen;
 
     public int TowerCount => CountSpots(spot => spot.Tower != null);
     public int EmptySpotCount => CountSpots(spot => spot.Tower == null && !spot.IsRuined);
@@ -37,12 +38,13 @@ public class BuildManager : MonoBehaviour
     private void Update()
     {
         if (Time.timeScale <= 0f) return;
-        if (choicePanel != null && choicePanel.IsOpen) return;
+        if (IsChoiceOpen) return;
+        if (OpenedSpot != null && !OpenedSpot.IsAvailable) OpenedSpot = null;
 
         if (PointerInput.CancelPressed || PointerInput.RightClicked) CloseAll();
 
         Vector2 screen = PointerInput.ScreenPosition;
-        bool overMenu = radialMenu.Contains(screen) || GuiInput.IsOverButton(screen);
+        bool overMenu = PointerInput.IsOverUI(screen);
 
         UpdateHover(screen, overMenu);
 
@@ -147,7 +149,7 @@ public class BuildManager : MonoBehaviour
 
         foreach (BuildSpot spot in spots)
         {
-            if (spot.gameObject.activeInHierarchy && spot.Tower == null && !spot.IsRuined) candidates.Add(spot);
+            if (spot.IsAvailable && spot.Tower == null && !spot.IsRuined) candidates.Add(spot);
         }
 
         for (int i = 0; i < count && candidates.Count > 0; i++)
@@ -164,7 +166,7 @@ public class BuildManager : MonoBehaviour
 
         foreach (BuildSpot spot in spots)
         {
-            if (spot.gameObject.activeInHierarchy && predicate(spot)) count++;
+            if (spot.IsAvailable && predicate(spot)) count++;
         }
 
         return count;
@@ -225,7 +227,7 @@ public class BuildManager : MonoBehaviour
     {
         for (int i = 0; i < spots.Length; i++)
         {
-            bool active = spots[i].gameObject.activeInHierarchy;
+            bool active = spots[i].IsAvailable;
             spotX[i] = active ? spots[i].Position.x : float.MaxValue;
             spotY[i] = active ? spots[i].Position.y : float.MaxValue;
         }

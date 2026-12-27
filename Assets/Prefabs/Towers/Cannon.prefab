@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon
       objectReference: {fileID: 0}
+    - target: {fileID: 1072541383880145996, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
+      propertyPath: type
+      value: 
+      objectReference: {fileID: 11400000, guid: 521cec4e2ee9cd1448a61a8e10085b00, type: 2}
     - target: {fileID: 2211149065874362052, guid: 0f76031a4a8085e4fab2fc147022b7c9, type: 3}
       propertyPath: m_Sprite
       value: 

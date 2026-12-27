@@ -64,9 +64,16 @@ public class HudCanvasController : MonoBehaviour
     public Texture2D speedTex;
     public Texture2D callWaveTex;
 
+    // ---- Palette (matches ChoicePanel / RadialMenu) ---------------------
+    private static readonly Color TextPrimary = new Color(0.93f, 0.91f, 0.96f, 1f);
+    private static readonly Color TextMuted = new Color(0.60f, 0.58f, 0.66f, 1f);
+    private static readonly Color Accent = new Color(0.95f, 0.78f, 0.38f, 1f);
+    private static readonly Color Good = new Color(0.55f, 0.85f, 0.55f, 1f);
+    private static readonly Color Bad = new Color(0.90f, 0.45f, 0.45f, 1f);
+
     private float shownGold;
     private int lastGold;
-    private Color goldTint = Color.white;
+    private Color goldTint = TextPrimary;
     private float goldTintLeft;
     private float waveBannerHideAt;
     private float waveBannerShownAt;
@@ -107,6 +114,9 @@ public class HudCanvasController : MonoBehaviour
             pauseOverlayRestartButton.onClick.AddListener(() => gameFlow?.Restart());
         if (gameOverRestartButton != null)
             gameOverRestartButton.onClick.AddListener(() => gameFlow?.Restart());
+
+        DisableKeyboardFocus(callNextWaveButton, pauseButton, speedButton, pauseOverlayResumeButton,
+            pauseOverlayRestartButton, gameOverRestartButton);
 
         ApplyIcon(pauseIcon, pauseTex);
         ApplyIcon(resumeIcon, resumeTex);
@@ -171,7 +181,7 @@ public class HudCanvasController : MonoBehaviour
         int gold = economyManager.Economy.Gold;
         if (gold != lastGold)
         {
-            goldTint = gold > lastGold ? new Color(0.5f, 1f, 0.5f) : new Color(1f, 0.5f, 0.5f);
+            goldTint = gold > lastGold ? Good : Bad;
             goldTintLeft = 0.35f;
             lastGold = gold;
         }
@@ -181,7 +191,7 @@ public class HudCanvasController : MonoBehaviour
         if (goldLabel != null)
         {
             goldLabel.text = Mathf.RoundToInt(shownGold).ToString();
-            goldLabel.color = Color.Lerp(Color.white, goldTint, goldTintLeft / 0.35f);
+            goldLabel.color = Color.Lerp(TextPrimary, goldTint, goldTintLeft / 0.35f);
         }
         UpdateLives(dt);
     }
@@ -200,7 +210,7 @@ public class HudCanvasController : MonoBehaviour
         float flash = livesFlashLeft / LivesFlashSeconds;
 
         livesLabel.text = lives.ToString();
-        livesLabel.color = Color.Lerp(Color.white, new Color(1f, 0.3f, 0.3f), Mathf.Max(warning, flash));
+        livesLabel.color = Color.Lerp(TextPrimary, Bad, Mathf.Max(warning, flash));
         livesLabel.rectTransform.localScale = Vector3.one * (1f + flash * 0.35f);
     }
 
@@ -342,7 +352,7 @@ public class HudCanvasController : MonoBehaviour
                 float elapsed = Time.unscaledTime - eventBannerShownAt;
                 alpha = Mathf.Min(Mathf.Clamp01(elapsed / BannerFade), Mathf.Clamp01(rem / BannerFade));
             }
-            SetGroupAlpha(eventBannerGroup, alpha);
+            SetGroupAlpha(eventBannerGroup, alpha, false);
         }
 
         if (waveBannerGroup != null)
@@ -369,7 +379,7 @@ public class HudCanvasController : MonoBehaviour
                 float elapsed = Time.unscaledTime - waveBannerShownAt;
                 alpha = Mathf.Min(Mathf.Clamp01(elapsed / WaveBannerFade), Mathf.Clamp01(rem / WaveBannerFade));
             }
-            SetGroupAlpha(waveBannerGroup, alpha);
+            SetGroupAlpha(waveBannerGroup, alpha, false);
         }
     }
 
@@ -380,12 +390,20 @@ public class HudCanvasController : MonoBehaviour
         SetGroupAlpha(group, current);
     }
 
-    private static void SetGroupAlpha(CanvasGroup g, float a)
+    private static void DisableKeyboardFocus(params Button[] buttons)
+    {
+        foreach (Button button in buttons)
+        {
+            if (button != null) button.navigation = new Navigation { mode = Navigation.Mode.None };
+        }
+    }
+
+    private static void SetGroupAlpha(CanvasGroup g, float a, bool blocksClicks = true)
     {
         if (g == null) return;
         g.alpha = a;
-        g.blocksRaycasts = a > 0.01f;
-        g.interactable = a > 0.01f;
+        g.blocksRaycasts = blocksClicks && a > 0.01f;
+        g.interactable = blocksClicks && a > 0.01f;
     }
 
     private static void ApplyIcon(Image img, Texture2D tex)
@@ -394,6 +412,6 @@ public class HudCanvasController : MonoBehaviour
         var sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
         img.sprite = sprite;
         img.preserveAspect = true;
-        img.color = Color.white;
+        img.color = TextPrimary;
     }
 }

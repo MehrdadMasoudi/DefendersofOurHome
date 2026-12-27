@@ -257,13 +257,13 @@ MonoBehaviour:
       startDelay: 4
       memberSpacing: 0.15
       groupGap: 6
-      routeId: east
+      routeId: East
     events:
     - action: 1
       message: A new road opens in the east!
       warnWavesBefore: 1
       warnMessage: You hear rumbling to the east...
-      routeId: east
+      routeId: East
       spotId: 
       amount: 1
       seconds: 15
@@ -278,7 +278,7 @@ MonoBehaviour:
       startDelay: 0
       memberSpacing: 0.15
       groupGap: 5
-      routeId: east
+      routeId: East
     - kind: 2
       sizeMin: 1
       sizeMax: 1
@@ -298,7 +298,7 @@ MonoBehaviour:
       groupGap: 4
       routeId: 
     events: []
-  - title: 
+  - title: Another road
     clearBonus: -1
     groups:
     - kind: 0
@@ -318,7 +318,7 @@ MonoBehaviour:
       startDelay: 3
       memberSpacing: 0.35
       groupGap: 4
-      routeId: 
+      routeId: NorthEast
     - kind: 3
       sizeMin: 2
       sizeMax: 2
@@ -337,7 +337,15 @@ MonoBehaviour:
       memberSpacing: 1
       groupGap: 4
       routeId: 
-    events: []
+    events:
+    - action: 1
+      message: A new road opens in the north east!
+      warnWavesBefore: 1
+      warnMessage: Drums sound from the north east...
+      routeId: NorthEast
+      spotId: 
+      amount: 1
+      seconds: 15
   - title: 
     clearBonus: -1
     groups:
@@ -349,7 +357,7 @@ MonoBehaviour:
       startDelay: 0
       memberSpacing: 0.15
       groupGap: 5
-      routeId: east
+      routeId: East
     - kind: 2
       sizeMin: 1
       sizeMax: 1
@@ -358,7 +366,7 @@ MonoBehaviour:
       startDelay: 4
       memberSpacing: 1
       groupGap: 5
-      routeId: 
+      routeId: NorthEast
     - kind: 3
       sizeMin: 2
       sizeMax: 2
@@ -380,7 +388,7 @@ MonoBehaviour:
       startDelay: 0
       memberSpacing: 0.45
       groupGap: 4
-      routeId: 
+      routeId: NorthEast
     - kind: 2
       sizeMin: 1
       sizeMax: 1

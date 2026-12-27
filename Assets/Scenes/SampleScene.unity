@@ -2503,7 +2503,6 @@ GameObject:
   m_Component:
   - component: {fileID: 389692872}
   - component: {fileID: 389692874}
-  - component: {fileID: 389692873}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -2529,18 +2528,6 @@ Transform:
   - {fileID: 1026481338}
   m_Father: {fileID: 1555751054}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &389692873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 389692871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd9f0c1ca2ac01b40843bf979fac8f0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::DebugHud
 --- !u!114 &389692874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4411,7 +4398,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 821962764}
-  - component: {fileID: 821962763}
   m_Layer: 0
   m_Name: SpotMenu
   m_TagString: Untagged
@@ -4419,18 +4405,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &821962763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 821962762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8887b630179f3564489126dce6863f0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::SpotMenu
 --- !u!4 &821962764
 Transform:
   m_ObjectHideFlags: 0
@@ -6388,7 +6362,6 @@ GameObject:
   - component: {fileID: 1182261188}
   - component: {fileID: 1182261187}
   - component: {fileID: 1182261190}
-  - component: {fileID: 1182261191}
   - component: {fileID: 1182261192}
   m_Layer: 0
   m_Name: Main Camera
@@ -6515,18 +6488,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &1182261191
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1182261186}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4d894962b6a1304794e06c4037246b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::FloatingTexts
 --- !u!114 &1182261192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7697,7 +7658,7 @@ MonoBehaviour:
   gameOverOverlayGroup: {fileID: 1653306095}
   gameOverWaveLabel: {fileID: 1337932639}
   gameOverBestLabel: {fileID: 968038668}
-  gameOverRestartButton: {fileID: 1854086955}
+  gameOverRestartButton: {fileID: 1865939478}
   economyManager: {fileID: 184395272}
   waveManager: {fileID: 184395273}
   gameFlow: {fileID: 589691232}
@@ -8343,7 +8304,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1626575609}
   - component: {fileID: 1626575611}
-  - component: {fileID: 1626575610}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -8372,18 +8332,6 @@ Transform:
   - {fileID: 672733880}
   m_Father: {fileID: 369992864}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1626575610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1626575608}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd9f0c1ca2ac01b40843bf979fac8f0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::DebugHud
 --- !u!114 &1626575611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9421,7 +9369,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1716266748}
   - component: {fileID: 1716266747}
-  - component: {fileID: 1716266752}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -9459,18 +9406,6 @@ Transform:
   - {fileID: 541989882}
   m_Father: {fileID: 643430921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1716266752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1716266746}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd9f0c1ca2ac01b40843bf979fac8f0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::DebugHud
 --- !u!1 &1730051731
 GameObject:
   m_ObjectHideFlags: 0
@@ -9811,6 +9746,7 @@ MonoBehaviour:
   pulseSpeed: 0.1
   pulseAmount: 0
   hoverScale: 1.3
+  route: {fileID: 369992866}
 --- !u!1 &1762481573
 GameObject:
   m_ObjectHideFlags: 0
@@ -10522,7 +10458,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1854086955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19221,7 +19157,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2143261321}
   - component: {fileID: 2143261320}
-  - component: {fileID: 2143261319}
   m_Layer: 0
   m_Name: BuildManager
   m_TagString: Untagged
@@ -19229,18 +19164,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2143261319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2143261318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd704cb8609097449896ddf4c906d24f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::BuildMenu
 --- !u!114 &2143261320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19364,6 +19287,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 7513147461755718663, guid: 1260d203567b4f0409fdee033f2b8df8, type: 3}
+    - target: {fileID: 7573604842285587026, guid: c5c0f361e5fcda34b92fae18dbf28d25, type: 3}
+      propertyPath: route
+      value: 
+      objectReference: {fileID: 1555751056}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

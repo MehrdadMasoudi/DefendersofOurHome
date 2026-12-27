@@ -13,6 +13,21 @@ MonoBehaviour:
   m_Name: Rules
   m_EditorClassIdentifier: TowerDefinition.Core::CounterRules
   rules:
-  - damageType: 0
+  - damageType: 1
     enemy: 4
+    multiplier: 1.4
+  - damageType: 1
+    enemy: 2
+    multiplier: 0.85
+  - damageType: 0
+    enemy: 2
+    multiplier: 0.8
+  - damageType: 2
+    enemy: 2
+    multiplier: 1.25
+  - damageType: 0
+    enemy: 3
     multiplier: 1.2
+  - damageType: 2
+    enemy: 5
+    multiplier: 1.15

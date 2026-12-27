@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05af9006b95ec3346bc1e0054e0f495c, type: 3}
   m_Name: Sniper
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
-  displayName: Sniper
-  description: 
+  displayName: Marksman
+  description: Long range, heavy shots.
   icon: {fileID: 8666500547175513694, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
   prefab: {fileID: 4169780279798196763, guid: 8afa48a80d4163a42835d21a97a5fae0, type: 3}
   projectilePrefab: {fileID: 2664794429857303815, guid: 4875d2a34065c2c459ec3542444952a6, type: 3}
   damageType: 0
-  cost: 150
-  damage: 35
-  range: 6
+  cost: 130
+  damage: 45
+  range: 4.5
   fireRate: 0.8
   projectileSpeed: 10
   targetsAir: 1
@@ -30,4 +30,6 @@ MonoBehaviour:
   slowFraction: 0
   slowDuration: 1.5
   branchLevel: 3
-  branches: []
+  branches:
+  - {fileID: 11400000, guid: 53f4172607c94e85a298fe5212efb613, type: 2}
+  - {fileID: 11400000, guid: f36c74afe0b115bafc287e725f8f404d, type: 2}

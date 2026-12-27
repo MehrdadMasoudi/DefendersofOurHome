@@ -9,11 +9,14 @@ public class Tower : MonoBehaviour
     [SerializeField] private TowerType type;
     [SerializeField] private RangeIndicator rangeIndicator;
     [SerializeField] private float collapseSeconds = 0.8f;
+    [SerializeField] private Color cursedColor = new Color(0.65f, 0.35f, 0.9f);
 
     private readonly List<TargetCandidate> candidates = new List<TargetCandidate>();
     private float cooldown;
     private float curseRemaining;
     private bool collapsing;
+    private SpriteRenderer[] tintedRenderers;
+    private Color[] originalColors;
 
     public event Action<Vector3> Fired;
     public event Action Upgraded;
@@ -98,7 +101,10 @@ public class Tower : MonoBehaviour
         bool wasCursed = IsCursed;
         curseRemaining = Mathf.Max(curseRemaining, seconds);
 
-        if (!wasCursed) Cursed?.Invoke();
+        if (wasCursed || !IsCursed) return;
+
+        TintCursed();
+        Cursed?.Invoke();
     }
 
     public void Collapse()
@@ -166,7 +172,33 @@ public class Tower : MonoBehaviour
         if (curseRemaining > 0f) return;
 
         curseRemaining = 0f;
+        RestoreColors();
         CurseEnded?.Invoke();
+    }
+
+    private void TintCursed()
+    {
+        if (tintedRenderers == null) CacheRenderers();
+
+        for (int i = 0; i < tintedRenderers.Length; i++)
+            tintedRenderers[i].color = originalColors[i] * cursedColor;
+    }
+
+    private void RestoreColors()
+    {
+        if (tintedRenderers == null) return;
+
+        for (int i = 0; i < tintedRenderers.Length; i++)
+            tintedRenderers[i].color = originalColors[i];
+    }
+
+    private void CacheRenderers()
+    {
+        List<SpriteRenderer> found = new List<SpriteRenderer>(GetComponentsInChildren<SpriteRenderer>(true));
+        if (rangeIndicator != null) found.RemoveAll(sprite => sprite.transform.IsChildOf(rangeIndicator.transform));
+
+        tintedRenderers = found.ToArray();
+        originalColors = Array.ConvertAll(tintedRenderers, sprite => sprite.color);
     }
 
     private Enemy FindTarget()

@@ -18,7 +18,7 @@ public static class SpawnScheduler
     {
         foreach (SpawnEntry entry in entries)
         {
-            if (entry.RouteId.Length == 0 || entry.RouteId == routeId) return true;
+            if (entry.RouteId.Length == 0 || string.Equals(entry.RouteId, routeId, StringComparison.OrdinalIgnoreCase)) return true;
         }
 
         return false;

@@ -9,7 +9,7 @@ public static class WaveGenerator
 
     public static int EnemyCount(int wave)
     {
-        return 5 + (int)Math.Floor(wave * 0.6);
+        return 12 + wave;
     }
 
     public static float SpawnInterval(int wave)

@@ -4,7 +4,7 @@ public static class WaveRewards
 {
     public static int WaveClearBonus(int wave)
     {
-        return 50 + wave * 10;
+        return 25 + wave * 5;
     }
 
     public static int EarlyCallBonus(float remainingSeconds)

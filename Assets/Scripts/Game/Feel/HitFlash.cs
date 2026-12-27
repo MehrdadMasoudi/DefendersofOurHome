@@ -10,6 +10,14 @@ public class HitFlash : MonoBehaviour
     private Color baseColor;
     private float remaining;
 
+    public void Tint(Color tint)
+    {
+        if (spriteRenderer == null) return;
+
+        baseColor *= tint;
+        spriteRenderer.color = baseColor;
+    }
+
     private void Awake()
     {
         if (enemy == null) enemy = GetComponentInParent<Enemy>();

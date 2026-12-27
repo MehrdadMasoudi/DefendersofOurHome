@@ -20,6 +20,18 @@ public class DirectionalSprite : MonoBehaviour
         Apply(sideSprite, FlipForSide());
     }
 
+    public void Override(Sprite side, Sprite up, Sprite down)
+    {
+        if (side != null)
+        {
+            sideSprite = side;
+            upSprite = up;
+            downSprite = down;
+        }
+
+        Apply(sideSprite, FlipForSide());
+    }
+
     private void LateUpdate()
     {
         Vector3 movement = transform.position - lastPosition;

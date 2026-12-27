@@ -12,12 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
   m_Name: Runner
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
-  displayName: Grunt
+  displayName: Runner
   kind: 1
   prefab: {fileID: 7709306051631963578, guid: 27037b8e5359252408780efeb08cf9ee, type: 3}
-  baseHp: 60
-  speed: 2.5
-  reward: 7
+  baseHp: 48
+  speed: 2
+  reward: 4
   armor: 0
   leakDamage: 1
   isFlying: 0
+  sizeMultiplier: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  variant: {fileID: 11400000, guid: 1d7bbe7d92f696e7fae4275884729d14, type: 2}
+  variantFromWave: 11
+  variantChance: 0.35

@@ -77,7 +77,7 @@ public class RouteCallMarker : MonoBehaviour
         if (!visible || Time.timeScale <= 0f)
             return;
 
-        if (PointerInput.Pressed && IsPointerOver() && !GuiInput.IsOverButton(PointerInput.ScreenPosition))
+        if (PointerInput.Pressed && IsPointerOver() && !PointerInput.IsOverUI(PointerInput.ScreenPosition))
             waveManager.RequestEarlyCall();
     }
 

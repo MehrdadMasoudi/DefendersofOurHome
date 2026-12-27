@@ -13,6 +13,11 @@ public class BuildSpot : MonoBehaviour
     [SerializeField] private Sprite[] ruinSprites = new Sprite[5];
     [SerializeField] private bool hideAllChildSprites = true;
 
+    [Header("Unlock")]
+    [Tooltip("Leave empty to show from the start. Otherwise the spot appears when this route opens.")]
+    [SerializeField] private Route route;
+    [SerializeField] private float revealSeconds = 0.4f;
+
     [Header("Feel")]
     [SerializeField] private float pulseSpeed = 3f;
     [SerializeField] private float pulseAmount = 0.1f;
@@ -22,6 +27,7 @@ public class BuildSpot : MonoBehaviour
     private Vector3 markerBaseScale = Vector3.one;
     private float phase;
     private float hoverBlend;
+    private float revealAge;
     private bool visualsShown = true;
     private bool hovered;
 
@@ -32,6 +38,8 @@ public class BuildSpot : MonoBehaviour
     public float RangeMultiplier => rangeMultiplier;
     public int ClearCost => clearCost;
     public Vector3 Position => transform.position;
+    public bool IsUnlocked => route == null || route.IsActive;
+    public bool IsAvailable => gameObject.activeInHierarchy && (IsUnlocked || Tower != null || IsRuined);
 
     private void Awake()
     {
@@ -47,14 +55,24 @@ public class BuildSpot : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        RefreshVisuals();
+        revealAge = revealSeconds;
+    }
+
     private void Update()
     {
+        RefreshVisuals();
+
         if (marker == null || !visualsShown) return;
 
+        revealAge += Time.deltaTime;
         hoverBlend = Mathf.MoveTowards(hoverBlend, hovered ? 1f : 0f, Time.unscaledDeltaTime * 8f);
 
         float pulse = 1f + Mathf.Sin(Time.unscaledTime * pulseSpeed + phase) * pulseAmount;
-        marker.transform.localScale = markerBaseScale * Mathf.Lerp(pulse, hoverScale, hoverBlend);
+        float reveal = revealSeconds > 0f ? Easing.OutBack(Mathf.Clamp01(revealAge / revealSeconds)) : 1f;
+        marker.transform.localScale = markerBaseScale * (Mathf.Lerp(pulse, hoverScale, hoverBlend) * reveal);
     }
 
     public void SetHovered(bool value)
@@ -66,13 +84,13 @@ public class BuildSpot : MonoBehaviour
     {
         Tower = tower;
         hovered = false;
-        ShowVisuals(false);
+        RefreshVisuals();
     }
 
     public void Free()
     {
         Tower = null;
-        ShowVisuals(true);
+        RefreshVisuals();
     }
 
     public void Ruin()
@@ -80,7 +98,7 @@ public class BuildSpot : MonoBehaviour
         Tower = null;
         IsRuined = true;
         hovered = false;
-        ShowVisuals(false);
+        RefreshVisuals();
 
         if (ruinVisual != null) ruinVisual.SetActive(true);
 
@@ -93,7 +111,7 @@ public class BuildSpot : MonoBehaviour
         IsRuined = false;
 
         if (ruinVisual != null) ruinVisual.SetActive(false);
-        ShowVisuals(true);
+        RefreshVisuals();
     }
 
     private SpriteRenderer[] FindVisuals()
@@ -110,9 +128,13 @@ public class BuildSpot : MonoBehaviour
         return found.ToArray();
     }
 
-    private void ShowVisuals(bool visible)
+    private void RefreshVisuals()
     {
+        bool visible = IsUnlocked && Tower == null && !IsRuined;
+        if (visible == visualsShown) return;
+
         visualsShown = visible;
+        revealAge = 0f;
 
         foreach (SpriteRenderer visual in visuals)
         {

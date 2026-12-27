@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
+  m_Name: TankJuggernaut
+  m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
+  displayName: Juggernaut
+  kind: 2
+  prefab: {fileID: 5402105661545764611, guid: ff0ce3f199f149042b079e9af277fdf2, type: 3}
+  baseHp: 520
+  speed: 0.45
+  reward: 26
+  armor: 10
+  leakDamage: 4
+  isFlying: 0
+  sizeMultiplier: 1.25
+  tint: {r: 0.7, g: 0.7, b: 0.85, a: 1}

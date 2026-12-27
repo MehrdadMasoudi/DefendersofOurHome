@@ -12,22 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05af9006b95ec3346bc1e0054e0f495c, type: 3}
   m_Name: Mage
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
-  displayName: Frost
-  description: 
+  displayName: Mage
+  description: Magic ignores armor. Small splash.
   icon: {fileID: -2106970410499331226, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
   prefab: {fileID: 5125431655829353219, guid: a9f6097067e64c84582ed4ad77338cb5, type: 3}
   projectilePrefab: {fileID: 2659630146955414804, guid: b5e465189a8237a4e831b741915834af, type: 3}
   damageType: 2
-  cost: 85
-  damage: 12.5
+  cost: 90
+  damage: 16
   range: 3
-  fireRate: 1.5
+  fireRate: 1.25
   projectileSpeed: 11
   targetsAir: 1
   ignoresArmor: 1
   defaultTargeting: 0
-  splashRadius: 0.5
+  splashRadius: 0.6
   slowFraction: 0
   slowDuration: 0
   branchLevel: 3
-  branches: []
+  branches:
+  - {fileID: 11400000, guid: 57736a10b108d5347934323606e29f8b, type: 2}
+  - {fileID: 11400000, guid: 003acd41c9bd237cfa8e1859a22b2064, type: 2}

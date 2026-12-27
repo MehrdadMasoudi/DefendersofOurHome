@@ -30,6 +30,7 @@ public class GameFlow : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        if (!TryGetComponent(out PauseMenu _)) gameObject.AddComponent<PauseMenu>();
         if (economyManager == null) economyManager = FindAnyObjectByType<EconomyManager>();
         if (waveManager == null) waveManager = FindAnyObjectByType<WaveManager>();
     }

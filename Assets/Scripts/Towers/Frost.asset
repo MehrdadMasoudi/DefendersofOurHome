@@ -13,21 +13,23 @@ MonoBehaviour:
   m_Name: Frost
   m_EditorClassIdentifier: TowerDefinition.Core::TowerType
   displayName: Frost
-  description: 
+  description: Slows enemies so others can finish them.
   icon: {fileID: -2238989870209877398, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
   prefab: {fileID: 6545588677559442031, guid: 4d5761a369efd9340bb48bf61d3f145d, type: 3}
   projectilePrefab: {fileID: 3134620264739524530, guid: 02055672776b1eb4489267738f9a1b7e, type: 3}
-  damageType: 2
-  cost: 75
-  damage: 1
-  range: 3
-  fireRate: 1.5
+  damageType: 3
+  cost: 70
+  damage: 4
+  range: 2.8
+  fireRate: 1.2
   projectileSpeed: 10
   targetsAir: 1
   ignoresArmor: 0
   defaultTargeting: 0
   splashRadius: 0
-  slowFraction: 0.5
+  slowFraction: 0.35
   slowDuration: 1.5
   branchLevel: 3
-  branches: []
+  branches:
+  - {fileID: 11400000, guid: cae1568d4c935c6d0928ce6a6829fd85, type: 2}
+  - {fileID: 11400000, guid: 36e225d80815174d58d78637fb01f64b, type: 2}

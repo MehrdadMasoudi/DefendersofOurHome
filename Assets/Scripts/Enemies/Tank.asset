@@ -12,12 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
   m_Name: Tank
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
-  displayName: Grunt
+  displayName: Tank
   kind: 2
   prefab: {fileID: 5402105661545764611, guid: ff0ce3f199f149042b079e9af277fdf2, type: 3}
-  baseHp: 400
+  baseHp: 300
   speed: 0.6
-  reward: 20
-  armor: 10
+  reward: 16
+  armor: 6
   leakDamage: 3
   isFlying: 0
+  sizeMultiplier: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  variant: {fileID: 11400000, guid: e26465e035674e0229074c4fcdd039c1, type: 2}
+  variantFromWave: 18
+  variantChance: 0.35

@@ -70,7 +70,7 @@ public class RouteSet : MonoBehaviour
 
         foreach (Route route in routes)
         {
-            if (route.Id == routeId) return route;
+            if (string.Equals(route.Id, routeId, System.StringComparison.OrdinalIgnoreCase)) return route;
         }
 
         return null;

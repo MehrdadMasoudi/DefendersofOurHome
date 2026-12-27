@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class RadialMenu : MonoBehaviour
 {
@@ -9,18 +11,17 @@ public class RadialMenu : MonoBehaviour
     [SerializeField] private EconomyManager economyManager;
     [SerializeField] private Camera worldCamera;
 
-    [Header("Layout (pixels at 1080p)")]
+    [Header("Layout (canvas units at 1080p)")]
     [SerializeField] private float radius = 130f;
     [SerializeField] private float buttonSize = 88f;
     [SerializeField] private float openSeconds = 0.18f;
 
     [Header("Colors")]
-    [SerializeField] private Color buttonColor = new Color(0.17f, 0.23f, 0.33f, 0.95f);
-    [SerializeField] private Color hoverColor = new Color(0.30f, 0.45f, 0.75f, 1f);
-    [SerializeField] private Color disabledColor = new Color(0.25f, 0.25f, 0.28f, 0.8f);
-    [SerializeField] private Color centerColor = new Color(0.08f, 0.1f, 0.15f, 0.95f);
-    [SerializeField] private Color ringColor = new Color(1f, 0.9f, 0.5f, 1f);
-    [SerializeField] private Color badgeColor = new Color(1f, 0.9f, 0.4f);
+    [SerializeField] private Color buttonColor = new Color(0.11f, 0.10f, 0.14f, 0.97f);
+    [SerializeField] private Color hoverColor = new Color(0.19f, 0.17f, 0.25f, 1f);
+    [SerializeField] private Color disabledColor = new Color(0.08f, 0.08f, 0.10f, 0.85f);
+    [SerializeField] private Color ringColor = new Color(0.95f, 0.78f, 0.38f, 1f);
+    [SerializeField] private Color badgeColor = new Color(0.95f, 0.78f, 0.38f, 1f);
 
     [Header("Action icons (optional)")]
     [SerializeField] private Sprite upgradeIcon;
@@ -28,43 +29,44 @@ public class RadialMenu : MonoBehaviour
     [SerializeField] private Sprite targetIcon;
     [SerializeField] private Sprite clearIcon;
 
-    private readonly List<Rect> rects = new List<Rect>();
-    private GUIStyle labelStyle;
-    private GUIStyle badgeStyle;
-    private GUIStyle centerStyle;
-    private GUIStyle tipStyle;
-    private GUISkin cachedSkin;
+    [Header("View (assigned by Tools > Tower Defense > Build Radial And Choice UI)")]
+    [SerializeField] private Canvas canvas;
+    [SerializeField] private CanvasGroup view;
+    [SerializeField] private RectTransform menuAnchor;
+    [SerializeField] private RadialMenuButton buttonPrefab;
+    [SerializeField] private RectTransform rangeCircle;
+    [SerializeField] private Image rangeFill;
+    [SerializeField] private Image rangeRing;
+    [SerializeField] private RectTransform tooltip;
+    [SerializeField] private TMP_Text tooltipText;
+
+    private const float ScreenPadding = 6f;
+
+    private readonly List<RadialMenuButton> buttons = new List<RadialMenuButton>();
+    private List<RadialItem> items = new List<RadialItem>();
     private object context;
-    private Action pending;
     private float openedAt;
-    private int openedFrame;
     private int armed = -1;
     private int confirming = -1;
 
     private int Gold => economyManager.Economy.Gold;
-
-    public bool Contains(Vector2 screenPosition)
-    {
-        if (context == null || IsHidden) return false;
-
-        Vector2 guiPosition = new Vector2(screenPosition.x, Screen.height - screenPosition.y);
-
-        foreach (Rect rect in rects)
-        {
-            if (rect.Contains(guiPosition)) return true;
-        }
-
-        return false;
-    }
-
-    private bool IsHidden => Time.timeScale <= 0f;
+    private bool IsHidden => Time.timeScale <= 0f || buildManager.IsChoiceOpen;
 
     private void Start()
     {
         if (worldCamera == null) worldCamera = Camera.main;
+
+        if (view == null || buttonPrefab == null)
+        {
+            Debug.LogError("RadialMenu has no UI. Run Tools > Tower Defense > Build Radial And Choice UI.", this);
+            enabled = false;
+            return;
+        }
+
+        SetVisible(false);
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         object current = CurrentContext();
 
@@ -72,31 +74,36 @@ public class RadialMenu : MonoBehaviour
         {
             context = current;
             openedAt = Time.unscaledTime;
-            openedFrame = Time.frameCount;
             armed = -1;
             confirming = -1;
         }
 
+        if (context == null || IsHidden)
+        {
+            SetVisible(false);
+            return;
+        }
+
         ReadHotkeys();
 
-        if (pending == null) return;
+        if (!ReferenceEquals(context, CurrentContext()))
+        {
+            SetVisible(false);
+            return;
+        }
 
-        Action action = pending;
-        pending = null;
-        action();
+        Refresh();
     }
 
     private void ReadHotkeys()
     {
-        if (context == null || IsHidden || GuiInput.ModalOwner != null) return;
+        List<RadialItem> current = BuildItems();
 
-        List<RadialItem> items = BuildItems();
-
-        for (int i = 0; i < items.Count; i++)
+        for (int i = 0; i < current.Count; i++)
         {
-            if (items[i].Hotkey == Key.None || !PointerInput.KeyPressed(items[i].Hotkey)) continue;
+            if (current[i].Hotkey == Key.None || !PointerInput.KeyPressed(current[i].Hotkey)) continue;
 
-            Activate(i, items[i]);
+            Activate(i, current[i]);
             return;
         }
     }
@@ -109,37 +116,107 @@ public class RadialMenu : MonoBehaviour
         return null;
     }
 
-    private void OnGUI()
+    private void Refresh()
     {
-        rects.Clear();
+        items = BuildItems();
 
-        if (context == null || IsHidden) return;
-        if (GUI.skin == null) return;   // skin not ready yet on first frame
+        if (items.Count == 0)
+        {
+            SetVisible(false);
+            return;
+        }
 
-        CreateStyles();
+        SetVisible(true);
+        EnsureButtons(items.Count);
 
-        float scale = Mathf.Clamp(Screen.height / 1080f, 0.8f, 2f);
         float open = Mathf.Clamp01((Time.unscaledTime - openedAt) / openSeconds);
-        float grow = Easing.OutBack(open);
+        view.alpha = open;
 
-        List<RadialItem> items = BuildItems();
-        if (items.Count == 0) return;
+        Vector2 center = MenuCenter();
+        menuAnchor.position = center;
 
-        Vector2 center = MenuCenter(scale);
-        int hovered = PointerInput.IsTouch ? armed : HoveredIndex(items.Count, center, scale, grow);
+        int hovered = PointerInput.IsTouch ? armed : HoveredIndex();
         if (hovered >= items.Count) hovered = -1;
 
-        GUI.color = new Color(1f, 1f, 1f, open);
+        LayoutButtons(hovered, Easing.OutBack(open));
+        DrawRange(hovered >= 0 ? items[hovered].PreviewRange : 0f);
 
-        DrawRange(hovered >= 0 ? items[hovered].PreviewRange : 0f, open);
+        if (hovered >= 0) DrawTooltip(TooltipFor(items[hovered]), center);
+        else if (buildManager.SelectedTower != null) DrawTooltip(TowerSummary(buildManager.SelectedTower), center);
+        else DrawTooltip(string.Empty, center);
+    }
 
+    private void SetVisible(bool visible)
+    {
+        if (view.gameObject.activeSelf != visible) view.gameObject.SetActive(visible);
+    }
+
+    private void EnsureButtons(int count)
+    {
+        while (buttons.Count < count)
+        {
+            int index = buttons.Count;
+            RadialMenuButton created = Instantiate(buttonPrefab, menuAnchor);
+            created.Button.onClick.AddListener(() => Press(index));
+            buttons.Add(created);
+        }
+
+        for (int i = 0; i < buttons.Count; i++)
+            buttons[i].gameObject.SetActive(i < count);
+    }
+
+    private int HoveredIndex()
+    {
         for (int i = 0; i < items.Count; i++)
-            DrawItem(i, items[i], ItemRect(i, items.Count, center, scale, grow), i == hovered, scale);
+        {
+            if (buttons[i].Hovered) return i;
+        }
 
-        if (hovered >= 0) DrawTooltip(TooltipFor(items[hovered]), center, scale, true);
-        else if (buildManager.SelectedTower != null) DrawTooltip(TowerSummary(buildManager.SelectedTower), center, scale, false);
+        return -1;
+    }
 
-        GUI.color = Color.white;
+    private void LayoutButtons(int hovered, float grow)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            RadialItem item = items[i];
+            bool highlighted = i == hovered && item.Enabled;
+            Color back = !item.Enabled ? disabledColor : highlighted ? hoverColor : buttonColor;
+            string badge = item.NeedsConfirm && confirming == i ? "Again?" : item.Badge;
+
+            buttons[i].Rect.sizeDelta = Vector2.one * buttonSize;
+            buttons[i].Rect.anchoredPosition =
+                new Vector2(RadialLayout.X(i, items.Count, radius), RadialLayout.Y(i, items.Count, radius)) * grow;
+            buttons[i].Show(item, back, ringColor, badgeColor, highlighted, badge);
+        }
+    }
+
+    private void Press(int index)
+    {
+        if (index >= items.Count || !ReferenceEquals(context, CurrentContext())) return;
+
+        if (PointerInput.IsTouch && armed != index)
+        {
+            armed = index;
+            return;
+        }
+
+        Activate(index, items[index]);
+    }
+
+    private void Activate(int index, RadialItem item)
+    {
+        if (!item.Enabled) return;
+
+        if (item.NeedsConfirm && !PointerInput.IsTouch && confirming != index)
+        {
+            confirming = index;
+            return;
+        }
+
+        armed = -1;
+        confirming = -1;
+        item.OnClick();
     }
 
     private List<RadialItem> BuildItems()
@@ -311,212 +388,54 @@ public class RadialMenu : MonoBehaviour
         return missing > 0 ? item.Tooltip + "\nNeed " + missing + " more gold" : item.Tooltip;
     }
 
-    private void DrawRange(float range, float alpha)
+    private void DrawRange(float range)
     {
-        if (range <= 0f || Event.current.type != EventType.Repaint) return;
+        rangeCircle.gameObject.SetActive(range > 0f);
+        if (range <= 0f) return;
 
         Vector3 world = MenuWorld();
         Vector3 center = worldCamera.WorldToScreenPoint(world);
         float pixels = Mathf.Abs(worldCamera.WorldToScreenPoint(world + Vector3.right * range).x - center.x);
-        Rect rect = new Rect(center.x - pixels, Screen.height - center.y - pixels, pixels * 2f, pixels * 2f);
-        Color previous = GUI.color;
 
-        GUI.color = new Color(1f, 1f, 1f, 0.1f * alpha);
-        GUI.DrawTexture(rect, MenuGraphics.Circle);
-        GUI.color = new Color(ringColor.r, ringColor.g, ringColor.b, 0.8f * alpha);
-        GUI.DrawTexture(rect, MenuGraphics.ThinRing);
-        GUI.color = previous;
+        rangeCircle.position = new Vector2(center.x, center.y);
+        rangeCircle.sizeDelta = Vector2.one * (pixels * 2f / canvas.scaleFactor);
+        rangeFill.color = new Color(0.95f, 0.78f, 0.38f, 0.08f);
+        rangeRing.color = new Color(ringColor.r, ringColor.g, ringColor.b, 0.85f);
     }
 
     private Vector3 MenuWorld() =>
         buildManager.OpenedSpot != null ? buildManager.OpenedSpot.Position : buildManager.SelectedTower.transform.position;
 
-    private Vector2 MenuCenter(float scale)
+    private Vector2 MenuCenter()
     {
         Vector3 screen = worldCamera.WorldToScreenPoint(MenuWorld());
+        float margin = (radius + buttonSize) * canvas.scaleFactor;
 
-        float margin = (radius + buttonSize) * scale;
-        float x = Mathf.Clamp(screen.x, margin, Screen.width - margin);
-        float y = Mathf.Clamp(Screen.height - screen.y, margin, Screen.height - margin);
-
-        return new Vector2(x, y);
+        return new Vector2(
+            Mathf.Clamp(screen.x, margin, Screen.width - margin),
+            Mathf.Clamp(screen.y, margin, Screen.height - margin));
     }
 
-    private Rect ItemRect(int index, int count, Vector2 center, float scale, float grow)
+    private void DrawTooltip(string text, Vector2 center)
     {
-        float size = buttonSize * scale;
-        float x = center.x + RadialLayout.X(index, count, radius * scale) * grow;
-        float y = center.y - RadialLayout.Y(index, count, radius * scale) * grow;
-
-        return new Rect(x - size / 2f, y - size / 2f, size, size);
-    }
-
-    private int HoveredIndex(int count, Vector2 center, float scale, float grow)
-    {
-        Vector2 mouse = GuiInput.MousePosition;
-
-        for (int i = 0; i < count; i++)
-        {
-            if (ItemRect(i, count, center, scale, grow).Contains(mouse)) return i;
-        }
-
-        return -1;
-    }
-
-    private void DrawItem(int index, RadialItem item, Rect rect, bool hovered, float scale)
-    {
-        float badgeHeight = 26f * scale;
-        rects.Add(new Rect(rect.x, rect.y, rect.width, rect.height + badgeHeight));
-
-        if (Event.current.type == EventType.Repaint) Paint(item, rect, hovered && item.Enabled, scale, badgeHeight);
-
-        if (GuiInput.Button(rect, GUIContent.none, GUIStyle.none)) Press(index, item);
-    }
-
-    private void Press(int index, RadialItem item)
-    {
-        if (Time.frameCount == openedFrame || !ReferenceEquals(context, CurrentContext())) return;
-
-        if (PointerInput.IsTouch && armed != index)
-        {
-            armed = index;
-            return;
-        }
-
-        Activate(index, item);
-    }
-
-    private void Activate(int index, RadialItem item)
-    {
-        if (Time.frameCount == openedFrame || !item.Enabled) return;
-
-        if (item.NeedsConfirm && !PointerInput.IsTouch && confirming != index)
-        {
-            confirming = index;
-            return;
-        }
-
-        armed = -1;
-        confirming = -1;
-        pending = item.OnClick;
-    }
-
-    private void Paint(RadialItem item, Rect rect, bool hovered, float scale, float badgeHeight)
-    {
-        float alpha = GUI.color.a;
-        Rect disc = hovered ? Inflate(rect, 1.12f) : rect;
-        Color back = !item.Enabled ? disabledColor : hovered ? hoverColor : buttonColor;
-
-        GUI.color = new Color(back.r, back.g, back.b, back.a * alpha);
-        GUI.DrawTexture(disc, MenuGraphics.Circle);
-
-        if (hovered)
-        {
-            GUI.color = new Color(ringColor.r, ringColor.g, ringColor.b, alpha);
-            GUI.DrawTexture(disc, MenuGraphics.Ring);
-        }
-
-        float iconAlpha = item.Enabled ? alpha : alpha * 0.4f;
-        GUI.color = new Color(item.Tint.r, item.Tint.g, item.Tint.b, iconAlpha);
-
-        if (item.Icon != null) MenuGraphics.DrawSprite(Inflate(disc, 0.62f), item.Icon);
-        else DrawLabel(item.Label, disc, scale, iconAlpha);
-
-        bool isConfirming = item.NeedsConfirm && confirming >= 0;
-        DrawBadge(isConfirming ? "Again?" : item.Badge, rect, scale, badgeHeight, alpha);
-        DrawHotkey(item.HotkeyLabel, rect, scale, alpha);
-
-        GUI.color = new Color(1f, 1f, 1f, alpha);
-    }
-
-    private void DrawHotkey(string text, Rect rect, float scale, float alpha)
-    {
-        if (string.IsNullOrEmpty(text) || PointerInput.IsTouch) return;
-
-        float size = 24f * scale;
-        Rect corner = new Rect(rect.xMax - size, rect.y - size * 0.25f, size, size);
-
-        GUI.color = new Color(centerColor.r, centerColor.g, centerColor.b, alpha);
-        GUI.DrawTexture(corner, MenuGraphics.Circle);
-        DrawLabel(text, corner, scale, alpha);
-    }
-
-    private void DrawLabel(string text, Rect disc, float scale, float alpha)
-    {
-        labelStyle.fontSize = Mathf.RoundToInt(15f * scale);
-        GUI.color = new Color(1f, 1f, 1f, alpha);
-        GUI.Label(disc, text, labelStyle);
-    }
-
-    private void DrawBadge(string text, Rect rect, float scale, float height, float alpha)
-    {
+        tooltip.gameObject.SetActive(!string.IsNullOrEmpty(text));
         if (string.IsNullOrEmpty(text)) return;
 
-        // Clone so we never mutate the cached style's font/state.
-        GUIStyle badge = new GUIStyle(badgeStyle);
-        badge.fontSize = Mathf.RoundToInt(17f * scale);
-        badge.normal.textColor = new Color(badgeColor.r, badgeColor.g, badgeColor.b, alpha);
-
-        GUI.color = new Color(1f, 1f, 1f, alpha);
-        GUI.Label(new Rect(rect.x - 12f * scale, rect.yMax - 2f * scale,
-                           rect.width + 24f * scale, height), text, badge);
-    }
-
-    private void DrawTooltip(string text, Vector2 center, float scale, bool blocksClicks)
-    {
-        if (string.IsNullOrEmpty(text)) return;
-
-        tipStyle.fontSize = Mathf.RoundToInt(18f * scale);
-
-        float width = 300f * scale;
-        float height = tipStyle.CalcHeight(new GUIContent(text), width) + 12f * scale;
-        float x = Mathf.Clamp(center.x - width / 2f, 6f, Screen.width - width - 6f);
-        float y = center.y + (radius + buttonSize * 1.1f) * scale;
-        y = Mathf.Clamp(y, 6f, Screen.height - height - 6f);
-
-        Rect rect = new Rect(x, y, width, height);
-        if (blocksClicks) rects.Add(rect);
-
-        if (Event.current.type == EventType.Repaint) GUI.Box(rect, text, tipStyle);
-    }
-
-    private static Rect Inflate(Rect rect, float factor)
-    {
-        float width = rect.width * factor;
-        float height = rect.height * factor;
-
-        return new Rect(rect.center.x - width / 2f, rect.center.y - height / 2f, width, height);
-    }
-
-    private void CreateStyles()
-    {
-        // Rebuild if never built, or if the active skin changed (first-play skin
-        // can differ from the real skin once it finishes loading).
-        if (labelStyle != null && ReferenceEquals(cachedSkin, GUI.skin)) return;
-
-        cachedSkin = GUI.skin;
-
-        labelStyle = new GUIStyle(GUI.skin.label)
+        if (tooltipText.text != text)
         {
-            alignment = TextAnchor.MiddleCenter,
-            wordWrap = true,
-            fontStyle = FontStyle.Bold
-        };
-        badgeStyle = new GUIStyle(GUI.skin.label)
-        {
-            alignment = TextAnchor.UpperCenter,
-            fontStyle = FontStyle.Bold
-        };
-        centerStyle = new GUIStyle(GUI.skin.label)
-        {
-            alignment = TextAnchor.MiddleCenter,
-            wordWrap = true,
-            fontStyle = FontStyle.Bold
-        };
-        tipStyle = new GUIStyle(GUI.skin.box)
-        {
-            alignment = TextAnchor.UpperLeft,
-            wordWrap = true
-        };
+            tooltipText.text = text;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(tooltip);
+        }
+
+        float scale = canvas.scaleFactor;
+        float width = tooltip.rect.width * scale;
+        float height = tooltip.rect.height * scale;
+        float offset = (radius + buttonSize * 1.1f) * scale;
+        bool fitsBelow = center.y - offset - height >= ScreenPadding;
+
+        float x = Mathf.Clamp(center.x, width / 2f + ScreenPadding, Screen.width - width / 2f - ScreenPadding);
+        float top = fitsBelow ? center.y - offset : center.y + offset + height;
+
+        tooltip.position = new Vector2(x, Mathf.Min(top, Screen.height - ScreenPadding));
     }
 }
