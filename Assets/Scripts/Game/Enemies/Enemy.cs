@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
     private float speedScale = 1f;
     private int reward;
     private bool finished;
+    private Vector3 baseScale;
 
     public static event Action<Vector3, float> Damaged;
     public static event Action<Vector3> Died;
@@ -21,13 +22,14 @@ public class Enemy : MonoBehaviour
     public EnemyKind Kind => type.kind;
     public bool IsFlying => type.isFlying;
     public float Progress => mover.Progress;
-    public float CurrentHp => health.Current;
-    public float MaxHp => health.Max;
+    public float CurrentHp => health == null ? 0f : health.Current;
+    public float MaxHp => health == null ? 1f : health.Max;
     public float HealthFraction => health == null ? 1f : health.Current / health.Max;
 
     private void Awake()
     {
         mover = GetComponent<IEnemyMover>();
+        baseScale = transform.localScale;
     }
 
     private void Update()
@@ -55,7 +57,7 @@ public class Enemy : MonoBehaviour
 
     private void ApplyLook()
     {
-        transform.localScale *= type.sizeMultiplier;
+        transform.localScale = baseScale * type.sizeMultiplier;
 
         if (TryGetComponent(out HitFlash flash)) flash.Tint(type.tint);
 

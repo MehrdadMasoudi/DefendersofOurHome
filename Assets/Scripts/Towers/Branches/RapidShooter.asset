@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: Rapid Shooter
   description: Trades punch for fire rate.
   icon: {fileID: 8666500547175513694, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
+  towerSprite: {fileID: -30636366, guid: 8b2a63a062770ca4aaeb57616c15a898, type: 3}
+  towerTint: {r: 1, g: 0.8, b: 0.35, a: 1}
   cost: 200
   damageMultiplier: 0.45
   extraDamage: 0

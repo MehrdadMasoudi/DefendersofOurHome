@@ -6,6 +6,8 @@ public class TowerBranch : ScriptableObject
     public string displayName = "Rapid Fire";
     [TextArea] public string description;
     public Sprite icon;
+    public Sprite towerSprite;
+    public Color towerTint = Color.white;
     public int cost = 100;
     public float damageMultiplier = 1f;
     public float extraDamage = 0f;

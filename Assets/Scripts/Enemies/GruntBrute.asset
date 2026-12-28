@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
   m_Name: GruntBrute
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
+  displayName: Brute
+  kind: 0
   prefab: {fileID: 8213994556964884182, guid: b4614353f02b34448a59605cf44e2558, type: 3}
   baseHp: 130
   speed: 0.85
@@ -19,7 +21,11 @@ MonoBehaviour:
   armor: 2
   leakDamage: 1
   isFlying: 0
-  displayName: Brute
-  kind: 0
-  sizeMultiplier: 1.2
+  sideSprite: {fileID: -4989847120867857940, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
+  upSprite: {fileID: -4067979728924538913, guid: 24e8fb8cf786dba43a0fb8b1f7617e58, type: 3}
+  downSprite: {fileID: 4476209421176745325, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
   tint: {r: 1, g: 0.72, b: 0.65, a: 1}
+  sizeMultiplier: 1.2
+  variant: {fileID: 0}
+  variantFromWave: 0
+  variantChance: 0

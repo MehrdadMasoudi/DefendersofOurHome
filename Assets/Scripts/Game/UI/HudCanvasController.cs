@@ -44,8 +44,6 @@ public class HudCanvasController : MonoBehaviour
 
     [Header("Pause Overlay")]
     public CanvasGroup pauseOverlayGroup;
-    public Button pauseOverlayResumeButton;
-    public Button pauseOverlayRestartButton;
 
     [Header("Game Over Overlay")]
     public CanvasGroup gameOverOverlayGroup;
@@ -90,8 +88,6 @@ public class HudCanvasController : MonoBehaviour
     private const float LivesFlashSeconds = 0.5f;
     private const int LowLives = 5;
 
-    private float pauseOverlayTarget;
-    private float pauseOverlayAlpha;
     private float gameOverOverlayTarget;
     private float gameOverOverlayAlpha;
 
@@ -108,15 +104,12 @@ public class HudCanvasController : MonoBehaviour
         if (speedButton != null)
             speedButton.onClick.AddListener(() => gameFlow?.CycleSpeedAndApply());
 
-        if (pauseOverlayResumeButton != null)
-            pauseOverlayResumeButton.onClick.AddListener(() => gameFlow?.Resume());
-        if (pauseOverlayRestartButton != null)
-            pauseOverlayRestartButton.onClick.AddListener(() => gameFlow?.Restart());
         if (gameOverRestartButton != null)
             gameOverRestartButton.onClick.AddListener(() => gameFlow?.Restart());
 
-        DisableKeyboardFocus(callNextWaveButton, pauseButton, speedButton, pauseOverlayResumeButton,
-            pauseOverlayRestartButton, gameOverRestartButton);
+        DisableKeyboardFocus(callNextWaveButton, pauseButton, speedButton, gameOverRestartButton);
+
+        if (pauseOverlayGroup != null) pauseOverlayGroup.gameObject.SetActive(false);
 
         ApplyIcon(pauseIcon, pauseTex);
         ApplyIcon(resumeIcon, resumeTex);
@@ -129,7 +122,6 @@ public class HudCanvasController : MonoBehaviour
         Announcements.Raised += OnAnnouncement;
         if (gameFlow != null)
         {
-            gameFlow.PauseChanged += OnPauseChanged;
             gameFlow.GameOverRaised += OnGameOverRaised;
         }
     }
@@ -139,7 +131,6 @@ public class HudCanvasController : MonoBehaviour
         Announcements.Raised -= OnAnnouncement;
         if (gameFlow != null)
         {
-            gameFlow.PauseChanged -= OnPauseChanged;
             gameFlow.GameOverRaised -= OnGameOverRaised;
         }
     }
@@ -155,9 +146,7 @@ public class HudCanvasController : MonoBehaviour
 
         SetGroupAlpha(waveBannerGroup, 0f);
         SetGroupAlpha(eventBannerGroup, 0f);
-        SetGroupAlpha(pauseOverlayGroup, 0f);
         SetGroupAlpha(gameOverOverlayGroup, 0f);
-        pauseOverlayAlpha = 0f;
         gameOverOverlayAlpha = 0f;
     }
 
@@ -170,7 +159,6 @@ public class HudCanvasController : MonoBehaviour
         RefreshWavePreview();
         RefreshBoss();
         UpdateBanners(dt);
-        UpdateOverlay(pauseOverlayGroup, ref pauseOverlayAlpha, pauseOverlayTarget, dt);
         UpdateOverlay(gameOverOverlayGroup, ref gameOverOverlayAlpha, gameOverOverlayTarget, dt);
     }
 
@@ -235,7 +223,7 @@ public class HudCanvasController : MonoBehaviour
                         ? callNextWaveButton.GetComponentInChildren<TMP_Text>()
                         : null;
                     if (lbl != null)
-                        lbl.text = "Call next wave (+" + waveManager.EarlyCallBonus + " gold)  [Space]";
+                        lbl.text = "Call next wave (+" + waveManager.EarlyCallBonus + " gold)" + Shortcut("Space");
                 }
             }
         }
@@ -243,14 +231,16 @@ public class HudCanvasController : MonoBehaviour
         if (gameFlow != null)
         {
             bool paused = gameFlow.Paused;
-            if (pauseLabel != null) pauseLabel.text = paused ? "Resume (P)" : "Pause (P)";
+            if (pauseLabel != null) pauseLabel.text = (paused ? "Resume" : "Pause") + Shortcut("P");
             if (pauseIcon != null) pauseIcon.enabled = !paused;
             if (resumeIcon != null) resumeIcon.enabled = paused;
         }
 
         if (speedLabel != null)
-            speedLabel.text = "Speed x" + GameSpeed.Level + " (F)";
+            speedLabel.text = "Speed x" + GameSpeed.Level + Shortcut("F");
     }
+
+    private static string Shortcut(string key) => PointerInput.IsTouch ? string.Empty : " (" + key + ")";
 
     private void RefreshWavePreview()
     {
@@ -321,11 +311,6 @@ public class HudCanvasController : MonoBehaviour
         eventBannerText.text = text;
         eventBannerShownAt = Time.unscaledTime;
         eventBannerHideAt = eventBannerShownAt + 4f;
-    }
-
-    private void OnPauseChanged(bool paused)
-    {
-        pauseOverlayTarget = paused ? 1f : 0f;
     }
 
     private void OnGameOverRaised()

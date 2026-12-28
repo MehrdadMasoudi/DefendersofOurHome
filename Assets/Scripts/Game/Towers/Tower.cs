@@ -90,6 +90,7 @@ public class Tower : MonoBehaviour
 
         Branch = branch;
         TotalInvested += branch.cost;
+        ApplyBranchLook();
         UpdateRangeIndicator();
         AnnounceUpgrade();
     }
@@ -174,6 +175,30 @@ public class Tower : MonoBehaviour
         curseRemaining = 0f;
         RestoreColors();
         CurseEnded?.Invoke();
+    }
+
+    private void ApplyBranchLook()
+    {
+        SpriteRenderer body = FindBody();
+        if (body == null) return;
+
+        RestoreColors();
+        tintedRenderers = null;
+
+        if (Branch.towerSprite != null) body.sprite = Branch.towerSprite;
+        body.color *= Branch.towerTint;
+
+        if (IsCursed) TintCursed();
+    }
+
+    private SpriteRenderer FindBody()
+    {
+        foreach (SpriteRenderer sprite in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (sprite.name == "Visual") return sprite;
+        }
+
+        return null;
     }
 
     private void TintCursed()

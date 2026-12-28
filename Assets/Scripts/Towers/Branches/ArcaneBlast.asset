@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: Arcane Blast
   description: Wider magic explosions.
   icon: {fileID: -2106970410499331226, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
+  towerSprite: {fileID: -468982697, guid: 8b2a63a062770ca4aaeb57616c15a898, type: 3}
+  towerTint: {r: 1, g: 0.6, b: 1, a: 1}
   cost: 180
   damageMultiplier: 1.25
   extraDamage: 0

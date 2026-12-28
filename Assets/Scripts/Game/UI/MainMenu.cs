@@ -28,6 +28,11 @@ public class MainMenu : MonoBehaviour
         IsOpen = false;
     }
 
+    private void Update()
+    {
+        if (PointerInput.CancelPressed && helpPanel.activeSelf) ShowHelp(false);
+    }
+
     public void Initialize(GameFlow gameFlow)
     {
         flow = gameFlow;
@@ -48,14 +53,12 @@ public class MainMenu : MonoBehaviour
 
         if (!IsOpen) return;
 
-        GuiInput.ModalOwner = this;
         Time.timeScale = 0f;
     }
 
     private void OnDestroy()
     {
         if (flow != null) flow.GameOverRaised -= ShowGameOverButton;
-        if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
         IsOpen = false;
     }
 
@@ -70,7 +73,6 @@ public class MainMenu : MonoBehaviour
         skipOnLoad = true;
         IsOpen = false;
         menuPanel.SetActive(false);
-        GuiInput.ModalOwner = null;
         Time.timeScale = GameSpeed.Multiplier;
     }
 

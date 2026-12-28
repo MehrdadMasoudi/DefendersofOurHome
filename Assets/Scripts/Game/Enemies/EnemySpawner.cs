@@ -10,6 +10,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private int enemyCount = 10;
     [SerializeField] private float spawnInterval = 1.2f;
 
+    private const int MaxVariantDepth = 8;
+
     private IEnumerator Start()
     {
         for (int i = 0; i < enemyCount; i++)
@@ -21,7 +23,27 @@ public class EnemySpawner : MonoBehaviour
 
     private void Spawn()
     {
-        Enemy enemy = Instantiate(enemyType.prefab);
-        enemy.Initialize(enemyType, wave, path, economyManager.Economy);
+        EnemyType chosen = PickType(enemyType, wave);
+
+        Enemy enemy = Instantiate(chosen.prefab);
+        enemy.Initialize(chosen, wave, path, economyManager.Economy);
+    }
+
+    private static EnemyType PickType(EnemyType baseType, int currentWave)
+    {
+        EnemyType chosen = baseType;
+        int depth = 0;
+
+        while (chosen.variant != null
+               && currentWave >= chosen.variantFromWave
+               && depth++ < MaxVariantDepth)
+        {
+            if (Random.value < chosen.variantChance)
+                chosen = chosen.variant;
+            else
+                break;
+        }
+
+        return chosen;
     }
 }

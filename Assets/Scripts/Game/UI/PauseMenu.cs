@@ -1,93 +1,82 @@
-using System;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(GameFlow))]
 public class PauseMenu : MonoBehaviour
 {
-    private GameFlow flow;
-    private object previousOwner;
-    private Action pending;
-    private bool open;
-    private bool confirmRestart;
+    private const int SortingOrder = 160;
 
-    // ---- Palette (matches ChoicePanel) ----------------------------------
-    private static readonly Color Scrim = new Color(0.04f, 0.03f, 0.06f, 0.78f);
-    private static readonly Color PanelFill = new Color(0.11f, 0.10f, 0.14f, 0.97f);
-    private static readonly Color Border = new Color(0.30f, 0.27f, 0.38f, 1f);
-    private static readonly Color Accent = new Color(0.95f, 0.78f, 0.38f, 1f);
-    private static readonly Color TextPrimary = new Color(0.93f, 0.91f, 0.96f, 1f);
-    private static readonly Color TextMuted = new Color(0.60f, 0.58f, 0.66f, 1f);
+    private GameFlow flow;
+    private GameObject view;
+    private TMP_Text restartLabel;
+    private TMP_Text soundLabel;
+    private bool confirmRestart;
 
     private void Awake()
     {
         flow = GetComponent<GameFlow>();
+        Build();
         flow.PauseChanged += OnPauseChanged;
     }
 
     private void OnDestroy()
     {
         flow.PauseChanged -= OnPauseChanged;
-        if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
+    }
+
+    private void Build()
+    {
+        view = UiKit.Canvas("PauseCanvas", transform, SortingOrder).gameObject;
+        UiKit.Fill(view.transform, UiKit.Scrim);
+
+        Transform panel = UiKit.Frame(view.transform, Vector2.zero, new Vector2(520f, 600f)).transform;
+        UiKit.Label(panel, "PAUSED", 56f, UiKit.Accent, new Vector2(0f, 230f), new Vector2(480f, 80f));
+
+        Row(panel, 0, "Resume", flow.Resume);
+        restartLabel = Row(panel, 1, "Restart", RequestRestart);
+        soundLabel = Row(panel, 2, string.Empty, ToggleSound);
+        Row(panel, 3, "Main Menu", MainMenu.ReturnToMenu);
+
+        view.SetActive(false);
+    }
+
+    private TMP_Text Row(Transform panel, int index, string text, UnityAction onClick)
+    {
+        Image image = UiKit.Box(panel, UiKit.Border, new Vector2(0f, 110f - index * 110f), new Vector2(400f, 90f));
+        UiKit.Button(image, onClick);
+        return UiKit.Label(image.transform, text, 34f, UiKit.Text, Vector2.zero, new Vector2(400f, 90f));
     }
 
     private void OnPauseChanged(bool paused)
     {
-        open = paused;
         confirmRestart = false;
-
-        if (paused)
-        {
-            previousOwner = GuiInput.ModalOwner;
-            GuiInput.ModalOwner = this;
-        }
-        else if (ReferenceEquals(GuiInput.ModalOwner, this))
-        {
-            GuiInput.ModalOwner = previousOwner;
-        }
-    }
-
-    private void Update()
-    {
-        Action action = pending;
-        pending = null;
-        action?.Invoke();
-    }
-
-    private void OnGUI()
-    {
-        if (!open || flow.GameOver) return;
-
-        GUI.depth = -200;
-        float s = PixelUI.Scale;
-
-        PixelUI.Box(new Rect(0f, 0f, Screen.width, Screen.height), Scrim);
-
-        Rect panel = new Rect(Screen.width / 2f - 210f * s, Screen.height / 2f - 230f * s, 420f * s, 460f * s);
-        PixelUI.Panel(panel, PanelFill, Border);
-        PixelUI.Text(new Rect(panel.x, panel.y + 24f * s, panel.width, 60f * s), "PAUSED", 40, Accent);
-
-        if (Row(panel, 0, "Resume")) pending = flow.Resume;
-        if (Row(panel, 1, confirmRestart ? "Restart? Click again" : "Restart")) pending = RequestRestart;
-        if (Row(panel, 2, AudioListener.volume > 0f ? "Sound: On" : "Sound: Off")) pending = ToggleSound;
-        if (Row(panel, 3, "Main Menu")) pending = MainMenu.ReturnToMenu;
-    }
-
-    private bool Row(Rect panel, int index, string label)
-    {
-        float s = PixelUI.Scale;
-        Rect rect = new Rect(panel.x + 50f * s, panel.y + (110f + index * 82f) * s, panel.width - 100f * s, 64f * s);
-
-        return PixelUI.Button(rect, label, this);
+        restartLabel.text = "Restart";
+        RefreshSoundLabel();
+        view.SetActive(paused && !flow.GameOver);
     }
 
     private void RequestRestart()
     {
-        if (confirmRestart) flow.Restart();
-        else confirmRestart = true;
+        if (confirmRestart)
+        {
+            flow.Restart();
+            return;
+        }
+
+        confirmRestart = true;
+        restartLabel.text = PointerInput.IsTouch ? "Tap again" : "Click again";
     }
 
     private void ToggleSound()
     {
         AudioListener.volume = AudioListener.volume > 0f ? 0f : 1f;
+        RefreshSoundLabel();
+    }
+
+    private void RefreshSoundLabel()
+    {
+        soundLabel.text = AudioListener.volume > 0f ? "Sound: On" : "Sound: Off";
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LeakFeedback : MonoBehaviour
 {
@@ -7,7 +8,24 @@ public class LeakFeedback : MonoBehaviour
     [SerializeField] private float shakeMagnitude = 0.15f;
     [SerializeField] private float shakeDuration = 0.25f;
 
+    private const int SortingOrder = 120;
+
+    private Image flash;
     private float hideAt;
+
+    private void Awake()
+    {
+        CanvasGroup view = UiKit.Canvas("LeakCanvas", transform, SortingOrder);
+        view.blocksRaycasts = false;
+        flash = UiKit.Fill(view.transform, Color.clear);
+        flash.raycastTarget = false;
+    }
+
+    private void Update()
+    {
+        float left = Mathf.Max(0f, hideAt - Time.unscaledTime);
+        flash.color = new Color(1f, 0.1f, 0.1f, maxAlpha * left / flashSeconds);
+    }
 
     private void OnEnable()
     {
@@ -25,17 +43,5 @@ public class LeakFeedback : MonoBehaviour
 
         if (CameraShake.Instance != null)
             CameraShake.Instance.Shake(shakeMagnitude * Mathf.Min(lives, 3), shakeDuration);
-    }
-
-    private void OnGUI()
-    {
-        if (Event.current.type != EventType.Repaint) return;
-
-        float left = hideAt - Time.unscaledTime;
-        if (left <= 0f) return;
-
-        GUI.color = new Color(1f, 0.1f, 0.1f, maxAlpha * left / flashSeconds);
-        GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
-        GUI.color = Color.white;
     }
 }

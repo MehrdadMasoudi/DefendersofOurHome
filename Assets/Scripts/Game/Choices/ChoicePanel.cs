@@ -1,145 +1,105 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class ChoicePanel : MonoBehaviour
 {
     private const float FadeSeconds = 0.25f;
+    private const int SortingOrder = 150;
+    private const float CardWidth = 360f;
+    private const float CardGap = 32f;
 
     [SerializeField] private EconomyManager economyManager;
 
     private ChoiceEvent current;
     private Action<ChoiceOption> onChosen;
-    private Action pending;
+    private CanvasGroup view;
     private float openedAt;
 
     public bool IsOpen => current != null;
 
     private bool IsPaused => GameFlow.Instance != null && GameFlow.Instance.Paused;
-
-    // ---- Palette ---------------------------------------------------------
-    private static readonly Color Scrim = new Color(0.04f, 0.03f, 0.06f, 0.78f);
-    private static readonly Color PanelFill = new Color(0.11f, 0.10f, 0.14f, 0.97f);
-    private static readonly Color PanelHover = new Color(0.17f, 0.15f, 0.22f, 1f);
-    private static readonly Color PanelDisabled = new Color(0.09f, 0.09f, 0.11f, 0.85f);
-    private static readonly Color Border = new Color(0.30f, 0.27f, 0.38f, 1f);
-    private static readonly Color BorderHover = new Color(0.85f, 0.70f, 0.35f, 1f);
-    private static readonly Color Accent = new Color(0.95f, 0.78f, 0.38f, 1f);
-    private static readonly Color TextPrimary = new Color(0.93f, 0.91f, 0.96f, 1f);
-    private static readonly Color TextMuted = new Color(0.60f, 0.58f, 0.66f, 1f);
-    private static readonly Color TextGood = new Color(0.55f, 0.85f, 0.55f, 1f);
-    private static readonly Color TextBad = new Color(0.90f, 0.45f, 0.45f, 1f);
-    private static readonly Color Divider = new Color(0.24f, 0.22f, 0.30f, 1f);
+    private bool IsReady => !IsPaused && Time.unscaledTime - openedAt >= FadeSeconds;
 
     public void Open(ChoiceEvent choice, Action<ChoiceOption> callback)
     {
         current = choice;
         onChosen = callback;
         openedAt = Time.unscaledTime;
-        GuiInput.ModalOwner = this;
+        Build();
     }
 
-    private void OnDisable()
-    {
-        if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
-    }
+    private void OnDisable() => Close();
 
     private void Update()
     {
-        ReadHotkeys();
+        if (current == null) return;
 
-        Action action = pending;
-        pending = null;
-        action?.Invoke();
-    }
+        view.alpha = IsPaused ? 0f : Mathf.Clamp01((Time.unscaledTime - openedAt) / FadeSeconds);
+        view.blocksRaycasts = !IsPaused;
 
-    private void ReadHotkeys()
-    {
-        if (current == null || IsPaused || Time.unscaledTime - openedAt < FadeSeconds) return;
+        if (!IsReady) return;
 
         for (int i = 0; i < current.options.Length; i++)
         {
-            ChoiceOption option = current.options[i];
-            if (CanAfford(option) && PointerInput.KeyPressed(Key.Digit1 + i)) pending = () => Choose(option);
-        }
-    }
+            if (!PointerInput.KeyPressed(Key.Digit1 + i)) continue;
 
-    private void OnGUI()
-    {
-        if (current == null || IsPaused) return;
-
-        GUI.depth = -100;
-        float s = PixelUI.Scale;
-        float fade = Mathf.Clamp01((Time.unscaledTime - openedAt) / FadeSeconds);
-        int count = current.options.Length;
-
-        GUI.color = new Color(1f, 1f, 1f, fade);
-        PixelUI.Box(new Rect(0f, 0f, Screen.width, Screen.height), Scrim);
-
-        float gap = 24f * s;
-        float width = Mathf.Min(300f * s, (Screen.width - gap * (count + 1)) / count);
-        float height = 320f * s;
-        float left = (Screen.width - width * count - gap * (count - 1)) / 2f;
-        float top = Screen.height / 2f - height / 2f + 60f * s + (1f - Easing.OutBack(fade)) * 40f * s;
-
-        Rect header = new Rect(Screen.width / 2f - 360f * s, top - 190f * s, 720f * s, 160f * s);
-        PixelUI.Panel(header, PanelFill, Border);
-        PixelUI.Text(new Rect(header.x, header.y + 16f * s, header.width, 56f * s), current.title, 36, Accent);
-        PixelUI.Text(new Rect(header.x + 24f * s, header.y + 76f * s, header.width - 48f * s, 68f * s), current.description, 20, TextMuted);
-
-        for (int i = 0; i < count; i++)
-            DrawCard(current.options[i], i, new Rect(left + i * (width + gap), top, width, height));
-
-        GUI.color = Color.white;
-    }
-
-    private void DrawCard(ChoiceOption option, int index, Rect card)
-    {
-        float s = PixelUI.Scale;
-        bool affordable = CanAfford(option);
-        bool hovered = affordable && card.Contains(GuiInput.MousePosition);
-
-        if (hovered) card.y -= 8f * s;
-
-        Color fill = !affordable ? PanelDisabled : hovered ? PanelHover : PanelFill;
-        Color edge = hovered ? BorderHover : Border;
-
-        PixelUI.Panel(card, fill, edge);
-
-        // Accent stripe on hover
-        if (hovered)
-            PixelUI.Box(new Rect(card.x, card.y, 4f * s, card.height), Accent);
-
-        float x = card.x + 18f * s;
-        float width = card.width - 36f * s;
-
-        PixelUI.Text(new Rect(x, card.y + 24f * s, width, 70f * s), option.label, 24, affordable ? TextPrimary : TextMuted);
-        PixelUI.Box(new Rect(x, card.y + 104f * s, width, 2f * s), Divider);
-        DrawEffects(option, new Rect(x, card.y + 122f * s, width, 140f * s));
-
-        string footer = affordable ? (PointerInput.IsTouch ? "Tap to choose" : "[" + (index + 1) + "]") : "Not enough gold";
-        PixelUI.Text(new Rect(x, card.yMax - 52f * s, width, 34f * s), footer, 18, affordable ? Accent : TextBad);
-
-        if (GuiInput.Button(card, GUIContent.none, GUIStyle.none, this) && affordable)
-            pending = () => Choose(option);
-    }
-
-    private static void DrawEffects(ChoiceOption option, Rect area)
-    {
-        if (!string.IsNullOrEmpty(option.description) || option.effects == null || option.effects.Length == 0)
-        {
-            PixelUI.Text(area, option.Summary(), 19, TextMuted, TextAnchor.UpperCenter);
+            Choose(current.options[i]);
             return;
         }
+    }
+
+    private void Build()
+    {
+        view = UiKit.Canvas("ChoiceCanvas", transform, SortingOrder);
+        view.alpha = 0f;
+        UiKit.Fill(view.transform, UiKit.Scrim);
+
+        Transform header = UiKit.Frame(view.transform, new Vector2(0f, 310f), new Vector2(1000f, 220f)).transform;
+        UiKit.Label(header, current.title, 48f, UiKit.Accent, new Vector2(0f, 60f), new Vector2(960f, 64f));
+        UiKit.Label(header, current.description, 28f, UiKit.Muted, new Vector2(0f, -10f), new Vector2(950f, 76f));
+        UiKit.Label(header, "Gold: " + economyManager.Economy.Gold, 26f, UiKit.Text, new Vector2(0f, -80f), new Vector2(950f, 40f));
+
+        int count = current.options.Length;
+
+        for (int i = 0; i < count; i++)
+            BuildCard(current.options[i], i, (i - (count - 1) / 2f) * (CardWidth + CardGap));
+    }
+
+    private void BuildCard(ChoiceOption option, int index, float x)
+    {
+        bool affordable = CanAfford(option);
+        Image card = UiKit.Frame(view.transform, new Vector2(x, -100f), new Vector2(CardWidth, 460f));
+        UiKit.Button(card, () => { if (IsReady) Choose(option); }).interactable = affordable;
+
+        UiKit.Label(card.transform, option.label, 34f, affordable ? UiKit.Text : UiKit.Muted,
+            new Vector2(0f, 160f), new Vector2(CardWidth - 40f, 100f));
+        BuildEffects(card.transform, option);
+
+        string footer = !affordable ? "Not enough gold" : PointerInput.IsTouch ? "Tap to choose" : "[" + (index + 1) + "]";
+        UiKit.Label(card.transform, footer, 26f, affordable ? UiKit.Accent : UiKit.Bad,
+            new Vector2(0f, -180f), new Vector2(CardWidth - 40f, 50f));
+    }
+
+    private void BuildEffects(Transform card, ChoiceOption option)
+    {
+        UiKit.Label(card, Describe(option), 28f, UiKit.Muted, new Vector2(0f, -20f), new Vector2(CardWidth - 40f, 240f))
+            .richText = true;
+    }
+
+    private static string Describe(ChoiceOption option)
+    {
+        if (!string.IsNullOrEmpty(option.description) || option.effects == null || option.effects.Length == 0)
+            return option.Summary();
+
+        List<string> lines = new List<string>();
 
         foreach (ChoiceEffect effect in option.effects)
-        {
-            string line = effect.Describe();
-            float height = PixelUI.Height(line, 19, area.width);
+            lines.Add("<color=#" + ColorUtility.ToHtmlStringRGB(ColorFor(effect.kind)) + ">" + effect.Describe() + "</color>");
 
-            PixelUI.Text(new Rect(area.x, area.y, area.width, height), line, 19, ColorFor(effect.kind), TextAnchor.UpperCenter);
-            area.y += height + 8f * PixelUI.Scale;
-        }
+        return string.Join("\n", lines);
     }
 
     private static Color ColorFor(ChoiceEffectKind kind)
@@ -149,9 +109,9 @@ public class ChoicePanel : MonoBehaviour
             case ChoiceEffectKind.GainGold:
             case ChoiceEffectKind.GainLives:
             case ChoiceEffectKind.DamageBoost:
-            case ChoiceEffectKind.GoldBoost: return TextGood;
-            case ChoiceEffectKind.GambleGold: return Accent;
-            default: return TextBad;
+            case ChoiceEffectKind.GoldBoost: return new Color(0.55f, 0.85f, 0.55f);
+            case ChoiceEffectKind.GambleGold: return UiKit.Accent;
+            default: return UiKit.Bad;
         }
     }
 
@@ -162,14 +122,20 @@ public class ChoicePanel : MonoBehaviour
 
     private void Choose(ChoiceOption option)
     {
-        if (current == null) return;
+        if (current == null || !CanAfford(option)) return;
 
         Action<ChoiceOption> callback = onChosen;
 
+        Close();
+        callback?.Invoke(option);
+    }
+
+    private void Close()
+    {
         current = null;
-        if (ReferenceEquals(GuiInput.ModalOwner, this)) GuiInput.ModalOwner = null;
         onChosen = null;
 
-        callback?.Invoke(option);
+        if (view != null) Destroy(view.gameObject);
+        view = null;
     }
 }

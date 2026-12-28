@@ -41,6 +41,12 @@ public class RadialMenu : MonoBehaviour
     [SerializeField] private TMP_Text tooltipText;
 
     private const float ScreenPadding = 6f;
+    private const float BadgeHeight = 26f;
+    private const float TopBarHeight = 104f;
+    private const float ButtonSpacing = 1.1f;
+
+    private double[] angles = new double[0];
+    private float ringRadius;
 
     private readonly List<RadialMenuButton> buttons = new List<RadialMenuButton>();
     private List<RadialItem> items = new List<RadialItem>();
@@ -133,6 +139,7 @@ public class RadialMenu : MonoBehaviour
         view.alpha = open;
 
         Vector2 center = MenuCenter();
+        FitRing(center);
         menuAnchor.position = center;
 
         int hovered = PointerInput.IsTouch ? armed : HoveredIndex();
@@ -141,7 +148,7 @@ public class RadialMenu : MonoBehaviour
         LayoutButtons(hovered, Easing.OutBack(open));
         DrawRange(hovered >= 0 ? items[hovered].PreviewRange : 0f);
 
-        if (hovered >= 0) DrawTooltip(TooltipFor(items[hovered]), center);
+        if (hovered >= 0) DrawTooltip(TooltipFor(items[hovered]) + (PointerInput.IsTouch ? "\nTap again to confirm" : string.Empty), center);
         else if (buildManager.SelectedTower != null) DrawTooltip(TowerSummary(buildManager.SelectedTower), center);
         else DrawTooltip(string.Empty, center);
     }
@@ -186,7 +193,7 @@ public class RadialMenu : MonoBehaviour
 
             buttons[i].Rect.sizeDelta = Vector2.one * buttonSize;
             buttons[i].Rect.anchoredPosition =
-                new Vector2(RadialLayout.X(i, items.Count, radius), RadialLayout.Y(i, items.Count, radius)) * grow;
+                new Vector2(RadialLayout.X(angles[i], ringRadius), RadialLayout.Y(angles[i], ringRadius)) * grow;
             buttons[i].Show(item, back, ringColor, badgeColor, highlighted, badge);
         }
     }
@@ -314,7 +321,7 @@ public class RadialMenu : MonoBehaviour
             Label = "Target",
             Icon = targetIcon,
             Badge = tower.Mode.ToString(),
-            Tooltip = "Targeting: " + tower.Mode + "\nClick to switch between First, Last, Strongest and Nearest.",
+            Tooltip = "Targeting: " + tower.Mode + "\n" + (PointerInput.IsTouch ? "Tap" : "Click") + " to switch between First, Last, Strongest and Nearest.",
             OnClick = () => buildManager.CycleTargetingSelected()
         });
 
@@ -406,14 +413,19 @@ public class RadialMenu : MonoBehaviour
     private Vector3 MenuWorld() =>
         buildManager.OpenedSpot != null ? buildManager.OpenedSpot.Position : buildManager.SelectedTower.transform.position;
 
-    private Vector2 MenuCenter()
-    {
-        Vector3 screen = worldCamera.WorldToScreenPoint(MenuWorld());
-        float margin = (radius + buttonSize) * canvas.scaleFactor;
+    private Vector2 MenuCenter() => worldCamera.WorldToScreenPoint(MenuWorld());
 
-        return new Vector2(
-            Mathf.Clamp(screen.x, margin, Screen.width - margin),
-            Mathf.Clamp(screen.y, margin, Screen.height - margin));
+    private void FitRing(Vector2 center)
+    {
+        if (angles.Length != items.Count) angles = new double[items.Count];
+
+        float scale = canvas.scaleFactor;
+        float half = buttonSize / 2f;
+
+        ringRadius = RadialLayout.Fit(angles, radius, buttonSize * ButtonSpacing,
+            center.x / scale, center.y / scale,
+            half, Screen.width / scale - half,
+            half + BadgeHeight, Screen.height / scale - half - TopBarHeight);
     }
 
     private void DrawTooltip(string text, Vector2 center)
@@ -430,7 +442,7 @@ public class RadialMenu : MonoBehaviour
         float scale = canvas.scaleFactor;
         float width = tooltip.rect.width * scale;
         float height = tooltip.rect.height * scale;
-        float offset = (radius + buttonSize * 1.1f) * scale;
+        float offset = (ringRadius + buttonSize * 1.1f) * scale;
         bool fitsBelow = center.y - offset - height >= ScreenPadding;
 
         float x = Mathf.Clamp(center.x, width / 2f + ScreenPadding, Screen.width - width / 2f - ScreenPadding);

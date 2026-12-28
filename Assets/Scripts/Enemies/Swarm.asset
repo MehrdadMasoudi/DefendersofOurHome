@@ -12,17 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
   m_Name: Swarm
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
-  prefab: {fileID: 8213994556964884182, guid: b4614353f02b34448a59605cf44e2558, type: 3}
+  displayName: Swarm
+  kind: 4
+  prefab: {fileID: 5817222633696722625, guid: a2213d01bd72964449ded2b179e5a51b, type: 3}
   baseHp: 18
   speed: 1.6
   reward: 1
   armor: 0
   leakDamage: 1
   isFlying: 0
-  displayName: Swarm
-  kind: 4
-  sizeMultiplier: 0.55
+  sideSprite: {fileID: 0}
+  upSprite: {fileID: 0}
+  downSprite: {fileID: 0}
   tint: {r: 0.65, g: 1, b: 0.6, a: 1}
+  sizeMultiplier: 0.55
   variant: {fileID: 11400000, guid: 7fa3d9c6d7183ba4ab9fefa0a7623f66, type: 2}
   variantFromWave: 14
   variantChance: 0.35

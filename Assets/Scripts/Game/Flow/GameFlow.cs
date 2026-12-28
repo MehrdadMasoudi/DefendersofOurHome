@@ -3,13 +3,17 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
+[DefaultExecutionOrder(-10)]
 public class GameFlow : MonoBehaviour
 {
-    private static readonly BestScore Best = new BestScore();
+    private const string BestWaveKey = "BestWave";
+
+    private static BestScore Best;
 
     [SerializeField] private EconomyManager economyManager;
     [SerializeField] private WaveManager waveManager;
 
+    private BuildManager buildManager;
     private bool paused;
     private bool gameOver;
     private bool newBest;
@@ -30,6 +34,8 @@ public class GameFlow : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        Best = new BestScore(PlayerPrefs.GetInt(BestWaveKey));
+        buildManager = FindAnyObjectByType<BuildManager>();
         if (!TryGetComponent(out PauseMenu _)) gameObject.AddComponent<PauseMenu>();
         if (economyManager == null) economyManager = FindAnyObjectByType<EconomyManager>();
         if (waveManager == null) waveManager = FindAnyObjectByType<WaveManager>();
@@ -66,9 +72,12 @@ public class GameFlow : MonoBehaviour
         if (gameOver || MainMenu.IsOpen) return;
 
         if (PointerInput.CallWavePressed && !paused) waveManager?.RequestEarlyCall();
-        if (PointerInput.PausePressed) TogglePause();
+        if (PointerInput.PausePressed || BackPausePressed()) TogglePause();
         if (PointerInput.SpeedPressed && !paused) CycleSpeedAndApply();
     }
+
+    private bool BackPausePressed() =>
+        PointerInput.CancelPressed && (paused || buildManager == null || !buildManager.HasSelection);
 
     private void OnApplicationFocus(bool hasFocus)
     {
@@ -106,6 +115,11 @@ public class GameFlow : MonoBehaviour
         gameOver = true;
         reachedWave = waveManager != null ? waveManager.CurrentWave : 0;
         newBest = Best.Submit(reachedWave);
+        if (newBest)
+        {
+            PlayerPrefs.SetInt(BestWaveKey, reachedWave);
+            PlayerPrefs.Save();
+        }
         Time.timeScale = 0f;
         GameOverRaised?.Invoke();
     }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +9,18 @@ public class DebugCheats : MonoBehaviour
     [SerializeField] private BuildManager buildManager;
     [SerializeField] private ChoiceEventRunner choiceRunner;
 
-    private bool Enabled => Application.isEditor || Debug.isDebugBuild;
+    private bool Enabled => Application.isEditor || (Debug.isDebugBuild && !Application.isMobilePlatform);
+
+    private void Start()
+    {
+        if (!Enabled) return;
+
+        Transform view = UiKit.Canvas("DebugCanvas", transform, 300).transform;
+        TMP_Text help = UiKit.Label(view, "F1 gold  F2 call wave  F3 kill all  F4 destroy tower  F5 curse 2  F6 +2 tanks  F7 choice event",
+            20f, Color.white, new Vector2(0f, 20f), new Vector2(1800f, 30f));
+        help.rectTransform.anchorMin = new Vector2(0.5f, 0f);
+        help.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+    }
 
     private void Update()
     {
@@ -21,15 +33,6 @@ public class DebugCheats : MonoBehaviour
         if (PointerInput.KeyPressed(Key.F5)) buildManager.CurseTowers(2, 15f);
         if (PointerInput.KeyPressed(Key.F6)) waveManager.AddBonusEnemies(EnemyKind.Tank, 2);
         if (PointerInput.KeyPressed(Key.F7) && choiceRunner != null) choiceRunner.TriggerNow();
-    }
-
-    private void OnGUI()
-    {
-        if (!Enabled) return;
-
-        GUI.skin.label.fontSize = 16;
-        GUI.Label(new Rect(10f, Screen.height - 30f, 1000f, 26f),
-            "F1 gold  F2 call wave  F3 kill all  F4 destroy tower  F5 curse 2  F6 +2 tanks  F7 choice event");
     }
 
     private static void KillAll()

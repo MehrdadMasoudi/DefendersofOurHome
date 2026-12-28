@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Siege Gun
   description: Breaks armor on tanks and bosses.
   icon: {fileID: -8871383589700360931, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
+  towerSprite: {fileID: 299999939, guid: 8b2a63a062770ca4aaeb57616c15a898, type: 3}
+  towerTint: {r: 0.65, g: 0.7, b: 0.8, a: 1}
   cost: 220
-  damageMultiplier: 2.0
+  damageMultiplier: 2
   extraDamage: 0
   rangeMultiplier: 1
   fireRateMultiplier: 1

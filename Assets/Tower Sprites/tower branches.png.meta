@@ -1,0 +1,420 @@
+fileFormatVersion: 2
+guid: 8b2a63a062770ca4aaeb57616c15a898
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2598424433432566842
+    second: Grok Image 2026-12-28 at 1.53.33 PM_0
+  - first:
+      213: 3277749135320241936
+    second: Grok Image 2026-12-28 at 1.53.33 PM_1
+  - first:
+      213: 4599064859601110953
+    second: Grok Image 2026-12-28 at 1.53.33 PM_2
+  - first:
+      213: 6379548147607146619
+    second: Grok Image 2026-12-28 at 1.53.33 PM_3
+  - first:
+      213: -7108373213824026378
+    second: Grok Image 2026-12-28 at 1.53.33 PM_4
+  - first:
+      213: 6169831313019270289
+    second: Grok Image 2026-12-28 at 1.53.33 PM_5
+  - first:
+      213: 5878621028826679105
+    second: Grok Image 2026-12-28 at 1.53.33 PM_6
+  - first:
+      213: 7538421427642878217
+    second: Grok Image 2026-12-28 at 1.53.33 PM_7
+  - first:
+      213: -5403165328806893043
+    second: Grok Image 2026-12-28 at 1.53.33 PM_8
+  - first:
+      213: -8928655960172922824
+    second: Grok Image 2026-12-28 at 1.53.33 PM_9
+  - first:
+      213: -1146580058630305437
+    second: Grok Image 2026-12-28 at 1.53.33 PM_10
+  - first:
+      213: -4936074875508547440
+    second: Grok Image 2026-12-28 at 1.53.33 PM_11
+  - first:
+      213: 138926292964789621
+    second: Grok Image 2026-12-28 at 1.53.33 PM_12
+  - first:
+      213: 6019938906452998395
+    second: Grok Image 2026-12-28 at 1.53.33 PM_13
+  - first:
+      213: 3564416232624223189
+    second: Grok Image 2026-12-28 at 1.53.33 PM_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tower branches_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 327
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b343161b497171a4b8445088ece6ade8
+      internalID: 1790934874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_1
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 327
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dd52c37b74963e4b8a756acaf4ec35e
+      internalID: 1712734693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_2
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 327
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42bc929dd9d43244ea2daca780e32207
+      internalID: -468982697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_3
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 327
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc47bee99cb0f341b1fdb93e39cef41
+      internalID: -115019369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_4
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 327
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14c0298cf825b64087961f6fac877a4
+      internalID: 1169752049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_5
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 14
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf0d8f69f92a3245b71d9235dda1957
+      internalID: -1529390015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_6
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 14
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04f77b30f90853049a67effd1f8241c5
+      internalID: 299999939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_7
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 14
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b6c5dd04041edc408362e6576048f30
+      internalID: 166981696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_8
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 14
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d35477ee1bb58b54999b85d1afeb36bc
+      internalID: -1695805145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tower branches_9
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 14
+        width: 259
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d028b3d658ed3a24f84328375a30348a
+      internalID: -30636366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6339a931750171d4d843566d49c34ce5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":259.0,"y":313.0},"gridSpriteOffset":{"x":56.0,"y":0.0},"gridSpritePadding":{"x":52.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      tower branches_0: 1790934874
+      tower branches_1: 1712734693
+      tower branches_2: -468982697
+      tower branches_3: -115019369
+      tower branches_4: 1169752049
+      tower branches_5: -1529390015
+      tower branches_6: 299999939
+      tower branches_7: 166981696
+      tower branches_8: -1695805145
+      tower branches_9: -30636366
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

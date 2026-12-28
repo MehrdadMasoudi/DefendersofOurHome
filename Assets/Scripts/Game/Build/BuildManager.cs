@@ -19,6 +19,7 @@ public class BuildManager : MonoBehaviour
     public BuildSpot OpenedSpot { get; private set; }
     public Tower SelectedTower { get; private set; }
 
+    public bool HasSelection => OpenedSpot != null || SelectedTower != null;
     public bool IsChoiceOpen => choicePanel != null && choicePanel.IsOpen;
 
     public int TowerCount => CountSpots(spot => spot.Tower != null);

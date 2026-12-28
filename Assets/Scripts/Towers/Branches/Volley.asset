@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: Volley
   description: A storm of quick arrows.
   icon: {fileID: 3380711742611252366, guid: 2c6fccdf52b76d44da2368a7da718f5e, type: 3}
+  towerSprite: {fileID: -1529390015, guid: 8b2a63a062770ca4aaeb57616c15a898, type: 3}
+  towerTint: {r: 1, g: 0.9, b: 0.45, a: 1}
   cost: 120
   damageMultiplier: 1
   extraDamage: 0

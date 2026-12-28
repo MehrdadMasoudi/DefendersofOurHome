@@ -12,14 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4380834bf2e645b695ccb909e8903, type: 3}
   m_Name: SwarmBiter
   m_EditorClassIdentifier: TowerDefinition.Core::EnemyType
-  prefab: {fileID: 8213994556964884182, guid: b4614353f02b34448a59605cf44e2558, type: 3}
+  displayName: Biter
+  kind: 4
+  prefab: {fileID: 5817222633696722625, guid: a2213d01bd72964449ded2b179e5a51b, type: 3}
   baseHp: 32
   speed: 1.35
   reward: 2
   armor: 1
   leakDamage: 1
   isFlying: 0
-  displayName: Biter
-  kind: 4
-  sizeMultiplier: 0.65
+  sideSprite: {fileID: 6320546618362715481, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
+  upSprite: {fileID: -6036036171451706112, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
+  downSprite: {fileID: -6036036171451706112, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
   tint: {r: 0.95, g: 0.55, b: 0.55, a: 1}
+  sizeMultiplier: 0.65
+  variant: {fileID: 0}
+  variantFromWave: 0
+  variantChance: 0

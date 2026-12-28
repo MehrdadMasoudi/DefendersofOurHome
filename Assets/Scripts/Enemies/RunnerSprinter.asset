@@ -21,5 +21,11 @@ MonoBehaviour:
   armor: 0
   leakDamage: 1
   isFlying: 0
-  sizeMultiplier: 0.85
+  sideSprite: {fileID: -1218930131102274224, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
+  upSprite: {fileID: -7375463205206476392, guid: 24e8fb8cf786dba43a0fb8b1f7617e58, type: 3}
+  downSprite: {fileID: -4253805877893432316, guid: fc866072cff9cf14e8af231b5c89b51f, type: 3}
   tint: {r: 1, g: 0.95, b: 0.55, a: 1}
+  sizeMultiplier: 0.85
+  variant: {fileID: 0}
+  variantFromWave: 0
+  variantChance: 0
