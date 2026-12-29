@@ -59,6 +59,8 @@ public class Projectile : MonoBehaviour
         for (int i = enemies.Count - 1; i >= 0; i--)
         {
             Enemy enemy = enemies[i];
+            if (!SplashMath.CanHit(enemy.IsFlying, profile.HitsAir)) continue;
+
             Vector3 position = enemy.transform.position;
 
             if (!SplashMath.IsWithin(aimPoint.x, aimPoint.y, position.x, position.y, profile.SplashRadius)) continue;

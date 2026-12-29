@@ -2585,102 +2585,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 560415670}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &280838147
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 280838148}
-  - component: {fileID: 280838151}
-  - component: {fileID: 280838150}
-  - component: {fileID: 280838149}
-  m_Layer: 0
-  m_Name: Icon
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &280838148
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 280838147}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1730051732}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &280838149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 280838147}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
-  m_IgnoreLayout: 0
-  m_MinWidth: -1
-  m_MinHeight: -1
-  m_PreferredWidth: 28
-  m_PreferredHeight: 28
-  m_FlexibleWidth: -1
-  m_FlexibleHeight: -1
-  m_LayoutPriority: 1
---- !u!114 &280838150
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 280838147}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.93, g: 0.91, b: 0.96, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &280838151
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 280838147}
-  m_CullTransparentMesh: 1
 --- !u!1 &282198217
 GameObject:
   m_ObjectHideFlags: 0
@@ -4064,7 +3968,6 @@ GameObject:
   m_Component:
   - component: {fileID: 589691233}
   - component: {fileID: 589691232}
-  - component: {fileID: 589691234}
   m_Layer: 0
   m_Name: GUI
   m_TagString: Untagged
@@ -4101,22 +4004,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &589691234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 589691231}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af18115eb9e2f4c469eb17d6a1da6d1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TowerDefinition.Core::DebugCheats
-  economyManager: {fileID: 184395272}
-  waveManager: {fileID: 184395273}
-  buildManager: {fileID: 2143261320}
-  choiceRunner: {fileID: 1370516981}
 --- !u!1 &617011124
 GameObject:
   m_ObjectHideFlags: 0
@@ -9256,10 +9143,10 @@ MonoBehaviour:
   economyManager: {fileID: 184395272}
   waveManager: {fileID: 184395273}
   gameFlow: {fileID: 589691232}
-  pauseTex: {fileID: 0}
-  resumeTex: {fileID: 0}
-  speedTex: {fileID: 0}
-  callWaveTex: {fileID: 0}
+  pauseTex: {fileID: 2800000, guid: 2512fc8a637eef24d90ef217182e1a99, type: 3}
+  resumeTex: {fileID: 2800000, guid: 96dfb647a7c8d4c4fba33e7cda7a0cea, type: 3}
+  speedTex: {fileID: 2800000, guid: 1719071a44cb56a48b7369bee1b86f69, type: 3}
+  callWaveTex: {fileID: 2800000, guid: 5a3cd48fb6890ba46bb2ccde30b80e9b, type: 3}
 --- !u!1 &1423507149
 GameObject:
   m_ObjectHideFlags: 0
@@ -11310,18 +11197,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: TowerDefinition.Core::SfxPlayer
   waveManager: {fileID: 184395273}
   economyManager: {fileID: 184395272}
-  volume: 0.18
+  volume: 0.063
   pitchVariation: 0.08
+  themeMusic: {fileID: 8300000, guid: 0aff242a9201a214a8b2ff8d713b60ff, type: 3}
+  musicVolume: 0.197
   fireByDamageType: []
-  built: {fileID: 0}
-  upgraded: {fileID: 0}
-  sold: {fileID: 0}
+  built: {fileID: 8300000, guid: 8046e55b2511e664facb21c2f8a0b028, type: 3}
+  upgraded: {fileID: 8300000, guid: 9c18337b90d886d45aa3b1a8fd03c0fb, type: 3}
+  sold: {fileID: 8300000, guid: 61755a1814fefd3438cce4c2f6fa6db3, type: 3}
   impact: {fileID: 0}
   explosion: {fileID: 0}
   enemyDied: {fileID: 0}
   leaked: {fileID: 0}
-  waveStarted: {fileID: 0}
-  gameOver: {fileID: 0}
+  waveStarted: {fileID: 8300000, guid: a9286e9963640134f80ecb8419a8ecba, type: 3}
+  gameOver: {fileID: 8300000, guid: dd008f2dc535ca548be773124597e178, type: 3}
 --- !u!4 &1694020750
 Transform:
   m_ObjectHideFlags: 0
@@ -11584,7 +11473,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 280838148}
   - {fileID: 677142736}
   - {fileID: 857651288}
   - {fileID: 1264029811}
@@ -19627,10 +19515,10 @@ MonoBehaviour:
   disabledColor: {r: 0.25, g: 0.25, b: 0.28, a: 0.8}
   ringColor: {r: 1, g: 0.9, b: 0.5, a: 1}
   badgeColor: {r: 1, g: 0.9, b: 0.4, a: 1}
-  upgradeIcon: {fileID: 0}
-  sellIcon: {fileID: 0}
-  targetIcon: {fileID: 0}
-  clearIcon: {fileID: 0}
+  upgradeIcon: {fileID: 8076164358203578572, guid: a8d76ca3707060043a2d94ffb2210932, type: 3}
+  sellIcon: {fileID: 961637811007257069, guid: a8d76ca3707060043a2d94ffb2210932, type: 3}
+  targetIcon: {fileID: 1304479921083333935, guid: a8d76ca3707060043a2d94ffb2210932, type: 3}
+  clearIcon: {fileID: -2933732868712206803, guid: a8d76ca3707060043a2d94ffb2210932, type: 3}
   canvas: {fileID: 1278992429}
   view: {fileID: 1774740631}
   menuAnchor: {fileID: 272971784}

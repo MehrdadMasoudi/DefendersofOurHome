@@ -1,32 +1,59 @@
-name: 🚀 Build & Release (Windows PC)
+name: Build & Release (PC and Android)
 
 on:
   push:
     tags:
-      - "v*.*.*" # triggers on v1.0.0, v2.3.4, etc.
-  workflow_dispatch: # optional manual trigger for testing
+      - "v*.*.*"
+  workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example v1.0.0"
+        description: "Release version, for example v1.0.0 (empty builds without releasing)"
         required: false
 
 permissions:
-  contents: write # required to create a GitHub Release
+  contents: read
 
 jobs:
-  build-and-release:
-    name: Build Windows & Release
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      number: ${{ steps.read.outputs.number }}
+      tag: ${{ steps.read.outputs.tag }}
+    steps:
+      - id: read
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          raw="$INPUT_VERSION"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then raw="$GITHUB_REF_NAME"; fi
+          if [ -z "$raw" ]; then
+            echo "number=0.0.1" >> "$GITHUB_OUTPUT"
+          elif [[ "$raw" =~ ^v?([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "number=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+            echo "tag=v${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Version must look like v1.2.3"
+            exit 1
+          fi
+
+  tests:
+    permissions:
+      contents: read
+      checks: write
+    uses: ./.github/workflows/unity-tests.yml
+    secrets: inherit
+
+  build:
+    name: Build ${{ matrix.platform }}
+    needs: [version, tests]
     runs-on: ubuntu-latest
     timeout-minutes: 90
-
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [StandaloneWindows64, Android]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
+      - uses: jlumbroso/free-disk-space@v1.3.1
         with:
           tool-cache: true
           android: true
@@ -36,46 +63,69 @@ jobs:
           docker-images: true
           swap-storage: true
 
-      - name: Cache Unity Library
-        uses: actions/cache@v4
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/cache@v4
         with:
           path: Library
-          key: Library-Windows-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}
+          key: Library-${{ matrix.platform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: |
-            Library-Windows-
-            Library-
+            Library-${{ matrix.platform }}-
 
-      - name: Build Windows (StandaloneWindows64)
-        uses: game-ci/unity-builder@v4
+      - uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          targetPlatform: StandaloneWindows64
-          allowDirtyBuild: false
+          targetPlatform: ${{ matrix.platform }}
+          buildName: TowerDefense
+          versioning: Custom
+          version: ${{ needs.version.outputs.number }}
+          androidExportType: androidPackage
+          androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'release.keystore' || '' }}
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
 
-      - name: Zip build output
+      - name: Package output
+        env:
+          VERSION: ${{ needs.version.outputs.number }}
         run: |
-          cd build/StandaloneWindows64
-          zip -r ../../windows-build.zip .
+          mkdir dist
+          if [ "${{ matrix.platform }}" = "Android" ]; then
+            cp build/Android/TowerDefense.apk "dist/TowerDefense-$VERSION-android.apk"
+          else
+            cd build/StandaloneWindows64
+            zip -r "../../dist/TowerDefense-$VERSION-windows.zip" . -x "*DoNotShip*"
+          fi
 
-      - name: Upload build as workflow artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: windows-build
-          path: windows-build.zip
+          name: build-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
           retention-days: 14
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/') || inputs.version != ''
+  release:
+    needs: [version, build]
+    if: needs.version.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          tag_name: ${{ inputs.version || github.ref_name }}
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.version.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          files: windows-build.zip
+          files: dist/*
           generate_release_notes: true
-          draft: false
-          prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.CICD_PAT }}
+          fail_on_unmatched_files: true

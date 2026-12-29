@@ -2,6 +2,7 @@ name: Unity Tests
 
 on:
   workflow_dispatch:
+  workflow_call:
   pull_request:
 
 # Cancel an older run of the same branch when a new one starts (saves free minutes)

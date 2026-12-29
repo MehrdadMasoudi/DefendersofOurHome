@@ -14,6 +14,8 @@ public static class MobileSetup
 
     private static void FitCamera(Scene scene, LoadSceneMode mode)
     {
+        GroundPadding.Apply();
+
         Camera camera = Camera.main;
         if (camera != null && !camera.TryGetComponent(out CameraFit _)) camera.gameObject.AddComponent<CameraFit>();
     }

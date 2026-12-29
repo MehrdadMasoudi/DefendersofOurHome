@@ -1,0 +1,14 @@
+{
+    "name": "TowerDefense.Tests",
+    "references": [
+        "TowerDefense.Core",
+        "TowerDefinition.Core",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -272,7 +272,8 @@ public class Tower : MonoBehaviour
             SlowFraction = Mathf.Min(SlowEffect.MaxSlow, type.slowFraction + (Branch == null ? 0f : Branch.extraSlow)),
             SlowDuration = type.slowDuration,
             IgnoresArmor = type.ignoresArmor || (Branch != null && Branch.ignoresArmor),
-            DamageType = type.damageType
+            DamageType = type.damageType,
+            HitsAir = type.targetsAir
         };
     }
 

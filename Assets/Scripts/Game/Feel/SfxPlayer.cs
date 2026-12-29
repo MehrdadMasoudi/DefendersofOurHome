@@ -11,6 +11,10 @@ public class SfxPlayer : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float volume = 0.7f;
     [SerializeField] private float pitchVariation = 0.08f;
 
+    [Header("Music")]
+    [SerializeField] private AudioClip themeMusic;
+    [SerializeField, Range(0f, 1f)] private float musicVolume = 0.35f;
+
     [Header("Towers (fire clips are indexed by damage type)")]
     [SerializeField] private AudioClip[] fireByDamageType;
     [SerializeField] private AudioClip built;
@@ -29,6 +33,7 @@ public class SfxPlayer : MonoBehaviour
 
     private readonly Dictionary<AudioClip, float> lastPlayed = new Dictionary<AudioClip, float>();
     private AudioSource[] voices;
+    private AudioSource musicSource;
     private Economy economy;
     private int nextVoice;
 
@@ -44,6 +49,21 @@ public class SfxPlayer : MonoBehaviour
             voices[i] = go.AddComponent<AudioSource>();
             voices[i].playOnAwake = false;
             voices[i].spatialBlend = 0f;
+        }
+
+        GameObject musicGo = new GameObject("Music");
+        musicGo.transform.SetParent(transform, false);
+
+        musicSource = musicGo.AddComponent<AudioSource>();
+        musicSource.playOnAwake = false;
+        musicSource.spatialBlend = 0f;
+        musicSource.loop = true;
+        musicSource.volume = musicVolume;
+
+        if (themeMusic != null)
+        {
+            musicSource.clip = themeMusic;
+            musicSource.Play();
         }
     }
 

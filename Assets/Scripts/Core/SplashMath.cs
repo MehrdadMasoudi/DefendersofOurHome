@@ -5,6 +5,11 @@ public static class SplashMath
         return isPrimary ? damage : damage * 0.5f;
     }
 
+    public static bool CanHit(bool isFlying, bool canHitAir)
+    {
+        return canHitAir || !isFlying;
+    }
+
     public static bool IsWithin(float centerX, float centerY, float x, float y, float radius)
     {
         float dx = x - centerX;

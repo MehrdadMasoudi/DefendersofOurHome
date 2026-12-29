@@ -5,5 +5,6 @@ public struct AttackProfile
     public float SlowFraction;
     public float SlowDuration;
     public bool IgnoresArmor;
+    public bool HitsAir;
     public DamageType DamageType;
 }
