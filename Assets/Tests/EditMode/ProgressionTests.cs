@@ -32,12 +32,4 @@ public class ProgressionTests
         for (int wave = 1; wave <= 50; wave++)
             Assert.AreEqual(WaveGenerator.EnemyCount(wave), WaveGenerator.Create(wave, new Random(1)).Count);
     }
-
-    [Test]
-    public void MapEdgeTilesAreRepeatedOutsideTheMap()
-    {
-        Assert.AreEqual(-17, EdgeClamp.Cell(-25, -17, 34));
-        Assert.AreEqual(16, EdgeClamp.Cell(25, -17, 34));
-        Assert.AreEqual(3, EdgeClamp.Cell(3, -17, 34));
-    }
 }
